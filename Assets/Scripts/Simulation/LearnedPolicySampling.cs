@@ -7,6 +7,20 @@ internal static class LearnedPolicySampling
     internal const double LowUniformMix = 0.02;
     internal const double LowTemperature = 0.35;
 
+    internal static int SelectEpsilonGreedy(int count, int greedy, double draw, double epsilon, out double logProbability)
+    {
+        if (draw < 1 - epsilon)
+        {
+            logProbability = Math.Log(1 - epsilon);
+            return greedy;
+        }
+
+        double probability = epsilon / (count - 1);
+        int alternative = Math.Min(count - 2, (int)((draw - (1 - epsilon)) / probability));
+        logProbability = Math.Log(probability);
+        return alternative < greedy ? alternative : alternative + 1;
+    }
+
     internal static int Select(IReadOnlyList<float> logits, double draw, out double logProbability,
         double temperature = 1, double uniformMix = UniformMix)
     {

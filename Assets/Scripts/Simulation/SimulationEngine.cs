@@ -19,6 +19,8 @@ public sealed class SimulationMatchResult
     public int learnerRolloutComparisons;
     public int rolloutHorizonComparisons;
     public int behaviorSamples;
+    public int attackRankChanges;
+    public int coachDecisions, coachOverrides;
     public double[][] decisionTimesMs;
     public Dictionary<string, int> hardFallbackReasons = new Dictionary<string, int>();
     public double durationSeconds;
@@ -30,7 +32,7 @@ public static class SimulationEngine
 {
     public static IBot Bot(string name, IReadOnlyList<CardDefinition> publicCatalog = null,
         IReadOnlyList<CardDefinition> knownOwnStartingDeck = null, LearnedPolicy learnedPolicy = null,
-        uint explorationSeed = 0, bool lowerExploration = false)
+        uint explorationSeed = 0, bool lowerExploration = false, double epsilonGreedy = 0, double attackKoBonus = 0)
     {
         switch (name)
         {
@@ -43,8 +45,9 @@ public static class SimulationEngine
                 if (learnedPolicy == null) throw new ArgumentNullException(nameof(learnedPolicy));
                 return new HardBot(publicCatalog, knownOwnStartingDeck,
                     (state, player, legal) => learnedPolicy.Score(SimulationAiContract.Capture(state, player, legal)));
-            case "Learned": return new LearnedBot(learnedPolicy);
-            case "LearnedTrain": return new LearnedBot(learnedPolicy, new SeededGameRandom(explorationSeed), lowerExploration);
+            case "Learned": return new LearnedBot(learnedPolicy, attackKoBonus: attackKoBonus);
+            case "Coached": return new LearnedBot(learnedPolicy);
+            case "LearnedTrain": return new LearnedBot(learnedPolicy, new SeededGameRandom(explorationSeed), lowerExploration, epsilonGreedy);
             default: throw new ArgumentException("Unsupported bot: " + name);
         }
     }
@@ -59,8 +62,9 @@ public static class SimulationEngine
         GameSession session = GameSession.Create(GameConfig.CreateDefault(), result.seed, deck0, deck1);
         result.seed = session.Log.Header.Seed;
         result.firstPlayer = session.State.CurrentPlayerIndex;
-        IBot[] bots = { Bot(result.bot0, publicCatalog, deck0, learnedPolicy, explorationSeed, config.lowerLearnerExploration),
-            Bot(result.bot1, publicCatalog, deck1, learnedPolicy, explorationSeed, config.lowerLearnerExploration) };
+        IBot[] bots = { Bot(result.bot0, publicCatalog, deck0, learnedPolicy, explorationSeed, config.lowerLearnerExploration,
+            config.learnerEpsilonGreedy, config.learnedAttackKoBonus), Bot(result.bot1, publicCatalog, deck1, learnedPolicy,
+            explorationSeed, config.lowerLearnerExploration, config.learnerEpsilonGreedy, config.learnedAttackKoBonus) };
         if (detailed && config.collectPairedRolloutScores)
         {
             if (result.bot0 == "HardLow" && bots[0] is HardBot left) left.CollectPairedRolloutScores = true;
@@ -81,6 +85,8 @@ public static class SimulationEngine
         var times = new[] { new List<double>(), new List<double>() };
         var actionText = new StringBuilder();
         var watch = Stopwatch.StartNew(); double nextHeartbeat = 0;
+        int coachSeat = result.bot0 == "Coached" ? 0 : result.bot1 == "Coached" ? 1 : -1;
+        int coachTurn = 2 * (config.coachOwnTurn - 1) + (coachSeat == result.firstPlayer ? 1 : 2);
         using (var trace = new StreamWriter(tracePath, false, new UTF8Encoding(false)) { AutoFlush = true })
         {
             trace.WriteLine(SimulationJson.Encode(SimulationJson.Object("record", "start", "matchId", result.matchId,
@@ -117,6 +123,7 @@ public static class SimulationEngine
                     object teacherComparison = null;
                     object pairedRollout = null;
                     object learnerRollout = null;
+                    object coachDecision = null;
                     if (!automatic)
                     {
                         long start = Stopwatch.GetTimestamp();
@@ -128,6 +135,23 @@ public static class SimulationEngine
                         if (detailed) observation = SimulationJson.Encode(SimulationObservation.Capture(state, player));
                         start = Stopwatch.GetTimestamp(); action = bots[player].ChooseAction(view, legal);
                         decision = Ms(start); times[player].Add(decision); result.decisions[player]++;
+                        if (player == coachSeat && state.CurrentPlayerIndex == player && turn == coachTurn &&
+                            legal.Count > 1 && (state.CurrentPhase == TurnPhase.Main || state.CurrentPhase == TurnPhase.Battle))
+                        {
+                            int baseline = SimulationAiContract.SelectedIndex(legal, action);
+                            result.turns = turn;
+                            watch.Stop();
+                            try
+                            {
+                                int selected = SimulationTurnCoach.Choose(tracePath, state, player, legal, baseline,
+                                    config.coachDecisionTimeoutSeconds, () => heartbeat?.Invoke(result), out string requestId);
+                                action = legal[selected];
+                                coachDecision = SimulationJson.Object("requestId", requestId, "baselineIndex", baseline);
+                                result.coachDecisions++;
+                                if (selected != baseline) result.coachOverrides++;
+                            }
+                            finally { watch.Start(); }
+                        }
                         if (bots[player] is HardBot hard)
                         {
                             result.hardIterations[player] += hard.LastIterations;
@@ -191,9 +215,16 @@ public static class SimulationEngine
                     if (teacherComparison != null) attempt.Add("teacherComparison", teacherComparison);
                     if (pairedRollout != null) attempt.Add("pairedRollout", pairedRollout);
                     if (learnerRollout != null) attempt.Add("learnerRolloutComparison", learnerRollout);
+                    if (coachDecision != null) attempt.Add("coachDecision", coachDecision);
+                    if (!automatic && bots[player] is LearnedBot ranked && ranked.LastAttackRankChanged)
+                    {
+                        attempt.Add("attackRankChanged", true);
+                        result.attackRankChanges++;
+                    }
                     if (!automatic && bots[player] is LearnedBot learner && learner.LastBehaviorLogProbability.HasValue)
                     {
                         attempt.Add("behaviorLogProbability", learner.LastBehaviorLogProbability.Value);
+                        attempt.Add("behaviorGreedyActionIndex", learner.LastBehaviorGreedyIndex);
                         result.behaviorSamples++;
                     }
                     trace.WriteLine(SimulationJson.Encode(attempt));

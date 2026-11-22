@@ -162,10 +162,24 @@ public sealed class SimulationRunner : MonoBehaviour
         var learnerTraining = config.matchups.Where(matchup => matchup.player0Bot == "LearnedTrain" || matchup.player1Bot == "LearnedTrain").ToArray();
         if (config.lowerLearnerExploration && learnerTraining.Length == 0)
             throw new InvalidOperationException("Lower exploration applies only to the sampling learner.");
+        double epsilon = config.learnerEpsilonGreedy;
+        if (double.IsNaN(epsilon) || epsilon < 0 || epsilon > 1 ||
+            (epsilon > 0 && (learnerTraining.Length == 0 || config.lowerLearnerExploration)))
+            throw new InvalidOperationException("Epsilon-greedy must be in [0, 1] and requires LearnedTrain with no lower-softmax mode.");
+        double attackBonus = config.learnedAttackKoBonus;
+        if (double.IsNaN(attackBonus) || attackBonus < 0 || attackBonus > 3 || (attackBonus > 0 &&
+            (learnerTraining.Length > 0 || config.matchups.Any(matchup => (matchup.player0Bot == "Learned") == (matchup.player1Bot == "Learned")))))
+            throw new InvalidOperationException("Attack ranking correction requires one greedy Learned seat per match, with a bonus in [0, 3].");
         if (learnerTraining.Length > 0 && (config.learnerExplorationSeed <= 0 || config.warmupMatches != 0 ||
             config.detailedMatches < (long)config.seedCount * config.matchups.Sum(matchup => matchup.swapBots ? 2 : 1) ||
             learnerTraining.Any(matchup => matchup.player0Bot == "LearnedTrain" && matchup.player1Bot == "LearnedTrain")))
             throw new InvalidOperationException("Learner training requires a separate exploration seed, one sampling bot per match and complete detailed traces.");
+        var coached = config.matchups.Where(matchup => matchup.player0Bot == "Coached" || matchup.player1Bot == "Coached").ToArray();
+        if (coached.Length > 0 && (config.coachOwnTurn < 1 || config.coachOwnTurn > 10 ||
+            config.coachDecisionTimeoutSeconds < 1 || config.coachDecisionTimeoutSeconds > 1800 || config.warmupMatches != 0 ||
+            config.detailedMatches < (long)config.seedCount * config.matchups.Sum(matchup => matchup.swapBots ? 2 : 1) ||
+            coached.Any(matchup => matchup.player0Bot == "Coached" && matchup.player1Bot == "Coached")))
+            throw new InvalidOperationException("Coaching requires one coached seat, complete traces and a bounded response time.");
         if (config.matchups.Any(matchup => UsesLearnedPolicy(matchup.player0Bot) || UsesLearnedPolicy(matchup.player1Bot)))
         {
             if (string.IsNullOrWhiteSpace(config.learnedPolicyPath))
@@ -184,7 +198,7 @@ public sealed class SimulationRunner : MonoBehaviour
         }
     }
 
-    private static bool UsesLearnedPolicy(string bot) => bot == "Learned" || bot == "LearnedSearch" || bot == "LearnedTrain";
+    private static bool UsesLearnedPolicy(string bot) => bot == "Learned" || bot == "LearnedSearch" || bot == "LearnedTrain" || bot == "Coached";
 
     private List<CardDefinition> Deck(int index)
     {

@@ -66,4 +66,38 @@ Chỉ tinh chỉnh ba cột liên quan đến năng lượng từ Reward v1 trê
 
 Sàng lọc trước Hard đã hoàn tất. Ứng viên thắng 20/48 so với 18/48 của Reward v1 trên cùng seed, bộ bài và bên đi. Chênh lệch +4,17 điểm phần trăm, khoảng tin cậy 95% từ 0,00 đến +10,42. Mức tăng ròng nằm ở một bộ bài. Hai cặp có log chi tiết cho thấy điểm cấp năng lượng tăng đủ để thay cả một nước đổi tư thế và một nước triệu hồi. Cần kiểm tra tiếp những cặp đổi kết quả ván trước khi chọn bản thay thế.
 
+## Thử dạy bằng kế hoạch cả lượt, 2026-11-21
+
+| Kế hoạch từ cùng thế trận | Reward v1 | Lượt do trợ lý chọn |
+|---|---|---|
+| Thủ trước Siegebreaker | 2 đòn đánh, 0 LP sát thương, còn 1 quái ở Main sau | Đặt Guardian Shift và giữ hai quái ở Thủ, còn 2 quái ở Main sau |
+| Xây lại bàn bằng Dawnwing Fairy | 0 quái địch bị hạ, 0 LP sát thương, bàn mình trống ở Main sau | Dùng khả năng tìm và rút bài để triệu hồi Bloodfang Raider, phục hồi năng lượng và buff trước khi đánh. Hạ 1 quái, gây 500 LP và còn 1 quái ở Main sau |
+
+Hai bên vẫn thua cả hai ván trước Hard. Đây là hai kế hoạch có tác dụng cục bộ đã quan sát, cần thêm thế trận để đo độ lặp lại trước khi dùng làm nhãn huấn luyện.
+
 Dữ liệu chi tiết ở `SimulationResults/LearnedFundamentals/v1/action-scorecard.csv`. Kết quả model và seed split ở `SimulationResults/LearnedFundamentals/v1/report.json`.
+
+## Dựng lại bàn khi đang ít quái hơn đối thủ, 2026-11-21
+
+Trong 64 replay đã xác minh, Hard có 135 lượt bắt đầu Main với tối đa một quái và ít quái hơn đối thủ. Một lượt dựng bàn thành công nếu có triệu hồi, tăng số quái trước khi kết thúc lượt và còn ít nhất một quái ở Main của lượt mình kế tiếp. Hard đạt 63/135 lượt (46,7%).
+
+| Chuỗi nước đã quan sát ở Hard | Lượt dựng bàn thành công | Tình huống cần kiểm tra để dạy |
+|---|---:|---|
+| Dùng hoặc xử lý hiệu ứng trước lần triệu hồi đầu | 18/19 (94,7%) | Khi nào hiệu ứng mở được một lượt triệu hồi có lợi |
+| Cấp năng lượng sau lần triệu hồi đầu | 40/51 (78,4%) | Khi nào nên xây bàn trước để biết quái nào cần năng lượng |
+| Triệu hồi một / hai / ít nhất ba quái | 11/30 (36,7%) / 28/38 (73,7%) / 24/25 (96,0%) | Khi nào tay bài và tài nguyên hỗ trợ thêm một lần triệu hồi |
+| Quái triệu hồi đầu ở thế Công / Thủ | 29/35 (82,9%) / 34/58 (58,6%) | So sánh ngưỡng sống sót và khả năng hạ mục tiêu trong cùng thế trận |
+
+Các nhóm có thể trùng nhau. Tỉ lệ còn phụ thuộc tài nguyên, tay bài và thế trận lúc Hard chọn nước. Chưa có đối chứng để gán điểm thưởng cố định cho số lần triệu hồi hoặc tư thế. Dạy bằng cả lượt làm độ khớp với Hard ở seed giữ riêng giảm từ 45,11% xuống 42,94%. Giữ Reward v1. Số liệu theo từng bộ bài ở `SimulationResults/LearnedFundamentals/board-rebuild-v1/turn-audit.json`.
+
+## Cùng quân triệu hồi, chọn Công hay Thủ
+
+Chấm hai tư thế trong cùng thế trận, cùng quân, cùng ô và cùng vật hiến tế. Ví dụ, Thorn Bastion có 1.600 HP. Với chỉ số đang thấy của Sky Sage, một đòn gây 1.600 sát thương nếu Thorn Bastion ở Công và 1.000 nếu ở Thủ. Nhãn ưu tiên Thủ xét đòn đánh đó. Các bài đối chứng dùng thế Công khi còn đủ năng lượng để đánh trực tiếp hoặc hạ mục tiêu duy nhất đang thấy.
+
+| Bài kiểm tra | Reward v1 | Bản tinh chỉnh |
+|---|---:|---:|
+| Chọn Thủ khi vượt ngưỡng sống sót, seed giữ riêng | 1/6 | 4/6 |
+| Chọn Thủ khi vượt ngưỡng sống sót, replay Normal riêng | 8/18 | 15/18 |
+| Giữ ưu tiên Công khi có đòn đánh, seed giữ riêng / replay Normal | 6/9 · 14/14 | 6/9 · 14/14 |
+
+So với toàn bộ nước hợp lệ, số lần bản tinh chỉnh thật sự chọn nước Thủ nêu trên tăng 0/6 lên 1/6 và 2/18 lên 3/18. Sáu bài Thủ theo seed giữ riêng thuộc một bộ bài. Điểm kiểm tra chung giảm 1,56 điểm phần trăm, nên giữ Reward v1.

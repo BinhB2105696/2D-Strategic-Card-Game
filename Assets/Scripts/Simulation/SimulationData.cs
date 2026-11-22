@@ -22,6 +22,10 @@ public sealed class SimulationConfig
     public bool focusTerminalRollouts;
     public int learnerExplorationSeed;
     public bool lowerLearnerExploration;
+    public double learnerEpsilonGreedy;
+    public double learnedAttackKoBonus;
+    public int coachOwnTurn = 2;
+    public int coachDecisionTimeoutSeconds;
     public int seedCount = 5;
     public int firstSeed = 1;
     public int warmupMatches = 2;
