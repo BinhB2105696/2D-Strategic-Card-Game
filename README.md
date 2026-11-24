@@ -23,7 +23,7 @@ Players use cards with different attributes, statistics, effects, and strategic 
 The project is planned to include:
 
 - **PvE mode** against multi-tiered bots with different decision-making approaches.
-- **Online PvP mode** for two players (prototype retained; deferred until the offline priorities are complete and time permits).
+- **Online PvP mode** for two players using the existing room-code flow, scheduled for final playthrough and presentation checks before 30 November.
 - A compact Deck Builder and local/guest profile for selecting playable decks.
 - A modular card system that can be extended with additional cards and effects.
 - A turn-based combat system with strategic resource management.
@@ -230,7 +230,7 @@ New GameState
 - **Hard Bot (planned):** advanced decision-making after offline presentation and the expanded card/rule catalog are stable; the search method remains to be selected.
 - **ML/AI experiments (planned research direction):** prepare reproducible data and an evaluation protocol, then select and train a policy after the card/rule version is frozen. No trained model exists yet.
 
-The 11 November direction prioritizes a stable offline game, diverse strategic decks, Easy/Normal/Hard bot comparisons and ML/AI research preparation. PvP and online accounts come last if time permits; training must not destabilize the playable offline baseline.
+The 22 November plan gives LearnedBot a final, time-boxed improvement pass before freezing the bots and finishing the playable game. See the [final delivery schedule](#final-delivery-schedule-22-november-2026).
 
 ### Bot Evaluation
 
@@ -238,7 +238,7 @@ The implemented headless runner supports automated bot matches and CSV/JSONL res
 
 ## PvP
 
-**Deferred — student decision, 11 November 2026:** retain the room-code PvP prototype, but schedule further online/account work last, only if time remains. This is a development-priority change, not a change to the registered thesis title; confirm any formal scope reduction with the supervisor.
+**Release priority — student decision, 22 November 2026:** complete the room-code duel flow by 30 November. Test joining, playing a full match, showing the result and handling a player leaving or disconnecting on two clients. Online accounts and cloud recovery remain follow-up work.
 
 The prototype supports create/join by room code without matchmaking. The student reached a duel between Editor and Android, but reported that effects and card movement were below the offline experience; presentation is not accepted as complete. PvP shares the rules and many visual components with PvE, but still uses a separate snapshot-based presentation coordinator rather than the full PvE event queue. Future work should unify the presentation contract/ordered events before further online polish. The verified SDK pins remain Netcode for GameObjects 1.15.1, Relay 1.2.0, Authentication 3.6.0 and Transport 1.5.0 on Unity 2022.3.62f3; do not upgrade Unity or dependencies automatically. Recoverable online accounts/cloud saves and trusted cross-device results remain unfinished.
 
@@ -319,15 +319,27 @@ This structure may change as implementation progresses.
 - [x] Pinned PvP SDK verification and room-code duel prototype (Editor/Android connection reported; presentation not accepted)
 - [x] Guest profile, Main Menu, and Deck Builder MVP with local deck saves (Editor verified; device acceptance pending)
 - [ ] Gameplay balancing and testing
-- [ ] Finished online PvP and player identity/accounts (deferred to last, time permitting)
+- [ ] Room-code PvP acceptance on two clients, from joining through the result screen
 - [x] First offline Android APK demo 0.1.0 (build/signature verified; physical-device acceptance pending)
-- [ ] Windows build
-- [ ] Hard Bot after expanded cards/rules stabilize
-- [ ] ML/AI data preparation, training experiment and comparative thesis evaluation
+- [ ] Playable Windows build and a full match tested outside Unity
+- [x] Original 96-iteration Hard Bot integrated into PvE
+- [x] LearnedBot data collection, training and paired gameplay experiments
+- [ ] Final LearnedBot checkpoint selection and thesis evaluation summary
 - [ ] Further offline in-match UI/animation polish and device acceptance
 - [x] 41-card catalog, three strategic 30-card presets and 37 new integrated artworks (Editor/Normal PvE display accepted)
 - [ ] Expanded-card/deck balance and interaction checks, then a frozen experimental baseline
 - [ ] Thesis documentation and final build
+
+## Final Delivery Schedule (22 November 2026)
+
+| Dates | Work and acceptance |
+| --- | --- |
+| 23–24 November | Use existing replays to find one frequent, consequential LearnedBot mistake. If the evidence supports a correction, train one candidate from frozen Reward v1 and compare it on new paired seeds against the original Easy, Normal and Hard bots. Freeze all bot work by the end of 24 November or when weekly usage remaining falls below 75%, whichever comes first. Keep Reward v1 if the candidate shows no clear gameplay improvement. |
+| 25–26 November | Make an early Windows build. Finish the essential duel UI, input locking and readable animations for draw, summon, attack, KO and effect chains. Play a full PvE match from the menu to the result screen. |
+| 27–28 November | Finish the room-code PvP flow and test it on two clients. Verify turn and result synchronization, presentation, and leaving or disconnecting. |
+| 29–30 November | Fix demo-blocking issues, package the Windows game and run it outside Unity. Save screenshots, video and bot results for the thesis. Close project scope at the end of 30 November. |
+| 1–3 December | Write the thesis report from the frozen project and recorded results. |
+| 4–6 December | Review the game rules, architecture, PvP and all bots. Rehearse the demo and practice answering thesis defense questions in English. |
 
 ## Documentation
 
@@ -339,12 +351,12 @@ This document is intended to be updated whenever important gameplay, architectur
 
 ## Current Status
 
-Updated 14 November 2026. Current checkpoint: **41-card artwork integration and Normal-bot PvE display acceptance**. Offline quality, strategic decks and reproducible Hard/ML research remain the priority; PvP/accounts are deferred until last if time permits.
+Updated 22 November 2026. The 41-card artwork and Normal PvE display were accepted in the Editor. Easy, Normal and Hard are available in the PvE flow. **Reward v1 is the frozen LearnedBot benchmark** and currently runs in simulation. Room-code PvP, duel presentation and the playable Windows package still need final acceptance. See the [final delivery schedule](#final-delivery-schedule-22-november-2026).
 Previous pushed checkpoints: `663228a` (existing-card balance, 24 new cards and three deck presets), `da6e788` (accepted offline animation improvements), `be08740` (PvP prototype and offline-first priorities), `f51a4e6` (replay/AI contract and verified SDKs), and `bd5d71d` (Normal evaluation).
 
 The catalog contains **41 designs: 21 Monsters, 17 Spells and 3 Traps**, with rules/catalog version 4. Three 30-card presets are available in Deck Builder: **Starter Balance v4**, **Crimson Assault** and **Aegis Bastion**. New profiles start with these; older profiles append them once while preserving existing decks and selection, with capacity increased to six saved decks. Arcane Archivist and Energy Wisp have a two-copy limit; other cards retain the normal three-copy limit.
 
-**Artwork acceptance, 14 November:** 37 approved 4:3 illustrations were moved into `Assets/Art/Cards/Monsters`, `Spells` and `Traps` (17/17/3), imported using Stone Guardian's sprite/platform settings and assigned to their CardData. Stone Guardian, Sky Sage, Gravebound Imp and Legendary Fighter retain their existing artwork. The three replaced old PNGs went to Windows Recycle Bin while their metadata/GUIDs were retained. `CardArtworkImportTool` is Editor-only and saves just the affected assets; verification compares named settings and actual platform overrides rather than raw internal records. The student confirmed import/verification PASS and correct artwork display in a Normal-bot PvE match. See [artwork checklist](Artworks/ARTWORK_PROGRESS.md). This acceptance covers presentation in the Editor; expanded effect/chain coverage, new-deck strength and Android acceptance remain separate work. No Hard bot or trained ML policy exists yet.
+**Artwork acceptance, 14 November:** 37 approved 4:3 illustrations were moved into `Assets/Art/Cards/Monsters`, `Spells` and `Traps` (17/17/3), imported using Stone Guardian's sprite/platform settings and assigned to their CardData. Stone Guardian, Sky Sage, Gravebound Imp and Legendary Fighter retain their existing artwork. The three replaced old PNGs went to Windows Recycle Bin while their metadata/GUIDs were retained. `CardArtworkImportTool` is Editor-only and saves just the affected assets; verification compares named settings and actual platform overrides rather than raw internal records. The student confirmed import/verification PASS and correct artwork display in a Normal-bot PvE match. See [artwork checklist](Artworks/ARTWORK_PROGRESS.md). This acceptance covers presentation in the Editor; expanded effect/chain coverage, new-deck strength and Android acceptance remain separate work.
 
 The earlier Normal win rates below belong to the old decks/catalog. Rebuild the Windows headless runner and regenerate its catalog/presets before collecting version-4 experimental data; rebuild Android before device testing the current artwork and balance.
 Earlier checkpoints include `8425b84` (runner acceptance handoff), `0027715`
@@ -439,19 +451,14 @@ expanded tactical/Auto/effect combinations still require their own focused accep
 
 - First polish offline in-match UI, input locking and the ordered animation/feedback for draw, summon, attacks, damage, destruction and effect/chain resolution. Verify a readable full-match flow on Editor and Android; retain the accepted basic Duel Log, with further polish scheduled separately.
 - Validate the 41-card pool and three strategic decks with balance and representative effect/chain cases, then freeze a versioned card/rule/deck baseline for experiments; extend the pool when needed.
-- Preserve the accepted Easy/Normal references and the approximately 7:3 Normal results. Build and evaluate Hard after the expanded rules/catalog stabilize; do not require a fixed win-rate gap between every bot tier.
-- Extend the existing runner/replay/hash/AI contract for the chosen search/training method. Separate training/tuning and evaluation seeds/decks; record versions, reproducible commands, outcomes, decision time and resource use for the thesis. Training has not started.
-- Validate offline Android touch/readability/performance, saves and complete matches; prepare a Windows build and report/final-build evidence.
-- Leave PvP, online accounts, recovery/cloud history and trusted online results until the offline/research priorities are complete and time permits. Preserve the prototype and Unity 2022.3.62f3; agree a shared presentation/event contract before resuming online work.
+- Freeze the original Easy and Normal references and the 96-iteration Hard bot alongside the selected LearnedBot checkpoint. Compare any final LearnedBot candidate with Reward v1 using paired evaluation seeds held apart from training and tuning. Save versions, commands and results for the thesis.
+- Produce the Windows game package and play a full match from `CardGame.exe` outside Unity. Verify Android touch/readability, saves and full matches as time permits.
+- Complete room-code PvP acceptance on two clients and check ordered duel feedback. Preserve the currently pinned Unity and online SDK versions.
 
 The revised scope and current gaps are in
 `Docs/PROJECT_CONTEXT.md` and `Docs/DUEL_PRESENTATION_PLAN.md`.
 
-The December thesis schedule and dated milestones are in
-`Docs/PROJECT_CONTEXT.md`. The dated `Docs/HANDOFF_2026-10-07.md` records the
-earlier integration state; use the newer progress section in Project Context
-when they differ. Preserve the Tier 1 scope unless the student explicitly
-changes it.
+The [final delivery schedule](#final-delivery-schedule-22-november-2026) records the current project and thesis dates. The dated `Docs/HANDOFF_2026-10-07.md` records the earlier integration state.
 
 Detailed gameplay rules, current design decisions, implementation progress, and development constraints are maintained in:
 

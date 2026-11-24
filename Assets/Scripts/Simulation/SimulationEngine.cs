@@ -20,6 +20,7 @@ public sealed class SimulationMatchResult
     public int rolloutHorizonComparisons;
     public int behaviorSamples;
     public int attackRankChanges;
+    public int battlePlanChanges;
     public int coachDecisions, coachOverrides;
     public double[][] decisionTimesMs;
     public Dictionary<string, int> hardFallbackReasons = new Dictionary<string, int>();
@@ -32,7 +33,8 @@ public static class SimulationEngine
 {
     public static IBot Bot(string name, IReadOnlyList<CardDefinition> publicCatalog = null,
         IReadOnlyList<CardDefinition> knownOwnStartingDeck = null, LearnedPolicy learnedPolicy = null,
-        uint explorationSeed = 0, bool lowerExploration = false, double epsilonGreedy = 0, double attackKoBonus = 0)
+        uint explorationSeed = 0, bool lowerExploration = false, double epsilonGreedy = 0, double attackKoBonus = 0,
+        bool learnedBattlePlan = false)
     {
         switch (name)
         {
@@ -45,7 +47,8 @@ public static class SimulationEngine
                 if (learnedPolicy == null) throw new ArgumentNullException(nameof(learnedPolicy));
                 return new HardBot(publicCatalog, knownOwnStartingDeck,
                     (state, player, legal) => learnedPolicy.Score(SimulationAiContract.Capture(state, player, legal)));
-            case "Learned": return new LearnedBot(learnedPolicy, attackKoBonus: attackKoBonus);
+            case "Learned": return new LearnedBot(learnedPolicy, attackKoBonus: attackKoBonus,
+                battlePlanner: learnedBattlePlan ? new LearnedBattlePlanner(publicCatalog, knownOwnStartingDeck) : null);
             case "Coached": return new LearnedBot(learnedPolicy);
             case "LearnedTrain": return new LearnedBot(learnedPolicy, new SeededGameRandom(explorationSeed), lowerExploration, epsilonGreedy);
             default: throw new ArgumentException("Unsupported bot: " + name);
@@ -63,8 +66,9 @@ public static class SimulationEngine
         result.seed = session.Log.Header.Seed;
         result.firstPlayer = session.State.CurrentPlayerIndex;
         IBot[] bots = { Bot(result.bot0, publicCatalog, deck0, learnedPolicy, explorationSeed, config.lowerLearnerExploration,
-            config.learnerEpsilonGreedy, config.learnedAttackKoBonus), Bot(result.bot1, publicCatalog, deck1, learnedPolicy,
-            explorationSeed, config.lowerLearnerExploration, config.learnerEpsilonGreedy, config.learnedAttackKoBonus) };
+            config.learnerEpsilonGreedy, config.learnedAttackKoBonus, config.learnedBattlePlan),
+            Bot(result.bot1, publicCatalog, deck1, learnedPolicy, explorationSeed, config.lowerLearnerExploration,
+                config.learnerEpsilonGreedy, config.learnedAttackKoBonus, config.learnedBattlePlan) };
         if (detailed && config.collectPairedRolloutScores)
         {
             if (result.bot0 == "HardLow" && bots[0] is HardBot left) left.CollectPairedRolloutScores = true;
@@ -72,6 +76,7 @@ public static class SimulationEngine
         }
         var comparisons = new LearnedTeacherComparison[2];
         var rolloutComparisons = new HardBot[2];
+        var rebuildComparisons = new BoardRebuildRolloutComparison[2];
         if (detailed && config.compareLearnedTeachers)
         {
             if (bots[0] is LearnedBot) comparisons[0] = new LearnedTeacherComparison(publicCatalog, deck0);
@@ -79,8 +84,16 @@ public static class SimulationEngine
         }
         if (detailed && config.compareLearnedRollouts)
         {
-            if (bots[0] is LearnedBot) rolloutComparisons[0] = new HardBot(publicCatalog, deck0, null);
-            if (bots[1] is LearnedBot) rolloutComparisons[1] = new HardBot(publicCatalog, deck1, null);
+            if (config.compareBoardRebuildRollouts)
+            {
+                if (bots[0] is LearnedBot) rebuildComparisons[0] = new BoardRebuildRolloutComparison(publicCatalog, deck0);
+                if (bots[1] is LearnedBot) rebuildComparisons[1] = new BoardRebuildRolloutComparison(publicCatalog, deck1);
+            }
+            else
+            {
+                if (bots[0] is LearnedBot) rolloutComparisons[0] = new HardBot(publicCatalog, deck0, null);
+                if (bots[1] is LearnedBot) rolloutComparisons[1] = new HardBot(publicCatalog, deck1, null);
+            }
         }
         var times = new[] { new List<double>(), new List<double>() };
         var actionText = new StringBuilder();
@@ -180,6 +193,17 @@ public static class SimulationEngine
                         if (action == null || !legal.Any(candidate => ReferenceEquals(candidate, action)))
                         { result.status = "InvalidAction"; throw new InvalidOperationException("Bot must return an action from the supplied list."); }
                         teacherComparison = comparisons[player]?.Compare(state, view, legal);
+                        var rebuild = rebuildComparisons[player]?.Compare(state, view, legal, action);
+                        if (rebuild != null)
+                        {
+                            learnerRollout = rebuild;
+                            result.learnerRolloutComparisons++;
+                            if (rebuild.ContainsKey("longRelativeScores"))
+                            {
+                                result.pairedRolloutDecisions++;
+                                result.rolloutHorizonComparisons++;
+                            }
+                        }
                         var compared = rolloutComparisons[player]?.CompareLearnerAction(state, view, legal, action,
                             config.compareRolloutHorizons, config.focusTerminalRollouts);
                         if (compared.HasValue)
@@ -220,6 +244,11 @@ public static class SimulationEngine
                     {
                         attempt.Add("attackRankChanged", true);
                         result.attackRankChanges++;
+                    }
+                    if (!automatic && bots[player] is LearnedBot planned && planned.LastBattlePlanChanged)
+                    {
+                        attempt.Add("battlePlanChanged", true);
+                        result.battlePlanChanges++;
                     }
                     if (!automatic && bots[player] is LearnedBot learner && learner.LastBehaviorLogProbability.HasValue)
                     {

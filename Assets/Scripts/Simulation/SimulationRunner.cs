@@ -157,6 +157,10 @@ public sealed class SimulationRunner : MonoBehaviour
             throw new InvalidOperationException("Learner rollout comparison requires detailed Learned matches.");
         if (config.compareRolloutHorizons && !config.compareLearnedRollouts)
             throw new InvalidOperationException("Rollout horizon comparison requires learner rollout comparison.");
+        if (config.compareBoardRebuildRollouts &&
+            (!config.compareLearnedRollouts || !config.compareRolloutHorizons || config.focusTerminalRollouts ||
+             config.detailedMatches < (long)config.seedCount * config.matchups.Sum(matchup => matchup.swapBots ? 2 : 1)))
+            throw new InvalidOperationException("Board rebuild comparison requires both scoring horizons and complete traces.");
         if (config.focusTerminalRollouts && !config.compareLearnedRollouts)
             throw new InvalidOperationException("Terminal-focused rollouts require learner rollout comparison.");
         var learnerTraining = config.matchups.Where(matchup => matchup.player0Bot == "LearnedTrain" || matchup.player1Bot == "LearnedTrain").ToArray();
@@ -170,6 +174,9 @@ public sealed class SimulationRunner : MonoBehaviour
         if (double.IsNaN(attackBonus) || attackBonus < 0 || attackBonus > 3 || (attackBonus > 0 &&
             (learnerTraining.Length > 0 || config.matchups.Any(matchup => (matchup.player0Bot == "Learned") == (matchup.player1Bot == "Learned")))))
             throw new InvalidOperationException("Attack ranking correction requires one greedy Learned seat per match, with a bonus in [0, 3].");
+        if (config.learnedBattlePlan && (attackBonus != 0 || learnerTraining.Length > 0 ||
+            config.matchups.Any(matchup => (matchup.player0Bot == "Learned") == (matchup.player1Bot == "Learned"))))
+            throw new InvalidOperationException("Battle planning requires one greedy Learned seat without the separate attack ranking correction.");
         if (learnerTraining.Length > 0 && (config.learnerExplorationSeed <= 0 || config.warmupMatches != 0 ||
             config.detailedMatches < (long)config.seedCount * config.matchups.Sum(matchup => matchup.swapBots ? 2 : 1) ||
             learnerTraining.Any(matchup => matchup.player0Bot == "LearnedTrain" && matchup.player1Bot == "LearnedTrain")))

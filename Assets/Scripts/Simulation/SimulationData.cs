@@ -19,11 +19,13 @@ public sealed class SimulationConfig
     public bool collectPairedRolloutScores;
     public bool compareLearnedRollouts;
     public bool compareRolloutHorizons;
+    public bool compareBoardRebuildRollouts;
     public bool focusTerminalRollouts;
     public int learnerExplorationSeed;
     public bool lowerLearnerExploration;
     public double learnerEpsilonGreedy;
     public double learnedAttackKoBonus;
+    public bool learnedBattlePlan;
     public int coachOwnTurn = 2;
     public int coachDecisionTimeoutSeconds;
     public int seedCount = 5;

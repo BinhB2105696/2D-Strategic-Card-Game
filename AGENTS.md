@@ -4,8 +4,15 @@
 2. **Read as little as possible, and only what needs to change.** Do not rescan the project to "get oriented".
 3. **Use fewer tool calls.** Batch independent operations into a single command. Every tool call makes the context get processed again and costs more.
 4. **Stop early at any point that needs the user's action** (for example, applying changes to assets through the Unity Editor, or granting a permission). Hand off clearly, then stop. Do not keep investigating around that point.
-5. **Do not invent extra work.** If the request is ambiguous, ask **one** short question in a normal message, or choose the simplest option and state the assumption in one line.
-6. **Never open pop-up dialogs, question forms, or any interactive prompt that waits for user input while work is in progress.** Waiting for input during a running task wastes usage. If information is missing, finish what can be done, then ask in a normal message and stop.
+5. **Confirm the user's intent before acting.** Follow the confirmation steps below. Pause whenever the request or authorization is unclear.
+6. **Never open pop-up dialogs, question forms, or any interactive prompt that waits for user input while work is in progress.** Ask for clarification or confirmation in a normal message and wait before starting the affected work.
+
+### Confirm intent, next actions, and changes of direction
+
+- Restate the requested outcome, scope, and deliverable in plain language. Ask focused follow-up questions until you fully understand the user's intent. Treat questions, discussion, and criticism as requests for discussion unless the user explicitly authorizes an action.
+- Before acting, tell the user exactly what you will do next, why, and what the result will be. Ask them to confirm the proposed work and wait for an explicit answer. An explicit confirmation already given for the same plan is sufficient while that plan remains current.
+- For a long simulation or training run, provide the exact command, explain what each stage does, and state the expected time, additional disk use, and output location. Wait for explicit approval before launching it.
+- If the direction, scope, method, or deliverable changes, pause the affected work. Tell the user what changed, why it matters, and what you propose to do next. Ask for confirmation and wait before proceeding with the revised plan.
 
 ---
 
@@ -71,7 +78,7 @@
 
 - Batch independent read commands into **one** call (for example, chain several `grep`/`sed` commands with `&&`, or run them in parallel).
 - Target: **no more than 3–4 tool calls for a small request.** If more are expected, state the plan in one line and batch the steps.
-- **Absolutely do not open pop-up dialogs, question panels, forms, or any asynchronous prompt that lets the user type input while a task is running.** Keep working or stop; never sit waiting for input mid-process. If a question is unavoidable, ask it as one short plain message after finishing the current step, then stop and wait.
+- **Absolutely do not open pop-up dialogs, question panels, forms, or any asynchronous prompt that lets the user type input while a task is running.** Ask focused questions in a plain message and wait for confirmation before starting or changing the affected work.
 - **When an action requires a permission, approval, or confirmation before it can proceed, stop immediately.** Do not retry, probe, or try workarounds. Instead, give the user clear, numbered, step-by-step instructions to grant the permission, including:
   1. What exactly is being blocked, and why it is needed.
   2. Where to click or which setting to change (exact menu path, command, or file).
@@ -145,6 +152,8 @@
 - [ ] Do I really need to read this file? Could a grep of one section replace reading the whole file?
 - [ ] Can independent commands be batched into one call?
 - [ ] Am I expanding beyond the requested scope?
+- [ ] Have I explained the next actions and received explicit confirmation for the current plan?
+- [ ] If the direction changed, did I tell the user and confirm the revised plan before acting?
 - [ ] Has the command output been filtered to be short?
 - [ ] Am I about to open a pop-up or prompt that waits for input mid-task? If so, don't.
 - [ ] Is a permission or confirmation needed? If so, stop and give numbered steps.
