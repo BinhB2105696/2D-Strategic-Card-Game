@@ -114,7 +114,7 @@ public sealed partial class DeckBuilderAppController
         if (reference == null || reference.button == null)
             throw new InvalidOperationException("Missing authored app button: " + key);
         reference.button.onClick.RemoveAllListeners();
-        reference.button.onClick.AddListener(() => action());
+        reference.button.onClick.AddListener(AppGameAudio.WithClick(() => action()));
     }
 
     private void BindUi()

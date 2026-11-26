@@ -214,7 +214,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         button.targetGraphic = cardObject.GetComponent<Graphic>() ??
             cardObject.GetComponentInChildren<Graphic>();
         button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(() => SelectCard(instance));
+        button.onClick.AddListener(AppGameAudio.WithClick(() => SelectCard(instance)));
     }
 
     public void ShowMatchResult(GameState completedState)
@@ -1632,7 +1632,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
             Button button = choiceObject.GetComponent<Button>();
             button.targetGraphic = background;
             long candidateId = candidate.InstanceId;
-            button.onClick.AddListener(() => ToggleTarget(candidateId));
+            button.onClick.AddListener(AppGameAudio.WithClick(() => ToggleTarget(candidateId)));
             CreateCardPreview(candidate, choice, new Vector2(0f, 20f), 0.60f);
             TMP_Text label = CreatePanelLabel(
                 choice,
@@ -1812,7 +1812,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         Button button = slotObject.GetComponent<Button>();
         button.targetGraphic = background;
         long instanceId = monster.InstanceId;
-        button.onClick.AddListener(() => ToggleTribute(instanceId));
+        button.onClick.AddListener(AppGameAudio.WithClick(() => ToggleTribute(instanceId)));
 
         if (cardObjects.TryGetValue(instanceId, out GameObject sourceCard))
         {
@@ -1879,7 +1879,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         Button button = slotObject.GetComponent<Button>();
         button.targetGraphic = background;
         long instanceId = target.InstanceId;
-        button.onClick.AddListener(() => ToggleTarget(instanceId));
+        button.onClick.AddListener(AppGameAudio.WithClick(() => ToggleTarget(instanceId)));
 
         CreateCardPreview(target, slot, new Vector2(0f, 22f), 0.68f);
 
@@ -1960,7 +1960,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         image.color = new Color32(22, 77, 139, 245);
         Button button = buttonObject.GetComponent<Button>();
         button.targetGraphic = image;
-        button.onClick.AddListener(action);
+        button.onClick.AddListener(AppGameAudio.WithClick(action));
 
         TMP_Text text = CreatePanelLabel(rect, "Label", label, 24f);
         RectTransform textRect = text.rectTransform;
@@ -2124,7 +2124,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         image.color = new Color32(22, 77, 139, 245);
         Button button = buttonObject.GetComponent<Button>();
         button.targetGraphic = image;
-        button.onClick.AddListener(action);
+        button.onClick.AddListener(AppGameAudio.WithClick(action));
 
         GameObject labelObject = new GameObject(
             "Label",

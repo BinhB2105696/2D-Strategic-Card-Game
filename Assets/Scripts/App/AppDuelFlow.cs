@@ -23,7 +23,7 @@ public sealed class AppDuelFlow : MonoBehaviour
     {
         enabled = false;
         panel.SetActive(false); cancel.gameObject.SetActive(false);
-        home.onClick.RemoveAllListeners(); home.onClick.AddListener(() => returnHome());
+        home.onClick.RemoveAllListeners(); home.onClick.AddListener(AppGameAudio.WithClick(() => returnHome()));
     }
 
     public void ShowNetworkResult(PvpMatchView view, string warning)
@@ -39,12 +39,12 @@ public sealed class AppDuelFlow : MonoBehaviour
         board = duelBoard; request = match; opponentDeck = opponent;
         bot = board.GetComponent<DuelEasyBotController>();
         panel.SetActive(false);
-        home.onClick.RemoveAllListeners(); home.onClick.AddListener(ReturnHome);
-        cancel.onClick.RemoveAllListeners(); cancel.onClick.AddListener(() =>
+        home.onClick.RemoveAllListeners(); home.onClick.AddListener(AppGameAudio.WithClick(ReturnHome));
+        cancel.onClick.RemoveAllListeners(); cancel.onClick.AddListener(AppGameAudio.WithClick(() =>
         {
             panel.SetActive(false); pendingExit = false;
             if (bot != null) bot.enabled = true;
-        });
+        }));
     }
 
     private void Update()

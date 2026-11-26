@@ -652,7 +652,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
         Image hit = wrapper.gameObject.AddComponent<Image>();
         hit.color = new Color(.07f, .17f, .31f, 1f);
         Button button = wrapper.gameObject.AddComponent<Button>();
-        button.onClick.AddListener(() => onTap());
+        button.onClick.AddListener(AppGameAudio.WithClick(() => onTap()));
         GameObject prefab = card.Category == CardCategory.Monster ?
             monsterCardPrefab : spellTrapCardPrefab;
         if (prefab != null)
@@ -774,7 +774,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
         image.color = color;
         Button button = rect.gameObject.AddComponent<Button>();
         RememberButton(button);
-        if (click != null) button.onClick.AddListener(() => click());
+        if (click != null) button.onClick.AddListener(AppGameAudio.WithClick(() => click()));
         Label(rect, "Label", title, fontSize, White, 0, 0, width, height)
             .raycastTarget = false;
         return button;

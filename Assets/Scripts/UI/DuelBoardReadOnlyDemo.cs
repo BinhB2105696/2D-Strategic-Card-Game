@@ -190,7 +190,8 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
             // Show the opening hands before Recovery so its Draw and Energy
             // Refresh steps remain visible instead of being skipped on screen.
             Render(session.State);
-            presentation.PlayOpeningDeal(session.State,
+            presentation.PlayOpeningDeal(CapturePresentationFrame(),
+                () => Render(session.State),
                 () => ResolveAutomaticTurnStart());
             Debug.Log(
                 "Read-only duel board ready: Turn " + session.State.TurnNumber +
@@ -245,7 +246,8 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
             return;
         if (presentation != null && presentation.HasPendingEvents)
         {
-            presentation.PlayPending(session.State,
+            presentation.PlayPending(CapturePresentationFrame(),
+                () => Render(session.State),
                 () => ResolveAutomaticTurnStart());
             return;
         }
@@ -260,8 +262,8 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         if (presentation != null && presentation.IsPlaying)
             return ActionResult.Failure("Wait for the current animation to finish.");
 
-        if (hasRenderedMatch)
-            presentation?.CaptureBeforeAction(session.State);
+        if (hasRenderedMatch && presentation != null && !presentation.HasPendingEvents)
+            presentation.CaptureBeforeAction(CapturePresentationFrame());
         duelLog?.Capture(session.State);
         ActionResult result = session.TryApply(action);
         if (result.Succeeded)
@@ -292,8 +294,8 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
 
     private bool ApplyAutomaticAction(GameAction action)
     {
-        if (hasRenderedMatch)
-            presentation?.CaptureBeforeAction(session.State);
+        if (hasRenderedMatch && presentation != null && !presentation.HasPendingEvents)
+            presentation.CaptureBeforeAction(CapturePresentationFrame());
         duelLog?.Capture(session.State);
         ActionResult result = session.TryApply(action);
         if (result.Succeeded)
@@ -322,12 +324,15 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
             return;
         if (presentation != null && presentation.HasPendingEvents)
         {
-            presentation.PlayPending(session.State);
+            presentation.PlayPending(CapturePresentationFrame(), () => Render(session.State));
             return;
         }
         presentation?.DiscardEmptyCapture();
         Render(session.State);
     }
+
+    private DuelPresentationFrame CapturePresentationFrame() =>
+        new DuelPresentationFrame(session.State, ViewingPlayerIndex);
 
     public RectTransform FindRenderedCard(long instanceId)
     {
@@ -775,20 +780,20 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         cardInteraction?.BindCard(instance, card, allowInteraction);
     }
 
-    public float CardPresentationAngle(int ownerPlayerIndex, bool defense)
-    {
-        return (ownerPlayerIndex == ViewingPlayerIndex ? 0f : 180f) +
-            (defense ? 90f : 0f);
-    }
+    public float CardPresentationAngle(int ownerPlayerIndex, bool defense) =>
+        CardPresentationAngle(ownerPlayerIndex, defense, ViewingPlayerIndex);
+
+    internal static float CardPresentationAngle(int ownerPlayerIndex, bool defense, int viewingPlayer) =>
+        (ownerPlayerIndex == viewingPlayer ? 0f : 180f) + (defense ? 90f : 0f);
 
     public GameObject CreateRuntimeCardPreview(
         CardInstance instance,
-        Transform parent)
+        Transform parent) =>
+        instance == null ? null : CreateRuntimeCardPreview(instance.Definition.CardId, parent);
+
+    internal GameObject CreateRuntimeCardPreview(string cardId, Transform parent)
     {
-        if (instance == null || parent == null ||
-            !cardsById.TryGetValue(
-                instance.Definition.CardId,
-                out CardData cardData))
+        if (parent == null || !cardsById.TryGetValue(cardId, out CardData cardData))
         {
             return null;
         }

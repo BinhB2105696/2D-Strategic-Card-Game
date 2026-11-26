@@ -349,6 +349,10 @@ Detailed and frequently changing design decisions are maintained separately in:
 
 This document is intended to be updated whenever important gameplay, architecture, bot, or project-scope decisions change.
 
+### Audio credits
+
+The first audio pass uses CC0 recordings. Duel music uses *Fairy Battles* by MintoDog. Card handling uses *Casino Audio* by Kenney. Combat and spell effects use *80 CC0 RPG SFX* by rubberduck. Click and result sounds use *UI Sound Effects* by Robin Lamb. [Fairy Battles](https://opengameart.org/content/fairy-battles) · [Casino Audio](https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips) · [RPG SFX](https://opengameart.org/node/86018) · [UI Sound Effects](https://opengameart.org/content/ui-sound-effects-button-clicks-user-feedback-notifications)
+
 ## Current Status
 
 Updated 22 November 2026. The 41-card artwork and Normal PvE display were accepted in the Editor. Easy, Normal and Hard are available in the PvE flow. **Reward v1 is the frozen LearnedBot benchmark** and currently runs in simulation. Room-code PvP, duel presentation and the playable Windows package still need final acceptance. See the [final delivery schedule](#final-delivery-schedule-22-november-2026).

@@ -156,7 +156,8 @@ public class DuelHudPrototypeController : MonoBehaviour
         AddListener(duelLogTabButton, ShowDuelLogTab);
         AddListener(deckInfoTabButton, ShowDeckInfoTab);
         AddListener(duelSettingsTabButton, ShowDuelSettingsTab);
-        AddListener(surrenderButton, RequestSurrender);
+        if (surrenderButton != null)
+            surrenderButton.onClick.AddListener(RequestSurrender);
         AddListener(confirmationAcceptButton, AcceptPrototypeConfirmation);
         AddListener(confirmationCancelButton, CancelConfirmation);
     }
@@ -165,7 +166,7 @@ public class DuelHudPrototypeController : MonoBehaviour
     {
         if (button != null)
         {
-            button.onClick.AddListener(action);
+            button.onClick.AddListener(AppGameAudio.WithClick(action));
         }
     }
 
@@ -256,6 +257,7 @@ public class DuelHudPrototypeController : MonoBehaviour
 
     private void RequestSurrender()
     {
+        AppGameAudio.Play(AppGameAudio.Cue.Click, .5f);
         SetSettingsVisible(false);
         OpenConfirmation(
             PendingConfirmation.Surrender,
@@ -266,11 +268,11 @@ public class DuelHudPrototypeController : MonoBehaviour
     {
         if (flow == null || surrenderButton == null) return;
         surrenderButton.onClick.RemoveListener(RequestSurrender);
-        surrenderButton.onClick.AddListener(() =>
+        surrenderButton.onClick.AddListener(AppGameAudio.WithClick(() =>
         {
             SetSettingsVisible(false);
             flow.RequestExit();
-        });
+        }));
         TMP_Text label = surrenderButton.GetComponentInChildren<TMP_Text>(true);
         if (label != null) label.text = "RETURN HOME";
     }
@@ -547,7 +549,7 @@ public class DuelHudPrototypeController : MonoBehaviour
 
         autoPlayButton = buttonObject.GetComponent<Button>();
         autoPlayButton.targetGraphic = background;
-        autoPlayButton.onClick.AddListener(ToggleAutoPlay);
+        autoPlayButton.onClick.AddListener(AppGameAudio.WithClick(ToggleAutoPlay));
 
         Canvas canvas = buttonObject.GetComponent<Canvas>();
         canvas.overrideSorting = true;

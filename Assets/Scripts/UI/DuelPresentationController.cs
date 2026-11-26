@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Sound = AppGameAudio.Cue;
 
 // Plays accepted GameEvents over the previously rendered board. The core has
 // already resolved each action; these objects never change gameplay state.
@@ -11,7 +12,7 @@ public sealed class DuelPresentationController : MonoBehaviour
 {
     private sealed class CardBefore
     {
-        public CardInstance Instance;
+        public BotCardView Card;
         public CardZone Zone;
         public int Owner;
         public int Index;
@@ -49,6 +50,7 @@ public sealed class DuelPresentationController : MonoBehaviour
         AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
     private readonly List<GameEvent> pendingEvents = new List<GameEvent>();
+    private DuelPresentationFrame playbackFrame;
     private readonly Dictionary<long, RectTransform> ghosts =
         new Dictionary<long, RectTransform>();
     private readonly Dictionary<long, int> visibleMonsterHealth =
@@ -197,26 +199,26 @@ public sealed class DuelPresentationController : MonoBehaviour
         phaseHudBaseFontSize = phaseText != null ? phaseText.fontSize : 30f;
     }
 
-    public void CaptureBeforeAction(GameState state)
+    internal void CaptureBeforeAction(DuelPresentationFrame frame)
     {
-        if (before != null || visualRoot == null || state == null)
+        if (before != null || visualRoot == null)
             return;
 
         Canvas.ForceUpdateCanvases();
         before = new BoardBefore
         {
-            ViewingPlayer = board.ViewingPlayerIndex,
-            TurnNumber = state.TurnNumber,
-            Phase = state.CurrentPhase,
-            RecoveryStep = state.CurrentRecoveryStep
+            ViewingPlayer = frame.ViewingPlayer,
+            TurnNumber = frame.TurnNumber,
+            Phase = frame.Phase,
+            RecoveryStep = frame.RecoveryStep
         };
-        for (int playerIndex = 0; playerIndex < state.Players.Count; playerIndex++)
+        for (int playerIndex = 0; playerIndex < frame.Players.Count; playerIndex++)
         {
-            PlayerState player = state.Players[playerIndex];
+            DuelPresentationFrame.Player player = frame.Players[playerIndex];
             before.Health[playerIndex] = player.Health;
-            before.Energy[playerIndex] = player.AvailableEnergy;
+            before.Energy[playerIndex] = player.Energy;
             visibleHands[playerIndex].Clear();
-            foreach (CardInstance card in player.Hand)
+            foreach (BotCardView card in player.Hand)
                 visibleHands[playerIndex].Add(card.InstanceId);
             AddCards(player.Deck, CardZone.Deck, playerIndex);
             AddCards(player.Hand, CardZone.Hand, playerIndex);
@@ -241,7 +243,8 @@ public sealed class DuelPresentationController : MonoBehaviour
             before = null;
     }
 
-    public void PlayPending(GameState finalState, Action onComplete = null)
+    internal void PlayPending(DuelPresentationFrame finalFrame, Action renderFinal,
+        Action onComplete = null)
     {
         if (IsPlaying || before == null || pendingEvents.Count == 0 ||
             visualRoot == null)
@@ -249,6 +252,7 @@ public sealed class DuelPresentationController : MonoBehaviour
 
         List<GameEvent> events = new List<GameEvent>(pendingEvents);
         pendingEvents.Clear();
+        playbackFrame = finalFrame;
         IsPlaying = true;
         blocker.SetActive(true);
         board.CloseCardWindows();
@@ -270,54 +274,56 @@ public sealed class DuelPresentationController : MonoBehaviour
             visibleMonsterAttack[pair.Key] = pair.Value.Attack;
             visibleMonsterDefense[pair.Key] = pair.Value.Defense;
         }
-        StartCoroutine(PlaySequence(events, finalState, onComplete));
+        StartCoroutine(PlaySequence(events, renderFinal, onComplete));
     }
 
-    public void PlayOpeningDeal(GameState state, Action onComplete = null)
+    internal void PlayOpeningDeal(DuelPresentationFrame frame, Action renderFinal,
+        Action onComplete = null)
     {
-        if (IsBusy || before != null || visualRoot == null || state == null)
+        if (IsBusy || before != null || visualRoot == null)
             return;
 
-        CaptureBeforeAction(state);
+        AppGameAudio.StartDuelMusic(transform);
+        CaptureBeforeAction(frame);
+        playbackFrame = frame;
         visibleHands[0].Clear();
         visibleHands[1].Clear();
-        List<CardInstance> dealtCards = new List<CardInstance>();
+        bool hasDealtCards = false;
         int firstPlayer = before.ViewingPlayer;
         int maxCards = Mathf.Max(
-            state.Players[0].Hand.Count,
-            state.Players[1].Hand.Count);
+            frame.Players[0].Hand.Count,
+            frame.Players[1].Hand.Count);
         for (int cardIndex = 0; cardIndex < maxCards; cardIndex++)
             for (int side = 0; side < 2; side++)
             {
                 int playerIndex = side == 0 ? firstPlayer : 1 - firstPlayer;
-                IReadOnlyList<CardInstance> hand =
-                    state.Players[playerIndex].Hand;
+                IReadOnlyList<BotCardView> hand = frame.Players[playerIndex].Hand;
                 if (cardIndex >= hand.Count)
                     continue;
-                CardInstance card = hand[cardIndex];
-                RectTransform ghost = GetGhost(card.InstanceId);
+                RectTransform ghost = GetGhost(hand[cardIndex].InstanceId);
                 if (ghost == null)
                     continue;
                 ghost.anchoredPosition = ZonePosition(
                     playerIndex, CardZone.Deck, 0);
                 ghost.localScale = Vector3.one * 0.6f;
                 ghost.GetComponent<CardView>()?.SetFaceDown(true);
-                dealtCards.Add(card);
+                hasDealtCards = true;
             }
 
-        if (dealtCards.Count == 0)
+        if (!hasDealtCards)
         {
             before = null;
+            playbackFrame = null;
             onComplete?.Invoke();
             return;
         }
         IsPlaying = true;
         blocker.SetActive(true);
-        StartCoroutine(PlayOpeningDealSequence(state, onComplete));
+        StartCoroutine(PlayOpeningDealSequence(frame, renderFinal, onComplete));
     }
 
     private void AddCards(
-        IReadOnlyList<CardInstance> cards,
+        IReadOnlyList<BotCardView> cards,
         CardZone zone,
         int playerIndex)
     {
@@ -326,7 +332,7 @@ public sealed class DuelPresentationController : MonoBehaviour
     }
 
     private void AddCard(
-        CardInstance card,
+        BotCardView card,
         CardZone zone,
         int playerIndex,
         int index)
@@ -335,7 +341,7 @@ public sealed class DuelPresentationController : MonoBehaviour
             return;
         before.Cards[card.InstanceId] = new CardBefore
         {
-            Instance = card,
+            Card = card,
             Zone = zone,
             Owner = playerIndex,
             Index = index,
@@ -352,7 +358,7 @@ public sealed class DuelPresentationController : MonoBehaviour
 
     private IEnumerator PlaySequence(
         IReadOnlyList<GameEvent> events,
-        GameState finalState,
+        Action renderFinal,
         Action onComplete)
     {
         if (before.Phase == TurnPhase.Recovery)
@@ -378,22 +384,24 @@ public sealed class DuelPresentationController : MonoBehaviour
                 bool faceDown = index + 1 < events.Count &&
                     events[index + 1].Type == GameEventType.CardSet &&
                     events[index + 1].CardInstanceId == placed.CardInstanceId;
+                AppGameAudio.Play(Sound.CardPlace, .75f);
                 yield return MoveCardTo(placed.CardInstanceId,
                     CardZone.SpellTrapZone, placed.PlayerIndex,
                     placed.Amount, faceDown);
                 continue;
             }
 
-            yield return PlayEvent(events[index], finalState);
+            yield return PlayEvent(events[index]);
         }
 
+        DuelPresentationFrame completedFrame = playbackFrame;
         ClearGhosts();
-        board.Render(finalState);
+        renderFinal();
         hiddenGraveStatuses.Clear();
         before = null;
         blocker.SetActive(false);
         IsPlaying = false;
-        if (finalState.ActiveChain == null)
+        if (!completedFrame.HasOpenResponseWindow)
         {
             ClearAttackDeclaration();
             pendingAttackerId = 0;
@@ -402,25 +410,28 @@ public sealed class DuelPresentationController : MonoBehaviour
         }
         else if (pendingAttackerId != 0 && !pendingAttackLunged)
             ShowAttackDeclaration(true);
+        playbackFrame = null;
+        if (completedFrame.IsFinished)
+            AppGameAudio.PlayResult(completedFrame.WinnerPlayerIndex, completedFrame.ViewingPlayer);
         onComplete?.Invoke();
     }
 
     private IEnumerator PlayOpeningDealSequence(
-        GameState state, Action onComplete)
+        DuelPresentationFrame frame, Action renderFinal, Action onComplete)
     {
-        int maxCards = Mathf.Max(state.Players[0].Hand.Count,
-            state.Players[1].Hand.Count);
+        int maxCards = Mathf.Max(frame.Players[0].Hand.Count,
+            frame.Players[1].Hand.Count);
         for (int cardIndex = 0; cardIndex < maxCards; cardIndex++)
         {
             int running = 0;
             for (int side = 0; side < 2; side++)
             {
-                IReadOnlyList<CardInstance> hand = state.Players[side].Hand;
+                IReadOnlyList<BotCardView> hand = frame.Players[side].Hand;
                 if (cardIndex >= hand.Count)
                     continue;
-                CardInstance card = hand[cardIndex];
+                BotCardView card = hand[cardIndex];
                 running++;
-                StartCoroutine(MoveDrawAndSignal(card.InstanceId,
+                StartCoroutine(PlayDraw(card.InstanceId,
                     card.OwnerPlayerIndex, fastDrawSeconds,
                     () => running--));
             }
@@ -429,8 +440,9 @@ public sealed class DuelPresentationController : MonoBehaviour
         }
 
         ClearGhosts();
-        board.Render(state);
+        renderFinal();
         before = null;
+        playbackFrame = null;
         blocker.SetActive(false);
         IsPlaying = false;
         onComplete?.Invoke();
@@ -467,21 +479,20 @@ public sealed class DuelPresentationController : MonoBehaviour
         IReadOnlyList<GameEvent> draws, float duration, Action onComplete)
     {
         foreach (GameEvent draw in draws)
-            yield return MoveCardTo(draw.CardInstanceId, CardZone.Hand,
-                draw.PlayerIndex, 0,
-                draw.PlayerIndex != before.ViewingPlayer, duration);
+            yield return PlayDraw(draw.CardInstanceId, draw.PlayerIndex, duration);
         onComplete?.Invoke();
     }
 
-    private IEnumerator MoveDrawAndSignal(
-        long instanceId, int playerIndex, float duration, Action onComplete)
+    private IEnumerator PlayDraw(
+        long instanceId, int playerIndex, float duration, Action onComplete = null)
     {
+        AppGameAudio.Play(Sound.CardDraw, .75f);
         yield return MoveCardTo(instanceId, CardZone.Hand, playerIndex, 0,
             playerIndex != before.ViewingPlayer, duration);
         onComplete?.Invoke();
     }
 
-    private IEnumerator PlayEvent(GameEvent eventData, GameState finalState)
+    private IEnumerator PlayEvent(GameEvent eventData)
     {
         switch (eventData.Type)
         {
@@ -491,6 +502,7 @@ public sealed class DuelPresentationController : MonoBehaviour
                 // move simultaneously without reordering either hand.
                 break;
             case GameEventType.MonsterSummoned:
+                AppGameAudio.Play(Sound.Summon);
                 yield return MoveCardTo(eventData.CardInstanceId,
                     CardZone.MonsterZone, eventData.PlayerIndex,
                     eventData.Amount, false);
@@ -506,6 +518,7 @@ public sealed class DuelPresentationController : MonoBehaviour
                 break;
             case GameEventType.SpellActivated:
             case GameEventType.TrapActivated:
+                AppGameAudio.Play(eventData.Type == GameEventType.TrapActivated ? Sound.Trap : Sound.Spell);
                 yield return SetFace(eventData.CardInstanceId, false);
                 yield return Pulse(CardPosition(eventData.CardInstanceId),
                     new Color32(100, 210, 255, 220));
@@ -513,6 +526,8 @@ public sealed class DuelPresentationController : MonoBehaviour
             case GameEventType.MonsterTributed:
             case GameEventType.MonsterDestroyed:
             case GameEventType.CardSentToGraveyard:
+                AppGameAudio.Play(eventData.Type == GameEventType.MonsterDestroyed ? Sound.Knockout :
+                    eventData.Type == GameEventType.MonsterTributed ? Sound.Tribute : Sound.CardPlace);
                 yield return MoveCardTo(eventData.CardInstanceId,
                     CardZone.Graveyard, eventData.PlayerIndex, 0, false);
                 break;
@@ -534,6 +549,7 @@ public sealed class DuelPresentationController : MonoBehaviour
                     eventData.Amount, true);
                 break;
             case GameEventType.BattlePositionChanged:
+                AppGameAudio.Play(Sound.CardFlip, .65f);
                 yield return ChangeBattlePosition(eventData.CardInstanceId,
                     (BattlePosition)eventData.Amount);
                 break;
@@ -553,9 +569,10 @@ public sealed class DuelPresentationController : MonoBehaviour
                     eventData.Amount);
                 break;
             case GameEventType.CardRevealed:
+                AppGameAudio.Play(Sound.CardFlip, .8f);
                 yield return SetFace(eventData.CardInstanceId, false);
-                CardInstance revealed = FindCard(eventData.CardInstanceId);
-                if (revealed != null) yield return ShowBanner("Revealed: " + revealed.Definition.CardName);
+                BotCardView revealed = FindCard(eventData.CardInstanceId);
+                if (revealed != null) yield return ShowBanner("Revealed: " + revealed.CardName);
                 break;
             case GameEventType.MonsterMaximumHealthModified:
                 visibleMonsterMaximumHealth.TryGetValue(eventData.CardInstanceId, out int maximum);
@@ -709,8 +726,8 @@ public sealed class DuelPresentationController : MonoBehaviour
                 endScale = visualRoot.InverseTransformVector(
                     anchor.TransformVector(Vector3.right)).magnitude;
         }
-        CardInstance card = FindCard(instanceId);
-        float endAngle = board.CardPresentationAngle(playerIndex,
+        BotCardView card = FindCard(instanceId);
+        float endAngle = CardPresentationAngle(playerIndex,
             zone == CardZone.MonsterZone && card != null &&
             card.BattlePosition == BattlePosition.Defense);
         float startAngle = ghost.localEulerAngles.z;
@@ -804,6 +821,7 @@ public sealed class DuelPresentationController : MonoBehaviour
         Vector2 contactCenter = target - (Vector2)(facing * Vector3.Scale(nose, ghost.localScale));
         AttachMovingMonsterStatus(pendingAttackerId, start);
         yield return PlayNetworkRotation(ghost, ghost.parent.rotation * facing);
+        AppGameAudio.Play(Sound.Attack);
         float elapsed = 0f;
         float outwardSeconds = attackSeconds * .55f;
         while (elapsed < outwardSeconds)
@@ -902,8 +920,8 @@ public sealed class DuelPresentationController : MonoBehaviour
         RectTransform ghost = GetGhost(instanceId);
         if (ghost == null) yield break;
         Quaternion start = ghost.localRotation;
-        CardInstance card = FindCard(instanceId);
-        Quaternion end = Quaternion.Euler(0f, 0f, board.CardPresentationAngle(
+        BotCardView card = FindCard(instanceId);
+        Quaternion end = Quaternion.Euler(0f, 0f, CardPresentationAngle(
             card != null ? card.OwnerPlayerIndex : before.ViewingPlayer,
             position == BattlePosition.Defense));
         for (float elapsed = 0f; elapsed < cardFlipSeconds; elapsed += Time.unscaledDeltaTime)
@@ -978,6 +996,8 @@ public sealed class DuelPresentationController : MonoBehaviour
         if (!visibleMonsterHealth.TryGetValue(instanceId, out int oldValue))
             yield break;
         int newValue = Mathf.Max(0, oldValue + delta);
+        if (newValue != oldValue)
+            AppGameAudio.Play(newValue < oldValue ? Sound.Hit : Sound.Heal);
         visibleMonsterHealth[instanceId] = newValue;
         TMP_Text label = MonsterLabel(instanceId, "HealthText");
         Vector2 target = LabelPosition(label);
@@ -994,6 +1014,8 @@ public sealed class DuelPresentationController : MonoBehaviour
     {
         int oldValue = visibleHealth[playerIndex];
         int newValue = Mathf.Max(0, oldValue + delta);
+        if (newValue != oldValue)
+            AppGameAudio.Play(newValue < oldValue ? Sound.Hit : Sound.Heal);
         visibleHealth[playerIndex] = newValue;
         TMP_Text label = PlayerLpLabel(playerIndex);
         Vector2 target = LabelPosition(label);
@@ -1022,11 +1044,11 @@ public sealed class DuelPresentationController : MonoBehaviour
         int newValue = Mathf.Max(0, oldValue + delta);
         visibleMonsterEnergy[instanceId] = newValue;
         TMP_Text label = MonsterLabel(instanceId, "EnergyText");
-        CardInstance card = FindCard(instanceId);
+        BotCardView card = FindCard(instanceId);
         if (label == null || card == null) yield break;
         yield return AnimateNumber(label, "E ", oldValue, newValue,
             CardPosition(instanceId) + Vector2.up * 70f, LabelPosition(label),
-            value => label.text = "E " + value + "/" + card.Definition.AttackEnergyRequirement);
+            value => label.text = "E " + value + "/" + card.AttackEnergyRequirement);
     }
 
     private IEnumerator AnimateNumber(
@@ -1203,11 +1225,11 @@ public sealed class DuelPresentationController : MonoBehaviour
     {
         if (ghosts.TryGetValue(instanceId, out RectTransform existing))
             return existing;
-        CardInstance instance = FindCard(instanceId);
+        BotCardView instance = FindCard(instanceId);
         if (instance == null)
             return null;
 
-        GameObject preview = board.CreateRuntimeCardPreview(instance, cardLayer);
+        GameObject preview = board.CreateRuntimeCardPreview(instance.CardId, cardLayer);
         if (preview == null)
             return null;
         preview.name = "RuntimeMovingCard_" + instanceId;
@@ -1223,7 +1245,7 @@ public sealed class DuelPresentationController : MonoBehaviour
         rect.anchoredPosition = CardPosition(instanceId);
         rect.localScale = Vector3.one * CardScale(instanceId);
         rect.localRotation = Quaternion.Euler(0f, 0f,
-            board.CardPresentationAngle(instance.OwnerPlayerIndex, false));
+            CardPresentationAngle(instance.OwnerPlayerIndex, false));
         if (before.Cards.TryGetValue(instanceId, out CardBefore old))
         {
             preview.GetComponent<CardView>()?.SetFaceDown(old.FaceDown);
@@ -1237,12 +1259,19 @@ public sealed class DuelPresentationController : MonoBehaviour
         return rect;
     }
 
-    private CardInstance FindCard(long instanceId)
+    private float CardPresentationAngle(int ownerPlayerIndex, bool defense) =>
+        DuelBoardReadOnlyDemo.CardPresentationAngle(
+            ownerPlayerIndex, defense, playbackFrame.ViewingPlayer);
+
+    private BotCardView FindCard(long instanceId)
     {
+        BotCardView current = playbackFrame?.FindCard(instanceId);
+        if (current != null)
+            return current;
         if (before != null && before.Cards.TryGetValue(
                 instanceId, out CardBefore old))
-            return old.Instance;
-        return board.Session.State.FindCard(instanceId);
+            return old.Card;
+        return null;
     }
 
     private Vector2 CardPosition(long instanceId)
@@ -1429,6 +1458,7 @@ public sealed class DuelPresentationController : MonoBehaviour
                     card.Visual.gameObject.SetActive(true);
         pendingEvents.Clear();
         before = null;
+        playbackFrame = null;
         IsPlaying = false;
         if (blocker != null)
             blocker.SetActive(false);
