@@ -84,6 +84,7 @@ public sealed partial class DeckBuilderAppController
         InitializeCatalog();
         profile = LocalDeckStore.CreatePreviewProfile(byId);
         BindUi();
+        shellSkin = new AppShellSkin(this, portraitFrame);
         OpenBuilder();
         if (deckContent.childCount < 30 || catalogContent.childCount == 0)
             throw new InvalidOperationException("Deck/catalog preview content is incomplete.");
@@ -93,6 +94,26 @@ public sealed partial class DeckBuilderAppController
         OpenProfile(); OpenSettings(); ShowPage(homePage);
         if (duelOverlayPrefab == null || avatarSprites == null || avatarSprites.Length == 0)
             throw new InvalidOperationException("Profile avatars or result prefab are missing.");
+
+        Button duelButton = buttonReferences.Find(item => item.key == "MainMenu/Pve").button;
+        if (duelButton.GetComponent<Image>().type != Image.Type.Sliced ||
+            duelButton.GetComponentInChildren<TMP_Text>(true).text != "DUEL MODE")
+            throw new InvalidOperationException("The AppShell skin did not preserve the existing Duel Mode control.");
+        duelButton.onClick.Invoke();
+        if (duelModePanel == null || !duelModePanel.activeInHierarchy)
+            throw new InvalidOperationException("The styled Duel Mode control did not open the bot picker.");
+        duelModePanel.transform.Find("Normal").GetComponent<Button>().onClick.Invoke();
+        if (duelDeckPanel == null || !duelDeckPanel.activeInHierarchy || !confirmDuelDeck.interactable)
+            throw new InvalidOperationException("The styled bot picker did not open a usable deck picker.");
+        confirmDuelDeck.onClick.Invoke();
+        if (openingPanel == null || !openingPanel.activeInHierarchy)
+            throw new InvalidOperationException("The styled deck picker did not open the shared starting-player screen.");
+        foreach (var frame in portraitFrame.GetComponentsInChildren<Image>(true))
+        {
+            if ((frame.name == "ButtonBorder" || frame.name == "ButtonGlow" || frame.name == "SurfaceEdge") &&
+                frame.raycastTarget)
+                throw new InvalidOperationException("A decorative AppShell layer intercepts input.");
+        }
     }
 #endif
 

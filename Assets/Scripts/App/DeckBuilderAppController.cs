@@ -60,6 +60,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
     private SortMode sortMode = SortMode.Name;
     private float catalogHeight = 1120f;
     private bool saveRequiresExplicitAction;
+    private AppShellSkin shellSkin;
 
     private static readonly Color Navy = new Color(.035f, .095f, .18f, .98f);
     private static readonly Color Blue = new Color(.045f, .22f, .43f, 1f);
@@ -86,6 +87,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
             return;
         }
         BindUi();
+        shellSkin = new AppShellSkin(this, portraitFrame);
         AppAudioSettings.Apply(profile.settings);
         nameInput.SetTextWithoutNotify(profile.guestName);
         ShowPage(AppMatchLaunch.ReturningHome ? homePage : entryPage);
@@ -616,10 +618,12 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
 
     private void OpenModalPanel(GameObject panel)
     {
+        bool alreadyVisible = panel.activeInHierarchy;
         modalLayer.SetActive(true);
         foreach (Transform child in modalLayer.transform)
             child.gameObject.SetActive(child.gameObject == panel || child.name == "Dim");
         panel.transform.SetAsLastSibling();
+        shellSkin?.Apply(panel, modal: true, animate: Application.isPlaying && !alreadyVisible);
     }
 
     private void CloseModal()
@@ -636,6 +640,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
 
     private void ShowPage(GameObject page)
     {
+        bool alreadyVisible = page.activeInHierarchy;
         entryPage.SetActive(page == entryPage);
         homePage.SetActive(page == homePage);
         builderPage.SetActive(page == builderPage);
@@ -643,6 +648,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
         if (settingsPage != null) settingsPage.SetActive(page == settingsPage);
         if (page == homePage && profile != null) RefreshHome();
         if (modalLayer != null) CloseModal();
+        shellSkin?.Apply(page, modal: false, animate: Application.isPlaying && !alreadyVisible);
     }
 
     private void CardTile(RectTransform parent, CardData card,

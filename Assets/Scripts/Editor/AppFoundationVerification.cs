@@ -48,7 +48,9 @@ public static class AppFoundationVerification
             SavedDeck forty = new SavedDeck { name = "Forty card verification", cardIds = new List<string>(initial.decks[0].cardIds) };
             foreach (string id in catalog.Keys)
             {
-                while (forty.cardIds.Count < 40 && LocalDeckStore.CanAdd(forty, id, out _)) forty.cardIds.Add(id);
+                while (forty.cardIds.Count < 40 &&
+                    LocalDeckStore.CanAdd(forty, id, out _, catalog[id].MaxCopiesPerDeck))
+                    forty.cardIds.Add(id);
             }
             Require(forty.cardIds.Count == 40, "Could not assemble a 40-card legal test deck.");
             VerifySession(forty, initial.decks[0], catalog);
