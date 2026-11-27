@@ -3,14 +3,14 @@ using System.Text;
 // Versioned room envelope and bounded match channel. Never transmit seeds/account tokens.
 public static class PvpRoomProtocol
 {
-    public const ushort Version = 4;
-    public const string Channel = "card.room.v4";
-    public const string MatchChannel = "card.duel.v4";
+    public const ushort Version = 6;
+    public const string Channel = "card.room.v6";
+    public const string MatchChannel = "card.duel.v6";
     public const int MaxPayloadBytes = 32768;
     public const byte Welcome = 1, Ready = 2, Ping = 3, Pong = 4;
     public const int PacketBytes = sizeof(byte) + sizeof(int);
     public const int MaxCodeLength = 12;
-    private const string Handshake = "card-room/4";
+    private const string Handshake = "card-room/6";
 
     public static byte[] ConnectionData => Encoding.ASCII.GetBytes(Handshake);
 

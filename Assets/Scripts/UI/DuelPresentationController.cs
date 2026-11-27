@@ -51,6 +51,7 @@ public sealed class DuelPresentationController : MonoBehaviour
 
     private readonly List<GameEvent> pendingEvents = new List<GameEvent>();
     private DuelPresentationFrame playbackFrame;
+    private bool waitingForConfirmation;
     private readonly Dictionary<long, RectTransform> ghosts =
         new Dictionary<long, RectTransform>();
     private readonly Dictionary<long, int> visibleMonsterHealth =
@@ -84,54 +85,14 @@ public sealed class DuelPresentationController : MonoBehaviour
 
     public bool IsPlaying { get; private set; }
     public bool HasPendingEvents => pendingEvents.Count > 0;
-    public bool IsBusy => IsPlaying || HasPendingEvents;
+    public bool IsBusy => IsPlaying || HasPendingEvents || waitingForConfirmation;
 
-    // Shared timing/curve for accepted online snapshots; no remote GameState is reconstructed.
-    public IEnumerator PlayNetworkMotion(RectTransform visual, Vector3 target, Vector3 scale, bool attack, bool fast = false)
-    {
-        Vector3 origin = visual.position, originalScale = visual.localScale;
-        float duration = attack ? attackSeconds * .5f : fast ? fastDrawSeconds : cardMoveSeconds;
-        for (float elapsed = 0; elapsed < duration; elapsed += Time.unscaledDeltaTime)
-        {
-            float t = motionCurve.Evaluate(Mathf.Clamp01(elapsed / duration));
-            visual.position = Vector3.LerpUnclamped(origin, target, t);
-            visual.localScale = Vector3.LerpUnclamped(originalScale, scale, t);
-            yield return null;
-        }
-        visual.position = target; visual.localScale = scale;
-        if (!attack) yield break;
-        for (float elapsed = 0; elapsed < duration; elapsed += Time.unscaledDeltaTime)
-        {
-            float t = motionCurve.Evaluate(Mathf.Clamp01(elapsed / duration));
-            visual.position = Vector3.LerpUnclamped(target, origin, t);
-            visual.localScale = Vector3.LerpUnclamped(scale, originalScale, t);
-            yield return null;
-        }
-        visual.position = origin; visual.localScale = originalScale;
-    }
-
-    public IEnumerator PlayNetworkBanner(string message) { yield return ShowBanner(message); }
-
-    public IEnumerator PlayNetworkRotation(RectTransform visual, Quaternion rotation)
+    private IEnumerator RotateCard(RectTransform visual, Quaternion rotation)
     {
         Quaternion before = visual.rotation;
         for (float elapsed = 0; elapsed < cardFlipSeconds; elapsed += Time.unscaledDeltaTime)
         { visual.rotation = Quaternion.Slerp(before, rotation, elapsed / cardFlipSeconds); yield return null; }
         visual.rotation = rotation;
-    }
-
-    public IEnumerator PlayNetworkNumber(TMP_Text label, string prefix, int before, int after, int maximum = -1)
-    {
-        if (label == null || before == after) yield break;
-        for (float elapsed = 0; elapsed < numberSeconds; elapsed += Time.unscaledDeltaTime)
-        {
-            int current = Mathf.RoundToInt(Mathf.Lerp(before, after, elapsed / numberSeconds));
-            if (maximum >= 0) DuelMonsterZoneStatusView.SetHealthText(label, current, maximum);
-            else label.text = prefix + current;
-            yield return null;
-        }
-        if (maximum >= 0) DuelMonsterZoneStatusView.SetHealthText(label, after, maximum);
-        else label.text = prefix + after;
     }
 
     public void Initialize(DuelBoardReadOnlyDemo duelBoard)
@@ -280,7 +241,7 @@ public sealed class DuelPresentationController : MonoBehaviour
     internal void PlayOpeningDeal(DuelPresentationFrame frame, Action renderFinal,
         Action onComplete = null)
     {
-        if (IsBusy || before != null || visualRoot == null)
+        if (IsPlaying || HasPendingEvents || before != null || visualRoot == null)
             return;
 
         AppGameAudio.StartDuelMusic(transform);
@@ -345,7 +306,7 @@ public sealed class DuelPresentationController : MonoBehaviour
             Zone = zone,
             Owner = playerIndex,
             Index = index,
-            FaceDown = card.IsFaceDown ||
+            FaceDown = zone == CardZone.Deck || card.IsFaceDown ||
                 (zone == CardZone.Hand && playerIndex != before.ViewingPlayer),
             Health = card.CurrentHealth,
             MaximumHealth = card.MaximumHealth,
@@ -399,7 +360,7 @@ public sealed class DuelPresentationController : MonoBehaviour
         renderFinal();
         hiddenGraveStatuses.Clear();
         before = null;
-        blocker.SetActive(false);
+        blocker.SetActive(waitingForConfirmation);
         IsPlaying = false;
         if (!completedFrame.HasOpenResponseWindow)
         {
@@ -443,7 +404,7 @@ public sealed class DuelPresentationController : MonoBehaviour
         renderFinal();
         before = null;
         playbackFrame = null;
-        blocker.SetActive(false);
+        blocker.SetActive(waitingForConfirmation);
         IsPlaying = false;
         onComplete?.Invoke();
     }
@@ -486,6 +447,8 @@ public sealed class DuelPresentationController : MonoBehaviour
     private IEnumerator PlayDraw(
         long instanceId, int playerIndex, float duration, Action onComplete = null)
     {
+        if (!before.Cards.ContainsKey(instanceId))
+            AddCard(playbackFrame.FindCard(instanceId), CardZone.Deck, playerIndex, 0);
         AppGameAudio.Play(Sound.CardDraw, .75f);
         yield return MoveCardTo(instanceId, CardZone.Hand, playerIndex, 0,
             playerIndex != before.ViewingPlayer, duration);
@@ -820,7 +783,7 @@ public sealed class DuelPresentationController : MonoBehaviour
         Vector3 nose = new Vector3(ghost.rect.center.x, ghost.rect.yMax, 0f);
         Vector2 contactCenter = target - (Vector2)(facing * Vector3.Scale(nose, ghost.localScale));
         AttachMovingMonsterStatus(pendingAttackerId, start);
-        yield return PlayNetworkRotation(ghost, ghost.parent.rotation * facing);
+        yield return RotateCard(ghost, ghost.parent.rotation * facing);
         AppGameAudio.Play(Sound.Attack);
         float elapsed = 0f;
         float outwardSeconds = attackSeconds * .55f;
@@ -1266,12 +1229,12 @@ public sealed class DuelPresentationController : MonoBehaviour
     private BotCardView FindCard(long instanceId)
     {
         BotCardView current = playbackFrame?.FindCard(instanceId);
-        if (current != null)
+        if (current != null && current.CardId != DuelBoardState.HiddenCardId)
             return current;
         if (before != null && before.Cards.TryGetValue(
                 instanceId, out CardBefore old))
             return old.Card;
-        return null;
+        return current;
     }
 
     private Vector2 CardPosition(long instanceId)
@@ -1441,8 +1404,18 @@ public sealed class DuelPresentationController : MonoBehaviour
         ghosts.Clear();
     }
 
-    private void OnDisable()
+    internal void SetWaitingForConfirmation(bool waiting)
     {
+        waitingForConfirmation = waiting;
+        if (blocker != null)
+            blocker.SetActive(IsPlaying || waiting);
+    }
+
+    private void OnDisable() => StopPlayback();
+
+    internal void StopPlayback()
+    {
+        StopAllCoroutines();
         ClearAttackDeclaration();
         pendingAttackerId = 0;
         pendingAttackTargetId = 0;
@@ -1459,6 +1432,7 @@ public sealed class DuelPresentationController : MonoBehaviour
         pendingEvents.Clear();
         before = null;
         playbackFrame = null;
+        waitingForConfirmation = false;
         IsPlaying = false;
         if (blocker != null)
             blocker.SetActive(false);

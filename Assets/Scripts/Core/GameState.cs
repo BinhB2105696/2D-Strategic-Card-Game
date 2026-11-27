@@ -48,12 +48,15 @@ public sealed partial class GameState
         GameConfig config,
         uint seed,
         IReadOnlyList<CardDefinition> playerOneDeck,
-        IReadOnlyList<CardDefinition> playerTwoDeck)
+        IReadOnlyList<CardDefinition> playerTwoDeck,
+        int? firstPlayer = null)
     {
         if (config == null)
         {
             throw new ArgumentNullException(nameof(config));
         }
+        if (firstPlayer.HasValue && (firstPlayer.Value < 0 || firstPlayer.Value > 1))
+            throw new ArgumentOutOfRangeException(nameof(firstPlayer));
 
         ValidateDeck(config, playerOneDeck, nameof(playerOneDeck));
         ValidateDeck(config, playerTwoDeck, nameof(playerTwoDeck));
@@ -66,7 +69,8 @@ public sealed partial class GameState
 
         gameState.Random.Shuffle(gameState.players[0].MutableDeck);
         gameState.Random.Shuffle(gameState.players[1].MutableDeck);
-        gameState.CurrentPlayerIndex = gameState.Random.NextInt(2);
+        int seededFirstPlayer = gameState.Random.NextInt(2);
+        gameState.CurrentPlayerIndex = firstPlayer ?? seededFirstPlayer;
 
         gameState.players[0].DrawCards(config.StartingHandSize);
         gameState.players[1].DrawCards(config.StartingHandSize);

@@ -13,10 +13,6 @@ public sealed partial class DeckBuilderAppController
 
     private void OpenPvpRoom()
     {
-        if (profile.decks.Count == 0) { SetMessage("Save a valid deck first."); return; }
-        SavedDeck selected = profile.decks[profile.selectedDeck];
-        if (!LocalDeckStore.Validate(selected, byId, GameConfig.CreateDefault(), out string error))
-        { SetMessage(error); return; }
         if (pvpRoom == null)
         {
             pvpRoom = gameObject.AddComponent<PvpRoomConnection>();
@@ -27,7 +23,7 @@ public sealed partial class DeckBuilderAppController
             try
             {
                 pvpDuel = gameObject.AddComponent<PvpDuelCoordinator>();
-                pvpDuel.Initialize(pvpRoom, byId, selected, profile.guestName, profile.avatarIndex);
+                pvpDuel.Initialize(pvpRoom, byId, profile.guestName, profile.avatarIndex);
                 pvpDuel.Changed += RefreshPvpRoom;
             }
             catch (System.Exception exception)
@@ -38,21 +34,29 @@ public sealed partial class DeckBuilderAppController
                 return;
             }
         }
-        pvpDuel.SetLocalDeck(selected, profile.guestName, profile.avatarIndex);
+        pvpDuel.SetLocalPlayer(profile.guestName, profile.avatarIndex);
         if (pvpPanel == null)
         {
             RectTransform panel = Panel(modalLayer.transform, "PvpRoomPanel", Navy,
                 70, 330, 940, 1270).rectTransform;
             pvpPanel = panel.gameObject;
             Label(panel, "Title", "PVP ROOM", 48, Gold, 35, 35, 870, 85);
-            Label(panel, "Scope", "BOTH PLAYERS PRESS READY TO START", 26,
+            Label(panel, "Scope", "CHOOSE DECKS, THEN PLAY FOR FIRST TURN", 26,
                 Cyan, 35, 125, 870, 65);
             pvpCode = Label(panel, "RoomCode", "ROOM CODE: ------", 43, Gold, 35, 210, 870, 80);
             pvpCopy = ButtonAt(panel, "Copy", "COPY CODE", 30, 270, 310, 400, 80, Blue,
                 () => GUIUtility.systemCopyBuffer = pvpRoom.Code);
             pvpCreate = ButtonAt(panel, "Create", "CREATE ROOM", 36,
                 70, 420, 800, 105, Blue, async () =>
-                { if (pvpRoom.Connected) pvpDuel.Ready(); else await pvpRoom.CreateAsync(); });
+                {
+                    if (pvpRoom.Connected)
+                        OpenDuelDeckSelection(deck =>
+                        {
+                            OpenModalPanel(pvpPanel);
+                            pvpDuel.Ready(deck);
+                        }, () => OpenModalPanel(pvpPanel));
+                    else await pvpRoom.CreateAsync();
+                });
             pvpInput = Input(panel, "JoinCode", "", 70, 555, 800, 85, "ENTER ROOM CODE");
             pvpInput.characterLimit = PvpRoomProtocol.MaxCodeLength;
             pvpInput.contentType = TMP_InputField.ContentType.Alphanumeric;
@@ -89,12 +93,22 @@ public sealed partial class DeckBuilderAppController
             pvpStatus.text += "\nYou: " + (view.myReady ? "READY" : "not ready") +
                 " / Opponent: " + (view.opponentReady ? "READY" : "not ready");
         pvpCreate.GetComponentInChildren<TMP_Text>().text = pvpRoom.Connected
-            ? (view != null && view.myReady ? "READY - WAITING" : "READY TO DUEL") : "CREATE ROOM";
+            ? (view != null && view.myReady ? "READY - WAITING" : "CHOOSE DECK") : "CREATE ROOM";
         pvpCreate.interactable = pvpRoom.CanOpen || (pvpDuel != null && pvpDuel.CanReady);
         pvpJoin.interactable = pvpInput.interactable = pvpRoom.CanOpen;
         pvpPing.interactable = pvpRoom.CanPing;
         pvpCopy.interactable = !string.IsNullOrEmpty(pvpRoom.Code);
         pvpLeave.interactable = !pvpRoom.CanOpen;
+        if (pvpRoom.Connected && view != null && !view.started && view.opening?.round > 0)
+        {
+            RefreshOnlineOpening(view);
+            return;
+        }
+        if (showingOnlineOpening)
+        {
+            showingOnlineOpening = false;
+            if (openingPanel != null && openingPanel.activeSelf) OpenModalPanel(pvpPanel);
+        }
         if (view != null && view.started) RefreshPvpBattle(view);
     }
 }

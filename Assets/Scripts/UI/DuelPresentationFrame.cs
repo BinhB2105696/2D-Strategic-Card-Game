@@ -14,7 +14,7 @@ internal sealed class DuelPresentationFrame
         public IReadOnlyList<BotCardView> SpellTrapZones { get; }
         public BotCardView FieldSpell { get; }
 
-        internal Player(PlayerState player, Dictionary<long, BotCardView> cardsById)
+        internal Player(DuelBoardState.Player player, Dictionary<long, BotCardView> cardsById)
         {
             Health = player.Health;
             Energy = player.AvailableEnergy;
@@ -40,7 +40,7 @@ internal sealed class DuelPresentationFrame
 
     // The local match can supply card art for a flip later in the animation.
     // Online frames must use only data the host has disclosed to that seat.
-    internal DuelPresentationFrame(GameState state, int viewingPlayer)
+    internal DuelPresentationFrame(DuelBoardState state, int viewingPlayer)
     {
         ViewingPlayer = viewingPlayer;
         TurnNumber = state.TurnNumber;

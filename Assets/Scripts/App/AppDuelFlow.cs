@@ -28,10 +28,16 @@ public sealed class AppDuelFlow : MonoBehaviour
 
     public void ShowNetworkResult(PvpMatchView view, string warning)
     {
+        ShowResult(view.outcome, "PvP vs " + view.names[1 - view.seat] + "\nTurns: " + view.turn +
+            "\n" + view.reason + (string.IsNullOrEmpty(warning) ? "" : "\n" + warning));
+    }
+
+    private void ShowResult(string result, string details)
+    {
         panel.SetActive(true);
-        title.text = view.outcome == "Win" ? "VICTORY" : view.outcome == "Loss" ? "DEFEAT" : "DRAW";
-        description.text = "PvP vs " + view.names[1 - view.seat] + "\nTurns: " + view.turn +
-            "\n" + view.reason + (string.IsNullOrEmpty(warning) ? "" : "\n" + warning);
+        cancel.gameObject.SetActive(false);
+        title.text = result == "Win" ? "VICTORY" : result == "Loss" ? "DEFEAT" : "DRAW";
+        description.text = details;
     }
 
     public void Initialize(DuelBoardReadOnlyDemo duelBoard, AppMatchRequest match, CardData[] opponent)
@@ -59,10 +65,8 @@ public sealed class AppDuelFlow : MonoBehaviour
             outcome = board.Session.State.WinnerPlayerIndex < 0 ? "Draw" :
                 board.Session.State.WinnerPlayerIndex == 0 ? "Win" : "Loss";
             board.CloseCardWindows();
-            panel.SetActive(true); cancel.gameObject.SetActive(false);
-            title.text = outcome == "Draw" ? "DRAW" : outcome == "Win" ? "VICTORY" : "DEFEAT";
-            description.text = request.deck.name + "\nTurns: " + board.Session.State.TurnNumber +
-                (usedAuto ? "\nAuto / practice match" : "\nPvE vs " + request.OpponentName);
+            ShowResult(outcome, request.deck.name + "\nTurns: " + board.Session.State.TurnNumber +
+                (usedAuto ? "\nAuto / practice match" : "\nPvE vs " + request.OpponentName));
             SaveResult();
         }
         else if (pendingExit && !resultShown && !panel.activeSelf)

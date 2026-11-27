@@ -16,17 +16,19 @@ public sealed class GameSession
         GameConfig config,
         uint seed,
         IReadOnlyList<CardDefinition> playerOneDeck,
-        IReadOnlyList<CardDefinition> playerTwoDeck)
+        IReadOnlyList<CardDefinition> playerTwoDeck,
+        int? firstPlayer = null)
     {
         GameState state = GameState.CreateNewMatch(
             config,
             seed,
             playerOneDeck,
-            playerTwoDeck);
+            playerTwoDeck,
+            firstPlayer);
 
         return new GameSession(
             state,
-            new MatchLog(state.Random.InitialSeed));
+            new MatchLog(state.Random.InitialSeed, state.CurrentPlayerIndex));
     }
 
     public ActionResult TryApply(GameAction action)

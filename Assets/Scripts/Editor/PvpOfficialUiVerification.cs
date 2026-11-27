@@ -40,21 +40,23 @@ public static class PvpOfficialUiVerification
                     component is DuelPresentationController) component.enabled = false;
             var helper = new GameObject("PvpPreviewServices"); SceneManager.MoveGameObjectToScene(helper, preview);
             var room = helper.AddComponent<PvpRoomConnection>(); var coordinator = helper.AddComponent<PvpDuelCoordinator>();
-            string[] deck = catalog.Keys.OrderBy(id => id, StringComparer.Ordinal).Take(10)
-                .SelectMany(id => Enumerable.Repeat(id, 3)).ToArray();
-            var profile = new LocalPlayerProfile { decks = new List<SavedDeck> { new SavedDeck { name = "Preview", cardIds = deck.ToList() } } };
+            string[] deck = catalog.Keys.OrderBy(id => id, StringComparer.Ordinal)
+                .SelectMany(id => Enumerable.Repeat(id, catalog[id].MaxCopiesPerDeck))
+                .Take(GameConfig.CreateDefault().MinimumDeckSize).ToArray();
+            var selectedDeck = new SavedDeck { name = "Preview", cardIds = deck.ToList() };
             CardDefinition[] definitions = catalog.Values.Select(CardDataConverter.ToDefinition).ToArray();
             var authority = new PvpDuelAuthority(definitions, PvpCatalogFingerprint.Compute(definitions), 42, ids => null);
             string fingerprint = PvpCatalogFingerprint.Compute(definitions);
             authority.Ready(0, fingerprint, "Preview A", deck); authority.Ready(1, fingerprint, "Preview B", deck);
+            PvpAuthorityChecks.ResolveOpening(authority, 0);
             authority.BoardReady(0); authority.BoardReady(1);
             var view = clone.AddComponent<PvpOfficialDuelView>();
-            view.Configure(clone.GetComponent<DuelBoardReadOnlyDemo>(), coordinator, room, catalog, profile, null, null, overlay, () => { });
+            view.Configure(clone.GetComponent<DuelBoardReadOnlyDemo>(), coordinator, room, catalog, selectedDeck, null, null, overlay, () => { });
             PvpMatchView received = JsonUtility.FromJson<PvpMatchMessage>(JsonUtility.ToJson(
                 new PvpMatchMessage { kind = "view", view = authority.View(0) })).view;
             if (received.choices == null || received.seconds == null || received.seconds.Length != 2 || received.query == null)
                 throw new InvalidOperationException("The clock/action snapshot failed its native JSON round-trip.");
-            view.VerifyPreviewLayout(received);
+            view.VerifyPreviewLayout(received, Array.Empty<GameAction>());
             if (clone.GetComponent<DuelBoardReadOnlyDemo>().Session != null)
                 throw new InvalidOperationException("PvP presentation accidentally created a local GameSession.");
             Transform timer = clone.transform.Find("SafeAreaRoot/HudLayer/PvpTurnTimer");

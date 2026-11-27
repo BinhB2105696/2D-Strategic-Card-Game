@@ -16,7 +16,7 @@ public sealed class PvpDuelCoordinator : MonoBehaviour
     private PvpRoomConnection room;
     private Dictionary<string, CardData> cards;
     private CardDefinition[] definitions;
-    private string[] deck;
+    internal SavedDeck MatchDeck { get; private set; }
     private string localDisplayName, fingerprint;
     private PvpDuelAuthority authority;
     private bool hadPeer;
@@ -27,28 +27,35 @@ public sealed class PvpDuelCoordinator : MonoBehaviour
     private PvpActionQuery localQuery = new PvpActionQuery(), remoteQuery = new PvpActionQuery();
     private int journalSequence;
     private int localAvatar;
+    private int chosenOpeningRound;
+    private DuelOpeningChoice chosenOpening;
+    private Guid openingNonce;
+    private readonly Queue<PvpPresentationBatch> presentation = new Queue<PvpPresentationBatch>();
+    private readonly List<GameAction> uiActions = new List<GameAction>();
+    private int actionRevision = -1, actionTotal, publishedRevision = -1, receivedPresentation, presentationSeat;
+    private string presentationMatchId;
     public readonly List<string> Journal = new List<string>();
     public float RemainingSeconds => View == null || View.seconds == null ? 120 :
         Mathf.Max(0, View.seconds[View.timerActor] - (View.clockStarted && !View.finished ?
             (float)(Time.realtimeSinceStartupAsDouble - receivedAt) : 0));
 
     public void Initialize(PvpRoomConnection connection, IReadOnlyDictionary<string, CardData> catalog,
-        SavedDeck selectedDeck, string displayName, int avatarIndex = 0)
+        string displayName, int avatarIndex = 0)
     {
         room = connection;
         cards = catalog.ToDictionary(item => item.Key, item => item.Value, StringComparer.Ordinal);
         definitions = cards.Values.Select(CardDataConverter.ToDefinition).ToArray();
         fingerprint = PvpCatalogFingerprint.Compute(definitions);
-        SetLocalDeck(selectedDeck, displayName, avatarIndex);
+        SetLocalPlayer(displayName, avatarIndex);
         room.Changed += ConnectionChanged;
         room.PayloadReceived += Receive;
         ConnectionChanged();
     }
 
-    public void SetLocalDeck(SavedDeck selectedDeck, string displayName, int avatarIndex = 0)
+    public void SetLocalPlayer(string displayName, int avatarIndex = 0)
     {
         if (room != null && room.Connected) return;
-        deck = selectedDeck.cardIds.ToArray(); localDisplayName = PvpDuelAuthority.CleanName(displayName);
+        localDisplayName = PvpDuelAuthority.CleanName(displayName);
         localAvatar = Mathf.Clamp(avatarIndex, 0, 31);
     }
 
@@ -56,6 +63,7 @@ public sealed class PvpDuelCoordinator : MonoBehaviour
     {
         if (View != null && !View.finished) return;
         View = null; authority = null; Notice = ""; Pending = false;
+        ResetPresentation();
         Changed?.Invoke();
     }
 
@@ -67,6 +75,7 @@ public sealed class PvpDuelCoordinator : MonoBehaviour
             localPage = remotePage = 0;
             localQuery = new PvpActionQuery(); remoteQuery = new PvpActionQuery();
             Journal.Clear(); journalSequence = 0;
+            ResetPresentation();
             if (room.IsHost)
             {
                 uint seed = BitConverter.ToUInt32(Guid.NewGuid().ToByteArray(), 0);
@@ -99,10 +108,55 @@ public sealed class PvpDuelCoordinator : MonoBehaviour
             GameConfig.CreateDefault(), out string error) ? null : error;
     }
 
-    public void Ready() => Submit(new PvpMatchMessage
-    { kind = "ready", fingerprint = fingerprint, name = localDisplayName, deck = (string[])deck.Clone(), avatar = localAvatar });
-    public void Act(int index) => Submit(new PvpMatchMessage
-    { kind = "act", matchId = View?.matchId, revision = View?.revision ?? -1, action = index });
+    internal void Ready(SavedDeck selected)
+    {
+        if (!CanReady || selected == null) return;
+        MatchDeck = new SavedDeck { deckId = selected.deckId, name = selected.name, cardIds = new List<string>(selected.cardIds) };
+        Submit(new PvpMatchMessage
+        {
+            kind = "ready", matchId = View.matchId, fingerprint = fingerprint, name = localDisplayName,
+            deck = MatchDeck.cardIds.ToArray(), avatar = localAvatar
+        });
+    }
+
+    internal void ChooseOpening(DuelOpeningChoice choice)
+    {
+        PvpOpeningView opening = View?.opening;
+        if (opening == null || opening.round <= 0 || opening.winner >= 0 || opening.myCommitted ||
+            Pending || !room.Connected || !DuelOpening.IsChoice(choice)) return;
+        chosenOpeningRound = opening.round;
+        chosenOpening = choice;
+        openingNonce = Guid.NewGuid();
+        Submit(new PvpMatchMessage
+        {
+            kind = "opening-commit", matchId = View.matchId, openingRound = opening.round,
+            openingCommitment = DuelOpening.Commitment(View.matchId, opening.round, View.seat, choice, openingNonce)
+        });
+    }
+
+    internal void ConfirmOpening()
+    {
+        PvpOpeningView opening = View?.opening;
+        if (opening == null || opening.round <= 0 || opening.winner < 0 || opening.myConfirmed ||
+            Pending || !room.Connected) return;
+        Submit(new PvpMatchMessage
+        { kind = "opening-confirm", matchId = View.matchId, openingRound = opening.round });
+    }
+
+    private void RevealOpeningIfReady()
+    {
+        PvpOpeningView opening = View?.opening;
+        if (opening == null || opening.round <= 0 || opening.round != chosenOpeningRound ||
+            !opening.bothCommitted || opening.myRevealed || Pending || !room.Connected) return;
+        Submit(new PvpMatchMessage
+        {
+            kind = "opening-reveal", matchId = View.matchId, openingRound = opening.round,
+            openingChoice = chosenOpening, openingNonce = openingNonce.ToString("N")
+        });
+    }
+    public void Act(int index) => Act(index, View?.revision ?? -1, false);
+    internal void Act(int index, int revision, bool finishTurn) => Submit(new PvpMatchMessage
+    { kind = "act", matchId = View?.matchId, revision = revision, action = index, finishTurn = finishTurn });
     public void Page(int page) => Submit(new PvpMatchMessage { kind = "page", page = page, query = View?.query });
     public void Filter(PvpActionQuery query) => Submit(new PvpMatchMessage { kind = "page", query = query });
     public void BoardReady() => Submit(new PvpMatchMessage { kind = "board-ready", matchId = View?.matchId });
@@ -127,9 +181,17 @@ public sealed class PvpDuelCoordinator : MonoBehaviour
             PvpMatchMessage message = JsonUtility.FromJson<PvpMatchMessage>(json);
             if (message == null || message.protocol != PvpRoomProtocol.Version) return;
             if (room.IsHost) Handle(message, 1 - hostSeat, true);
+            else if (message.kind == "presentation" && message.presentation != null)
+                ReceivePresentation(message.presentation);
+            else if (message.kind == "ui-actions" && message.actionPage != null)
+                ReceiveActions(message.actionPage);
             else if (message.kind == "view" && ValidView(message.view) &&
                 (View == null || message.view.matchId != View.matchId || message.view.revision >= View.revision))
             {
+                if (message.view.started && (message.view.matchId != presentationMatchId ||
+                    message.view.presentationSequence != receivedPresentation ||
+                    message.view.revision != actionRevision || uiActions.Count != actionTotal))
+                    throw new InvalidOperationException("The duel presentation or action sequence is incomplete.");
                 View = message.view; Pending = false; Notice = View.notice;
                 CaptureView();
                 if (View.finished)
@@ -157,12 +219,28 @@ public sealed class PvpDuelCoordinator : MonoBehaviour
                     if (remote && result.finished && message.matchId == result.matchId && message.revision == result.revision)
                     { resultAcknowledged = true; Changed?.Invoke(); }
                     return;
-                case "ready": error = authority.Ready(actor, message.fingerprint, message.name, message.deck, message.avatar); break;
+                case "ready":
+                    error = message.matchId == View.matchId
+                        ? authority.Ready(actor, message.fingerprint, message.name, message.deck, message.avatar) : "Match changed.";
+                    break;
+                case "opening-commit":
+                    error = message.matchId == View.matchId
+                        ? authority.CommitOpening(actor, message.openingRound, message.openingCommitment) : "Match changed.";
+                    break;
+                case "opening-reveal":
+                    error = message.matchId == View.matchId
+                        ? authority.RevealOpening(actor, message.openingRound, message.openingChoice, message.openingNonce) : "Match changed.";
+                    break;
+                case "opening-confirm":
+                    error = message.matchId == View.matchId
+                        ? authority.ConfirmOpening(actor, message.openingRound) : "Match changed.";
+                    break;
                 case "board-ready":
                     if (message.matchId == View.matchId) authority.BoardReady(actor);
                     break;
                 case "act":
-                    error = message.matchId == View.matchId ? authority.Act(actor, message.revision, message.action) : "Match changed.";
+                    error = message.matchId == View.matchId
+                        ? authority.Act(actor, message.revision, message.action, message.finishTurn) : "Match changed.";
                     localPage = remotePage = 0;
                     localQuery = new PvpActionQuery(); remoteQuery = new PvpActionQuery(); break;
                 case "surrender":
@@ -194,11 +272,97 @@ public sealed class PvpDuelCoordinator : MonoBehaviour
 
     private void Publish(string localError = null, string remoteError = null)
     {
-        View = authority.View(hostSeat, localPage, localError, localQuery); Notice = localError ?? "";
+        PvpMatchView local = authority.View(hostSeat, localPage, localError, localQuery);
+        PvpMatchView remote = authority.View(1 - hostSeat, remotePage, remoteError, remoteQuery);
+        foreach (PvpPresentationBatch batch in authority.TakePresentation(hostSeat))
+            ReceivePresentation(batch);
+        foreach (PvpPresentationBatch batch in authority.TakePresentation(1 - hostSeat))
+            room.SendPayload(JsonUtility.ToJson(new PvpMatchMessage { kind = "presentation", presentation = batch }));
+        if (local.started && publishedRevision != local.revision)
+        {
+            PvpLegalAction[] localActions = authority.LegalActions(hostSeat);
+            ReceiveActions(new PvpActionPage
+            { matchId = local.matchId, revision = local.revision, total = localActions.Length, entries = localActions });
+            SendActionPages(remote, authority.LegalActions(1 - hostSeat));
+            publishedRevision = local.revision;
+        }
+        View = local; Notice = localError ?? "";
         CaptureView();
-        room.SendPayload(JsonUtility.ToJson(new PvpMatchMessage
-        { kind = "view", view = authority.View(1 - hostSeat, remotePage, remoteError, remoteQuery) }));
+        room.SendPayload(JsonUtility.ToJson(new PvpMatchMessage { kind = "view", view = remote }));
         Changed?.Invoke();
+    }
+
+    internal IReadOnlyList<GameAction> ActionsFor(int revision) =>
+        revision == actionRevision && uiActions.Count == actionTotal ? uiActions : (IReadOnlyList<GameAction>)Array.Empty<GameAction>();
+
+    internal PvpPresentationBatch TakePresentation() =>
+        presentation.Count > 0 ? presentation.Dequeue() : null;
+
+    private void ReceivePresentation(PvpPresentationBatch batch)
+    {
+        if (!ValidView(batch.board) || !batch.board.started || batch.events == null ||
+            batch.events.Any(cue => cue == null || cue.player < -1 || cue.player > 1 ||
+                !Enum.IsDefined(typeof(GameEventType), cue.type)))
+            throw new InvalidOperationException("Invalid duel presentation update.");
+        if (batch.opening && receivedPresentation == 0)
+        {
+            presentationMatchId = batch.board.matchId;
+            presentationSeat = batch.board.seat;
+        }
+        if (batch.board.matchId != presentationMatchId || batch.board.seat != presentationSeat ||
+            batch.board.presentationSequence != receivedPresentation + 1 ||
+            batch.opening != (receivedPresentation == 0))
+            throw new InvalidOperationException("Duel presentation updates arrived out of sequence.");
+        receivedPresentation++;
+        presentation.Enqueue(batch);
+    }
+
+    private void SendActionPages(PvpMatchView view, PvpLegalAction[] actions)
+    {
+        const int pageSize = 48;
+        for (int offset = 0; offset == 0 || offset < actions.Length; offset += pageSize)
+        {
+            var page = new PvpActionPage
+            {
+                matchId = view.matchId, revision = view.revision, offset = offset,
+                total = actions.Length, entries = actions.Skip(offset).Take(pageSize).ToArray()
+            };
+            room.SendPayload(JsonUtility.ToJson(new PvpMatchMessage { kind = "ui-actions", actionPage = page }));
+        }
+    }
+
+    private void ReceiveActions(PvpActionPage page)
+    {
+        if (page.matchId != presentationMatchId || page.revision < actionRevision ||
+            page.entries == null || page.total < 0 || page.offset < 0 || page.entries.Length > page.total - page.offset)
+            throw new InvalidOperationException("Invalid duel action page.");
+        if (page.revision != actionRevision)
+        {
+            uiActions.Clear();
+            actionRevision = page.revision;
+            actionTotal = page.total;
+        }
+        if (page.total != actionTotal || page.offset != uiActions.Count)
+            throw new InvalidOperationException("Duel action pages arrived out of sequence.");
+        foreach (PvpLegalAction entry in page.entries)
+        {
+            if (entry == null || !Enum.IsDefined(typeof(GameActionType), entry.type))
+                throw new InvalidOperationException("Invalid presentation action.");
+            uiActions.Add(entry.ToAction(presentationSeat));
+        }
+    }
+
+    private void ResetPresentation()
+    {
+        presentation.Clear();
+        uiActions.Clear();
+        presentationMatchId = null;
+        actionRevision = publishedRevision = -1;
+        actionTotal = receivedPresentation = 0;
+        chosenOpeningRound = 0;
+        chosenOpening = DuelOpeningChoice.None;
+        openingNonce = Guid.Empty;
+        MatchDeck = null;
     }
 
     private static bool ValidView(PvpMatchView view)
@@ -213,11 +377,14 @@ public sealed class PvpDuelCoordinator : MonoBehaviour
             if (player == null || player.hand == null || player.hand.Length > 40 ||
                 player.monsters == null || player.monsters.Length != 3 || player.spells == null ||
                 player.spells.Length != 3 || player.grave == null || player.grave.Length > 40) return false;
-        return true;
+        return !view.started || (view.opponentHand != null &&
+            view.opponentHand.Length == view.players[1 - view.seat].handCount &&
+            view.opponentHand.Length <= 40);
     }
 
     private void Update()
     {
+        RevealOpeningIfReady();
         if (hadPeer && View != null && View.started && !View.finished &&
             Application.internetReachability == NetworkReachability.NotReachable)
         { room.Leave("Your network disconnected."); return; }

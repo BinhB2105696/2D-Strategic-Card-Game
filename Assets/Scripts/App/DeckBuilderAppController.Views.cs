@@ -495,25 +495,23 @@ public sealed partial class DeckBuilderAppController
             duelModePanel = panel.gameObject;
             Label(panel, "Title", "DUEL MODE", 48, Gold, 35, 45, 870, 90);
             ButtonAt(panel, "Easy", "EASY BOT", 40, 70, 175, 800, 130, Blue,
-                () => StartPve(DuelBotDifficulty.Easy));
+                () => OpenPveDeckSelection(DuelBotDifficulty.Easy));
             ButtonAt(panel, "Normal", "NORMAL BOT", 40, 70, 335, 800, 130, Blue,
-                () => StartPve(DuelBotDifficulty.Normal));
+                () => OpenPveDeckSelection(DuelBotDifficulty.Normal));
             ButtonAt(panel, "Hard", "HARD BOT", 40, 70, 495, 800, 130, Blue,
-                () => StartPve(DuelBotDifficulty.Hard));
+                () => OpenPveDeckSelection(DuelBotDifficulty.Hard));
             ButtonAt(panel, "Back", "BACK", 34, 190, 680, 560, 100, Navy, CloseModal);
         }
         OpenModalPanel(duelModePanel);
     }
 
-    private void StartPve(DuelBotDifficulty difficulty)
+    private void StartPve(DuelBotDifficulty difficulty, SavedDeck deck, int firstPlayer)
     {
-        if (profile.decks.Count == 0) { SetMessage("Save a valid deck first."); return; }
-        SavedDeck deck = profile.decks[profile.selectedDeck];
         if (!LocalDeckStore.Validate(deck, byId, GameConfig.CreateDefault(), out string error))
         { SetMessage(error); return; }
         if (!PersistProfile()) return;
         if (duelOverlayPrefab == null) { SetMessage("PvE view is missing. Prepare the editable app UI in Edit Mode."); return; }
-        AppMatchLaunch.Prepare(profile, deck, byId, CurrentAvatar(), duelOverlayPrefab, difficulty);
+        AppMatchLaunch.Prepare(profile, deck, byId, CurrentAvatar(), duelOverlayPrefab, difficulty, firstPlayer);
         SceneManager.LoadScene("SampleScene");
     }
 

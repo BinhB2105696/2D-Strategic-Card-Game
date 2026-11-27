@@ -37,7 +37,7 @@ public sealed class GameAction
     public BattlePosition BattlePosition { get; }
     public IReadOnlyList<long> TributeInstanceIds { get; }
 
-    private GameAction(
+    internal GameAction(
         GameActionType type,
         int playerIndex,
         long sourceInstanceId = 0,

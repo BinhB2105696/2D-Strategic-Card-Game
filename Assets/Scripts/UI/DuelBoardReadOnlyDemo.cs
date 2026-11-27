@@ -34,55 +34,60 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
     private TMP_FontAsset runtimeFont;
     private bool hasRenderedMatch;
     private AppMatchRequest appMatch;
+    private PvpOfficialDuelView networkDuel;
+    private DuelBoardState networkState;
     public AppDuelFlow AppFlow { get; private set; }
 
     public GameSession Session => session;
-    public Sprite NetworkCardBack => cardBackSprite;
-    public TMP_FontAsset NetworkFont => runtimeFont;
-    public void SetNetworkAvatar(string side, Sprite sprite)
-    {
-        Transform hud = transform.Find("SafeAreaRoot/HudLayer");
-        if (hud != null && sprite != null) ApplyAvatar(hud, side, sprite);
-    }
+    internal bool IsNetworkDuel => networkDuel != null;
+    internal DuelBoardState InputState => IsNetworkDuel ? networkState :
+        session == null ? null : new DuelBoardState(session.State);
 
-    public void InitializeNetworkAssets(IReadOnlyDictionary<string, CardData> catalog, Sprite avatar)
+    internal void ConfigureNetwork(PvpOfficialDuelView duel, IReadOnlyDictionary<string, CardData> catalog)
     {
-        enabled = false;
+        networkDuel = duel;
         cardsById.Clear();
         foreach (var card in catalog) cardsById[card.Key] = card.Value;
-        Transform hud = transform.Find("SafeAreaRoot/HudLayer");
-        TMP_Text sample = hud != null ? hud.GetComponentInChildren<TMP_Text>(true) : null;
-        runtimeFont = sample != null ? sample.font : TMP_Settings.defaultFontAsset;
-        Transform boardLayer = transform.Find("SafeAreaRoot/BoardLayer");
-        Transform overlay = transform.Find("SafeAreaRoot/OverlayLayer");
-        if (boardLayer != null && hud != null && overlay != null) ConfigureRuntimeSorting(boardLayer, hud, overlay);
-        ApplyBoardBackground();
-        if (hud != null)
+        cardInteraction = GetComponent<DuelCardInteractionController>() ?? gameObject.AddComponent<DuelCardInteractionController>();
+        cardInteraction.Initialize(this);
+        presentation = GetComponent<DuelPresentationController>() ?? gameObject.AddComponent<DuelPresentationController>();
+        presentation.Initialize(this);
+    }
+
+    internal void RenderNetwork(DuelBoardState state)
+    {
+        networkState = state;
+        Render(state);
+    }
+
+    internal void PresentNetwork(DuelBoardState state, IReadOnlyList<GameEvent> events, bool opening, Action onComplete)
+    {
+        var frame = new DuelPresentationFrame(state, ViewingPlayerIndex);
+        if (opening)
         {
-            ApplyAvatar(hud, "Player", avatar != null ? avatar : playerOneAvatarSprite);
-            ApplyAvatar(hud, "Opp", playerTwoAvatarSprite);
+            RenderNetwork(state);
+            presentation.PlayOpeningDeal(frame, () => RenderNetwork(state), onComplete);
+        }
+        else if (networkState != null && events.Count != 0)
+        {
+            presentation.CaptureBeforeAction(new DuelPresentationFrame(networkState, ViewingPlayerIndex));
+            presentation.Record(events);
+            presentation.PlayPending(frame, () => RenderNetwork(state), onComplete);
+        }
+        else
+        {
+            RenderNetwork(state);
+            onComplete();
         }
     }
 
-    public GameObject CreateNetworkCard(CardData data, Transform parent, float scale, bool faceDown, bool defense)
-    {
-        if (data == null)
-            foreach (CardData candidate in cardsById.Values) { data = candidate; break; }
-        if (data == null || parent == null) return null;
-        GameObject card = Instantiate(data.Category == CardCategory.Monster ? monsterCardPrefab : spellTrapCardPrefab, parent);
-        RectTransform rect = card.GetComponent<RectTransform>();
-        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
-        rect.anchoredPosition = Vector2.zero; rect.sizeDelta = new Vector2(250, 350);
-        rect.localScale = Vector3.one * scale;
-        rect.localRotation = Quaternion.Euler(0, 0, defense ? 90 : 0);
-        CardView view = card.GetComponent<CardView>();
-        view.SetCardData(data); view.SetFaceDown(faceDown);
-        return card;
-    }
+    internal void LockNetworkInput(bool locked) => presentation?.SetWaitingForConfirmation(locked);
+    internal void StopNetworkPresentation() => presentation?.StopPlayback();
+
     public bool IsPresenting => presentation != null && presentation.IsBusy;
     public bool IsEasyBotEnabled =>
         easyBotController != null && easyBotController.IsEnabled;
-    public int ViewingPlayerIndex => IsEasyBotEnabled
+    public int ViewingPlayerIndex => IsNetworkDuel ? networkDuel.Seat : IsEasyBotEnabled
         ? easyBotController.HumanPlayerIndex
         : session != null
             ? session.State.InteractionPlayerIndex
@@ -136,7 +141,8 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
                 foreach (var item in appMatch.catalog) cardsById[item.Key] = item.Value;
                 if (appMatch.avatar != null) playerOneAvatarSprite = appMatch.avatar;
             }
-            session = GameSession.Create(config, appMatch != null ? appMatch.seed : seed, playerDeck, deck);
+            session = GameSession.Create(config, appMatch != null ? appMatch.seed : seed, playerDeck, deck,
+                appMatch?.firstPlayer);
             duelLog = new DuelLogModel(session.State);
 
             presentation = GetComponent<DuelPresentationController>();
@@ -257,6 +263,8 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
 
     public ActionResult TryApplyAction(GameAction action, bool refreshBoard = true)
     {
+        if (IsNetworkDuel)
+            return networkDuel.SubmitAction(action, !refreshBoard);
         if (session == null)
             return ActionResult.Failure("The sample duel is not ready.");
         if (presentation != null && presentation.IsPlaying)
@@ -287,6 +295,9 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
             easyBotController.ControlsPlayer(playerIndex);
     }
 
+    internal bool CanUseInput(int playerIndex) =>
+        IsNetworkDuel ? networkDuel.CanAct(playerIndex) : !IsAutomatedPlayer(playerIndex);
+
     public void CloseCardWindows()
     {
         cardInteraction?.CloseAllCardWindows();
@@ -314,6 +325,11 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
     [ContextMenu("Refresh Read-Only Board")]
     public void RefreshBoard()
     {
+        if (IsNetworkDuel)
+        {
+            networkDuel.RefreshBoard();
+            return;
+        }
         if (session != null)
             PresentPendingOrRender();
     }
@@ -332,7 +348,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
     }
 
     private DuelPresentationFrame CapturePresentationFrame() =>
-        new DuelPresentationFrame(session.State, ViewingPlayerIndex);
+        new DuelPresentationFrame(new DuelBoardState(session.State), ViewingPlayerIndex);
 
     public RectTransform FindRenderedCard(long instanceId)
     {
@@ -343,9 +359,11 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
 
     public void Render(GameState state)
     {
-        if (state == null)
-            return;
+        if (state != null) Render(new DuelBoardState(state));
+    }
 
+    private void Render(DuelBoardState state)
+    {
         Transform safeArea = transform.Find("SafeAreaRoot");
         if (safeArea == null)
         {
@@ -379,21 +397,16 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         if (!state.IsFinished && state.CurrentPhase == TurnPhase.Battle &&
             !state.HasOpenResponseWindow && !state.HasPendingTriggeredEffect)
         {
-            IReadOnlyList<GameAction> legalActions = GameRules.GetLegalActions(
-                state,
-                state.InteractionPlayerIndex);
+            IReadOnlyList<GameAction> legalActions = state.LegalActions;
             foreach (GameAction legalAction in legalActions)
                 if (legalAction.Type == GameActionType.Attack)
                     readyAttackers.Add(legalAction.SourceInstanceId);
         }
 
-        int viewingPlayerIndex = IsEasyBotEnabled
-            ? easyBotController.HumanPlayerIndex
-            : state.InteractionPlayerIndex;
-        bool humanMayInteract =
-            !IsAutomatedPlayer(state.InteractionPlayerIndex);
-        PlayerState activePlayer = state.Players[viewingPlayerIndex];
-        PlayerState opponent = state.Players[1 - viewingPlayerIndex];
+        int viewingPlayerIndex = ViewingPlayerIndex;
+        bool humanMayInteract = CanUseInput(state.InteractionPlayerIndex);
+        DuelBoardState.Player activePlayer = state.Players[viewingPlayerIndex];
+        DuelBoardState.Player opponent = state.Players[1 - viewingPlayerIndex];
         RenderPlayer(
             activePlayer,
             board,
@@ -424,7 +437,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         if (hudController != null)
             hudController.RefreshPhaseControls(state);
 
-        if (state.IsFinished)
+        if (state.IsFinished && !IsNetworkDuel)
             cardInteraction?.ShowMatchResult(state);
         else if (state.HasOpenResponseWindow && humanMayInteract)
             cardInteraction?.ShowResponsePrompt();
@@ -434,7 +447,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
     }
 
     private void RenderPlayer(
-        PlayerState player,
+        DuelBoardState.Player player,
         Transform board,
         Transform hud,
         string side,
@@ -445,18 +458,19 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         SetText(hud, side + "_EnergyWidget/ValueText",
             player.AvailableEnergy.ToString());
         SetText(board, side + "_PileColumn/" + side + "_DeckZone/CountText",
-            player.Deck.Count.ToString());
+            player.DeckCount.ToString());
         SetText(board, side + "_PileColumn/" + side + "_GraveyardZone/CountText",
             player.Graveyard.Count.ToString());
-        ApplyAvatar(hud, side, GetAvatar(player.PlayerIndex));
-        if (appMatch != null)
+        ApplyAvatar(hud, side, networkDuel?.Avatar(player.PlayerIndex) ?? GetAvatar(player.PlayerIndex));
+        if (appMatch != null || IsNetworkDuel)
         {
             Transform name = FindPath(hud, side + "_HUD/NameText");
             TMP_Text label = name != null ? name.GetComponent<TMP_Text>() : null;
             if (label != null)
             {
                 label.richText = false;
-                label.text = player.PlayerIndex == 0 ? appMatch.profile.guestName : appMatch.OpponentName;
+                label.text = IsNetworkDuel ? networkDuel.PlayerName(player.PlayerIndex) :
+                    player.PlayerIndex == 0 ? appMatch.profile.guestName : appMatch.OpponentName;
             }
         }
         RenderDeckAndGraveyard(player, board, side);
@@ -524,7 +538,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
     }
 
     private void RenderDeckAndGraveyard(
-        PlayerState player,
+        DuelBoardState.Player player,
         Transform board,
         string side)
     {
@@ -536,7 +550,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         Transform deckAnchor = deckZone != null
             ? deckZone.Find("CardAnchor")
             : null;
-        if (player.Deck.Count > 0 && deckAnchor != null &&
+        if (player.DeckCount > 0 && deckAnchor != null &&
             cardBackSprite != null)
         {
             CreateDeckBack(deckAnchor, side == "Opp");
@@ -752,16 +766,9 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         bool faceDown,
         bool allowInteraction)
     {
-        if (!cardsById.TryGetValue(instance.Definition.CardId, out CardData cardData))
-        {
-            Debug.LogWarning("No visual CardData for " + instance.Definition.CardId, this);
+        GameObject card = CreateRuntimeCardPreview(instance.Definition.CardId, parent);
+        if (card == null)
             return;
-        }
-
-        GameObject prefab = cardData.Category == CardCategory.Monster
-            ? monsterCardPrefab
-            : spellTrapCardPrefab;
-        GameObject card = Instantiate(prefab, parent);
         card.name = "Card_" + instance.InstanceId;
         displayedCards.Add(card);
 
@@ -775,8 +782,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         renderedCardRects[instance.InstanceId] = rect;
 
         CardView view = card.GetComponent<CardView>();
-        view.SetCardData(cardData);
-        view.SetFaceDown(faceDown);
+        view.SetFaceDown(faceDown || instance.Definition.CardId == DuelBoardState.HiddenCardId);
         cardInteraction?.BindCard(instance, card, allowInteraction);
     }
 
@@ -793,11 +799,12 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
 
     internal GameObject CreateRuntimeCardPreview(string cardId, Transform parent)
     {
-        if (parent == null || !cardsById.TryGetValue(cardId, out CardData cardData))
-        {
+        if (parent == null)
             return null;
-        }
-
+        bool hidden = cardId == DuelBoardState.HiddenCardId;
+        if (!cardsById.TryGetValue(cardId, out CardData cardData) && hidden)
+            foreach (CardData candidate in cardsById.Values) { cardData = candidate; break; }
+        if (cardData == null) return null;
         GameObject prefab = cardData.Category == CardCategory.Monster
             ? monsterCardPrefab
             : spellTrapCardPrefab;
@@ -806,7 +813,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         if (view != null)
         {
             view.SetCardData(cardData);
-            view.SetFaceDown(false);
+            view.SetFaceDown(hidden);
         }
         return card;
     }

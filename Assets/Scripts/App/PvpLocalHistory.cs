@@ -8,7 +8,7 @@ using UnityEngine;
 public sealed class PvpHistoryRecord
 {
     public string matchId, utc, opponent, outcome, reason;
-    public int turns;
+    public int turns, firstPlayerSeat;
 }
 
 [Serializable]
@@ -53,7 +53,7 @@ public static class PvpLocalHistory
             {
                 matchId = view.matchId, utc = DateTime.UtcNow.ToString("o"),
                 opponent = PvpDuelAuthority.CleanName(view.names[1 - view.seat]),
-                outcome = view.outcome, reason = view.reason, turns = view.turn
+                outcome = view.outcome, reason = view.reason, turns = view.turn, firstPlayerSeat = view.firstPlayerSeat
             });
             if (data.recent.Count > 200) data.recent.RemoveRange(200, data.recent.Count - 200);
             Directory.CreateDirectory(Application.persistentDataPath);

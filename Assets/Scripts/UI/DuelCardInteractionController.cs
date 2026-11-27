@@ -21,7 +21,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
     }
 
     private DuelBoardReadOnlyDemo board;
-    private GameState state;
+    private DuelBoardState state;
     private GameObject actionPanel;
     private TMP_Text actionText;
     private RectTransform buttonArea;
@@ -61,95 +61,8 @@ public sealed class DuelCardInteractionController : MonoBehaviour
     private Button targetConfirmButton;
     private GameAction selectedEnergyAction;
     private Button energyConfirmButton;
-    private IReadOnlyList<CardInstance> networkPile;
-    private string networkPileTitle;
-    private Action<CardInstance> networkPileChoice;
-    public Action NetworkClosed;
-    public bool HasNetworkWindow => (actionPanel != null && actionPanel.activeSelf) ||
+    internal bool HasOpenWindow => (actionPanel != null && actionPanel.activeSelf) ||
         (detailPanel != null && detailPanel.activeSelf) || (energyPanel != null && energyPanel.activeSelf);
-    private Func<CardInstance, string> networkTargetLabel;
-
-    public void ShowNetworkTargets(string title, IReadOnlyList<CardInstance> cards,
-        Func<CardInstance, string> label, Action<CardInstance> choose, int page = 0)
-    {
-        ClearSelectionWindows(); detailPanel.SetActive(true); detailText.text = title;
-        networkTargetLabel = label;
-        int count = Math.Min(4, cards.Count - page * 4);
-        for (int index = 0; index < count; index++)
-        {
-            CardInstance card = cards[page * 4 + index];
-            Image target = CreateTargetCard(card, index, count);
-            Button button = target.GetComponent<Button>(); button.onClick = new Button.ButtonClickedEvent();
-            button.onClick.AddListener(() => choose(card));
-        }
-        networkTargetLabel = null;
-        if (page > 0) AddPanelButton(detailButtonArea, detailButtons, "PREVIOUS",
-            () => ShowNetworkTargets(title, cards, label, choose, page - 1));
-        if ((page + 1) * 4 < cards.Count) AddPanelButton(detailButtonArea, detailButtons, "NEXT",
-            () => ShowNetworkTargets(title, cards, label, choose, page + 1));
-        AddPanelButton(detailButtonArea, detailButtons, "CANCEL", () => { CloseDetailPanel(); NetworkClosed?.Invoke(); });
-        LayoutPanelButtons(detailButtons);
-    }
-
-    public void ShowNetworkActions(string title, IReadOnlyList<PvpUiOption> options)
-    {
-        ClearSelectionWindows();
-        actionText.text = title; actionText.richText = false;
-        SetPanelVisible(true);
-        foreach (PvpUiOption option in options) AddButton(option.label, () => option.click());
-        AddButton("CLOSE", () => { CloseAllCardWindows(); NetworkClosed?.Invoke(); });
-        LayoutButtons();
-    }
-
-    public void ShowNetworkDetail(CardInstance card, string title, Action back = null)
-    {
-        ClearSelectionWindows();
-        detailPanel.SetActive(true); detailText.text = title; detailText.richText = false;
-        CreateCardInformation(card);
-        if (back != null) AddPanelButton(detailButtonArea, detailButtons, "BACK", () => back());
-        AddPanelButton(detailButtonArea, detailButtons, "CLOSE", () => { CloseDetailPanel(); NetworkClosed?.Invoke(); });
-        LayoutPanelButtons(detailButtons);
-    }
-
-    public void ShowNetworkPile(string title, IReadOnlyList<CardInstance> cards)
-    {
-        ClearSelectionWindows();
-        networkPile = cards; networkPileTitle = title;
-        networkPileChoice = null;
-        detailPanel.SetActive(true); detailText.text = title + " — newest to oldest";
-        if (cards.Count > 0) CreateGraveyardScroller(cards, 0);
-        else detailText.text += "\nNo cards yet.";
-        AddPanelButton(detailButtonArea, detailButtons, "CLOSE", CloseDetailPanel);
-        LayoutPanelButtons(detailButtons);
-    }
-
-    public void ShowNetworkCardChoices(string title, IReadOnlyList<CardInstance> cards, Action<CardInstance> choice)
-    {
-        ShowNetworkPile(title, cards);
-        detailText.text = title;
-        networkPileChoice = choice;
-    }
-
-    public void ShowNetworkEnergy(string title, IReadOnlyList<int> amounts, Action<int> confirm,
-        int page = 0, int selected = 0)
-    {
-        ClearSelectionWindows(); energyPanel.SetActive(true); energyText.text = title;
-        for (int index = page * 12; index < Math.Min(amounts.Count, page * 12 + 12); index++)
-        {
-            int amount = amounts[index];
-            Button button = AddPanelButton(energyAmountButtonArea, energyAmountButtons, amount.ToString(),
-                () => ShowNetworkEnergy(title, amounts, confirm, page, amount));
-            if (selected == amount) SetButtonColor(button, new Color32(145, 105, 35, 255));
-        }
-        if (page > 0) AddPanelButton(energyFooterButtonArea, energyFooterButtons, "PREVIOUS",
-            () => ShowNetworkEnergy(title, amounts, confirm, page - 1, selected));
-        if ((page + 1) * 12 < amounts.Count) AddPanelButton(energyFooterButtonArea, energyFooterButtons, "NEXT",
-            () => ShowNetworkEnergy(title, amounts, confirm, page + 1, selected));
-        Button accept = AddPanelButton(energyFooterButtonArea, energyFooterButtons, "CONFIRM", () => confirm(selected));
-        accept.interactable = selected > 0;
-        AddPanelButton(energyFooterButtonArea, energyFooterButtons, "CANCEL", () => { CloseEnergyPanel(); NetworkClosed?.Invoke(); });
-        LayoutPanelButtons(energyAmountButtons); LayoutPanelButtons(energyFooterButtons);
-    }
 
     public void Initialize(DuelBoardReadOnlyDemo duelBoard)
     {
@@ -182,7 +95,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         InitializeEnergyPanel();
     }
 
-    public void BeginRender(GameState newState)
+    internal void BeginRender(DuelBoardState newState)
     {
         state = newState;
         selectedCard = null;
@@ -217,7 +130,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         button.onClick.AddListener(AppGameAudio.WithClick(() => SelectCard(instance)));
     }
 
-    public void ShowMatchResult(GameState completedState)
+    internal void ShowMatchResult(DuelBoardState completedState)
     {
         if (completedState == null || !completedState.IsFinished)
             return;
@@ -278,12 +191,6 @@ public sealed class DuelCardInteractionController : MonoBehaviour
     private void ShowGraveyardCardInformation(
         CardInstance card, int playerIndex)
     {
-        if (networkPile != null)
-        {
-            if (networkPileChoice != null) { networkPileChoice(card); return; }
-            ShowNetworkDetail(card, "Graveyard card details", () => ShowNetworkPile(networkPileTitle, networkPile));
-            return;
-        }
         ClearDetailRuntime();
         detailPanel.SetActive(true);
         detailText.text = "Graveyard card details";
@@ -387,8 +294,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
             return;
 
         ClearSelectionWindows();
-        IReadOnlyList<GameAction> legalActions =
-            GameRules.GetLegalActions(state, state.InteractionPlayerIndex);
+        IReadOnlyList<GameAction> legalActions = state.LegalActions;
         List<GameAction> legalResponses = new List<GameAction>();
         GameAction passAction = null;
         for (int index = 0; index < legalActions.Count; index++)
@@ -405,9 +311,8 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         ClearDetailRuntime();
         detailPanel.SetActive(true);
 
-        ChainState chain = state.ActiveChain;
-        if (chain.Links.Count == 0 &&
-            chain.WindowType == ResponseWindowType.AttackDeclaration)
+        if (state.ChainLinks == 0 &&
+            state.ResponseType == ResponseWindowType.AttackDeclaration)
         {
             detailText.text =
                 "Your opponent declared an attack.\n" +
@@ -417,7 +322,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         {
             detailText.text =
                 "A card or effect was activated (Chain Link " +
-                chain.Links.Count + ").\nActivate a response?";
+                state.ChainLinks + ").\nActivate a response?";
         }
 
         Dictionary<long, List<GameAction>> actionsByCard =
@@ -464,10 +369,8 @@ public sealed class DuelCardInteractionController : MonoBehaviour
             return;
 
         ClearSelectionWindows();
-        PendingTriggeredEffect pending = state.PendingTriggeredEffect;
-        IReadOnlyList<GameAction> legalActions = GameRules.GetLegalActions(
-            state,
-            pending.PlayerIndex);
+        EffectDefinition effect = state.TriggerEffect;
+        IReadOnlyList<GameAction> legalActions = state.LegalActions;
         List<GameAction> choices = FindActions(
             legalActions,
             GameActionType.ResolveTriggeredEffect);
@@ -477,14 +380,14 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         if (decline == null)
             return;
 
-        selectedCard = state.FindCard(pending.SourceInstanceId);
+        selectedCard = state.FindCard(state.TriggerSource);
         ClearDetailRuntime();
         detailPanel.SetActive(true);
         bool fieldUpkeep = selectedCard != null && selectedCard.Definition.Category == CardCategory.Spell &&
-            selectedCard.Definition.SpellType == SpellType.Field && pending.Effect.Trigger == EffectTriggerType.EndPhase;
+            selectedCard.Definition.SpellType == SpellType.Field && effect?.Trigger == EffectTriggerType.EndPhase;
         int recoveryPerEnergy = 0;
         bool ambushChoice = false;
-        foreach (EffectOperationDefinition operation in pending.Effect.Operations)
+        foreach (EffectOperationDefinition operation in effect?.Operations ?? Array.Empty<EffectOperationDefinition>())
         {
             if (operation.Type == EffectOperationType.RestoreHealthPerRemovedAllocatedEnergy)
                 recoveryPerEnergy = operation.Amount;
@@ -496,7 +399,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
             if (fieldUpkeep)
             {
                 int cost = 0;
-                foreach (EffectCostDefinition item in pending.Effect.Costs) cost += item.Amount;
+                foreach (EffectCostDefinition item in effect.Costs) cost += item.Amount;
                 detailText.text = name + "\nPay " + cost + " Energy to keep this Field Spell, or send it to the Graveyard.";
             }
             else if (ambushChoice && selectedCard != null)
@@ -661,9 +564,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         if (state.HasOpenResponseWindow)
         {
             GameAction pass = FindAction(
-                GameRules.GetLegalActions(
-                    state,
-                    state.InteractionPlayerIndex),
+                state.LegalActions,
                 GameActionType.PassResponse);
             if (pass != null)
             {
@@ -698,9 +599,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         if (card == null || state == null)
             return results;
 
-        IReadOnlyList<GameAction> legalActions = GameRules.GetLegalActions(
-            state,
-            state.InteractionPlayerIndex);
+        IReadOnlyList<GameAction> legalActions = state.LegalActions;
         for (int index = 0; index < legalActions.Count; index++)
         {
             GameAction action = legalActions[index];
@@ -949,7 +848,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         if (card == null)
             return int.MaxValue;
 
-        PlayerState owner = state.Players[card.OwnerPlayerIndex];
+        DuelBoardState.Player owner = state.Players[card.OwnerPlayerIndex];
         int zoneIndex = FindMonsterZoneIndex(owner, card.InstanceId);
         if (zoneIndex < 0)
             return int.MaxValue;
@@ -1011,7 +910,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         detailPanel.SetActive(true);
         tributeHighlights.Clear();
 
-        PlayerState player = state.Players[state.CurrentPlayerIndex];
+        DuelBoardState.Player player = state.Players[state.CurrentPlayerIndex];
         for (int zoneIndex = 0;
              zoneIndex < player.MonsterZones.Count;
              zoneIndex++)
@@ -1047,7 +946,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         else if (selectedTributes.Count < selectedCard.Definition.TributeCount)
         {
             selectedTributes.Add(instanceId);
-            PlayerState player = state.Players[state.CurrentPlayerIndex];
+            DuelBoardState.Player player = state.Players[state.CurrentPlayerIndex];
             selectedTributes.Sort((left, right) =>
                 FindMonsterZoneIndex(player, left).CompareTo(
                     FindMonsterZoneIndex(player, right)));
@@ -1141,7 +1040,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         ClearEnergyRuntime();
         energyPanel.SetActive(true);
 
-        PlayerState player = state.Players[state.CurrentPlayerIndex];
+        DuelBoardState.Player player = state.Players[state.CurrentPlayerIndex];
         energyText.text = "Allocate Energy to " +
             selectedCard.Definition.CardName +
             "\nAvailable Energy: " + player.AvailableEnergy;
@@ -1261,7 +1160,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
     }
 
     private static int FindMonsterZoneIndex(
-        PlayerState player,
+        DuelBoardState.Player player,
         long instanceId)
     {
         for (int index = 0; index < player.MonsterZones.Count; index++)
@@ -1890,8 +1789,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         TMP_Text label = CreatePanelLabel(
             slot,
             "TargetLabel",
-            networkTargetLabel != null ? networkTargetLabel(target) : ownerLabel + " " +
-                GetZonePositionName(GetScreenZoneIndex(target)),
+            ownerLabel + " " + GetZonePositionName(GetScreenZoneIndex(target)),
             24f);
         RectTransform labelRect = label.rectTransform;
         labelRect.anchorMin = new Vector2(0f, 0f);

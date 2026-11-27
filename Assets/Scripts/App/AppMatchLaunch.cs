@@ -16,6 +16,7 @@ public sealed class AppMatchRequest
     public Sprite avatar;
     public GameObject overlayPrefab;
     public DuelBotDifficulty difficulty;
+    public int? firstPlayer;
     public string OpponentName => difficulty + " Bot";
 }
 
@@ -27,7 +28,7 @@ public static class AppMatchLaunch
 
     public static void Prepare(LocalPlayerProfile profile, SavedDeck deck,
         IReadOnlyDictionary<string, CardData> catalog, Sprite avatar, GameObject overlayPrefab,
-        DuelBotDifficulty difficulty = DuelBotDifficulty.Easy)
+        DuelBotDifficulty difficulty = DuelBotDifficulty.Easy, int? firstPlayer = null)
     {
         var cards = new List<CardData>();
         foreach (string id in deck.cardIds) cards.Add(catalog[id]);
@@ -40,7 +41,7 @@ public static class AppMatchLaunch
             profile = profile,
             deck = new SavedDeck { deckId = deck.deckId, name = deck.name, cardIds = new List<string>(deck.cardIds) },
             catalog = catalogCopy, playerCards = cards.ToArray(), avatar = avatar, overlayPrefab = overlayPrefab,
-            difficulty = difficulty
+            difficulty = difficulty, firstPlayer = firstPlayer
         };
     }
 

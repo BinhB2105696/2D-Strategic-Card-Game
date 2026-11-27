@@ -23,6 +23,8 @@ public sealed class ArchivedMatch
     public int rulesVersion;
     public int catalogVersion;
     public int randomVersion;
+    // 0 means an older archive with the seeded starting player. 1 and 2 identify the seats.
+    public int firstPlayerSeat;
     public string localPlayerId;
     public string startedUtc;
     public LocalMatchSummary summary;
@@ -51,6 +53,7 @@ public static class LocalMatchArchive
             rulesVersion = session.Log.Header.RulesVersion,
             catalogVersion = session.Log.Header.CardCatalogVersion,
             randomVersion = session.Log.Header.RandomAlgorithmVersion,
+            firstPlayerSeat = session.Log.Header.FirstPlayerIndex + 1,
             localPlayerId = profile.localPlayerId, startedUtc = request.startedUtc, summary = summary,
             playerDeck = request.deck.cardIds.ToArray(), opponentDeck = Array.ConvertAll(opponent, c => c.CardId)
         };

@@ -70,7 +70,7 @@ public sealed class GameEvent
         new GameEvent(GameEventType.MonsterMaximumHealthModified,
             playerIndex, instanceId, 0, amount, phase);
 
-    private GameEvent(
+    internal GameEvent(
         GameEventType type,
         int playerIndex,
         long cardInstanceId,

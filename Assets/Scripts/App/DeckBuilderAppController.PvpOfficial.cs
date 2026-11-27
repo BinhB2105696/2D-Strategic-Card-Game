@@ -36,8 +36,7 @@ public sealed partial class DeckBuilderAppController
         // sceneLoaded is raised after Awake and before Start. Suppress the local session/bot.
         foreach (MonoBehaviour component in components)
             if (component is DuelBoardReadOnlyDemo || component is DuelEasyBotController ||
-                component is DuelHudPrototypeController || component is DuelCardInteractionController ||
-                component is DuelPresentationController || component is EventSystem || component is BaseInputModule)
+                component is EventSystem || component is BaseInputModule)
                 component.enabled = false;
         foreach (GameObject root in scene.GetRootGameObjects())
             foreach (AudioListener listener in root.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
@@ -45,7 +44,7 @@ public sealed partial class DeckBuilderAppController
         {
             DuelBoardReadOnlyDemo board = components.OfType<DuelBoardReadOnlyDemo>().First();
             officialPvp = board.gameObject.AddComponent<PvpOfficialDuelView>();
-            officialPvp.Configure(board, pvpDuel, pvpRoom, byId, profile, CurrentAvatar(), avatarSprites, duelOverlayPrefab,
+            officialPvp.Configure(board, pvpDuel, pvpRoom, byId, pvpDuel.MatchDeck, CurrentAvatar(), avatarSprites, duelOverlayPrefab,
                 () => StartCoroutine(ReturnFromOfficialPvp()));
             canvas.enabled = false;
             GraphicRaycaster raycaster = canvas.GetComponent<GraphicRaycaster>();

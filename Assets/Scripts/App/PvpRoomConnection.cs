@@ -167,7 +167,7 @@ public sealed class PvpRoomConnection : MonoBehaviour
         if (!Connected || sender != peer) return;
         if (Time.realtimeSinceStartup - payloadWindow >= 1)
         { payloadWindow = Time.realtimeSinceStartup; payloadCount = 0; }
-        if (++payloadCount > 20) return;
+        if (IsHost && ++payloadCount > 20) return;
         if (PvpWireReader.TryPayload(reader, out string payload)) PayloadReceived?.Invoke(payload);
     }
 

@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Linq;
 
 public class DuelHudPrototypeController : MonoBehaviour
 {
@@ -42,6 +43,7 @@ public class DuelHudPrototypeController : MonoBehaviour
     private TMP_Text easyBotToggleText;
     private Button autoPlayButton;
     private TMP_Text autoPlayText;
+    private PvpDuelCoordinator multiplayer;
 
     private void Awake()
     {
@@ -103,39 +105,69 @@ public class DuelHudPrototypeController : MonoBehaviour
         RefreshAutoPlayToggle();
     }
 
-    // Runtime PvP adapter: reuse the authored controls without running local-rule input.
-    public PvpHudBindings BindNetworkView()
+    internal void ConfigureNetwork(PvpDuelCoordinator coordinator, string deckSummary)
     {
-        enabled = false;
+        multiplayer = coordinator;
         if (easyBotToggleButton != null) easyBotToggleButton.gameObject.SetActive(false);
         if (autoPlayButton == null)
-        {
-            foreach (Button old in transform.parent.GetComponentsInChildren<Button>(true))
-                if (old.name == "AutoPlayButton_Runtime" || old.name == "EasyBotToggleButton_Runtime")
-                { old.enabled = false; old.gameObject.SetActive(false); }
             CreateAutoPlayToggle();
-        }
-        autoPlayButton.gameObject.SetActive(true);
         autoPlayButton.onClick.RemoveAllListeners();
         autoPlayButton.enabled = false;
         autoPlayButton.gameObject.name = "PvpTurnTimer";
         autoPlayText.text = "02:00";
         autoPlayText.fontSize = 25;
-        var bindings = new PvpHudBindings
+        DuelLogView log = duelLogContent.GetComponent<DuelLogView>() ?? duelLogContent.AddComponent<DuelLogView>();
+        log.InitializeNetwork(() => coordinator.Journal, () => coordinator.View?.logSequence ?? 0);
+        SetNetworkInfo(deckInfoContent, "Your saved deck\n" + deckSummary);
+        SetNetworkInfo(duelSettingsContent, "PvP\n120 seconds per turn.\nLeaving the match is a defeat.");
+    }
+
+    private void SetNetworkInfo(GameObject panel, string message)
+    {
+        TMP_Text text = panel.GetComponentsInChildren<TMP_Text>(true)
+            .FirstOrDefault(item => item.GetComponentInParent<Button>() == null);
+        if (text == null)
         {
-            phase = phaseMenuButton, battle = battlePhaseButton, end = endPhaseButton,
-            settings = settingsButton, closeSettings = closeSettingsButton,
-            surrender = surrenderButton, phases = phaseChoices, settingsPanel = settingsOverlay,
-            tabs = new[] { duelLogTabButton, deckInfoTabButton, duelSettingsTabButton },
-            contents = new[] { duelLogContent, deckInfoContent, duelSettingsContent },
-            confirmation = confirmationPopup, confirmationText = confirmationMessageText,
-            accept = confirmationAcceptButton, cancel = confirmationCancelButton, timer = autoPlayText
-        };
-        foreach (Button button in new[] { bindings.phase, bindings.battle, bindings.end, bindings.settings,
-            bindings.closeSettings, bindings.surrender, bindings.accept, bindings.cancel,
-            duelLogTabButton, deckInfoTabButton, duelSettingsTabButton })
-            if (button != null) button.onClick = new Button.ButtonClickedEvent();
-        return bindings;
+            text = new GameObject("NetworkInformation", typeof(RectTransform), typeof(TextMeshProUGUI))
+                .GetComponent<TextMeshProUGUI>();
+            RectTransform rect = text.rectTransform;
+            rect.SetParent(panel.transform, false);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(25, 150);
+            rect.offsetMax = new Vector2(-25, -20);
+        }
+        text.font = autoPlayText.font;
+        text.fontSize = 27;
+        text.richText = false;
+        text.enableWordWrapping = true;
+        text.text = message;
+    }
+
+    internal void UpdateNetworkTimer()
+    {
+        PvpMatchView view = multiplayer?.View;
+        if (view == null || !view.started) return;
+        float remaining = multiplayer.RemainingSeconds;
+        int seconds = Mathf.CeilToInt(remaining);
+        bool own = view.timerActor == view.seat;
+        autoPlayText.text = (own ? "YOU\n" : "OPP\n") + (seconds / 60).ToString("00") + ":" + (seconds % 60).ToString("00");
+        autoPlayText.color = remaining <= 15 ? new Color32(255, 100, 80, 255) :
+            own ? new Color32(255, 224, 100, 255) : Color.white;
+    }
+
+    internal void NetworkEscape()
+    {
+        if (confirmationPopup.activeSelf) CancelConfirmation();
+        else if (settingsOverlay.activeSelf) CloseSettings();
+        else RequestSurrender();
+    }
+
+    internal void CloseNetworkMenus()
+    {
+        CancelConfirmation();
+        SetPhaseChoicesVisible(false);
+        SetSettingsVisible(false);
     }
 
     public void ConfigureDuelLog(DuelLogModel journal, DuelBoardReadOnlyDemo board)
@@ -172,7 +204,7 @@ public class DuelHudPrototypeController : MonoBehaviour
 
     private void TogglePhaseChoices()
     {
-        if (TryGetDuel(out _, out GameState state))
+        if (TryGetDuel(out _, out DuelBoardState state))
             RefreshPhaseControls(state);
 
         bool becomesVisible = phaseChoices != null && !phaseChoices.activeSelf;
@@ -190,12 +222,12 @@ public class DuelHudPrototypeController : MonoBehaviour
         SetSettingsVisible(false);
     }
 
-    public void RefreshPhaseControls(GameState state)
+    internal void RefreshPhaseControls(DuelBoardState state)
     {
         DuelBoardReadOnlyDemo board =
             GetComponentInParent<DuelBoardReadOnlyDemo>();
         bool humanMayUsePhaseControls = board == null ||
-            !board.IsAutomatedPlayer(state.InteractionPlayerIndex);
+            board.CanUseInput(state.InteractionPlayerIndex);
         GameAction enterBattle = FindLegalAction(
             state,
             GameActionType.AdvancePhase);
@@ -225,15 +257,15 @@ public class DuelHudPrototypeController : MonoBehaviour
         if (!mayOpenPhaseMenu)
             SetPhaseChoicesVisible(false);
 
-        if (autoPlayButton != null)
+        if (autoPlayButton != null && multiplayer == null)
             autoPlayButton.interactable = !state.IsFinished;
-        RefreshAutoPlayToggle();
+        if (multiplayer == null) RefreshAutoPlayToggle();
     }
 
     private void RequestBattlePhase()
     {
-        if (!TryGetDuel(out DuelBoardReadOnlyDemo board, out GameState state) ||
-            board.IsAutomatedPlayer(state.InteractionPlayerIndex) ||
+        if (!TryGetDuel(out DuelBoardReadOnlyDemo board, out DuelBoardState state) ||
+            !board.CanUseInput(state.InteractionPlayerIndex) ||
             FindLegalAction(state, GameActionType.AdvancePhase) == null)
             return;
 
@@ -244,8 +276,8 @@ public class DuelHudPrototypeController : MonoBehaviour
 
     private void RequestEndTurn()
     {
-        if (!TryGetDuel(out DuelBoardReadOnlyDemo board, out GameState state) ||
-            board.IsAutomatedPlayer(state.InteractionPlayerIndex) ||
+        if (!TryGetDuel(out DuelBoardReadOnlyDemo board, out DuelBoardState state) ||
+            !board.CanUseInput(state.InteractionPlayerIndex) ||
             (FindLegalAction(state, GameActionType.EnterEndPhase) == null &&
              FindLegalAction(state, GameActionType.EndTurn) == null))
             return;
@@ -288,7 +320,7 @@ public class DuelHudPrototypeController : MonoBehaviour
     private void CloseSettings()
     {
         SetSettingsVisible(false);
-        if (TryGetDuel(out DuelBoardReadOnlyDemo board, out GameState state) &&
+        if (TryGetDuel(out DuelBoardReadOnlyDemo board, out DuelBoardState state) &&
             state.HasOpenResponseWindow)
         {
             board.RefreshBoard();
@@ -316,11 +348,13 @@ public class DuelHudPrototypeController : MonoBehaviour
 
         if (confirmedAction == PendingConfirmation.Surrender)
         {
-            Debug.Log("Surrender remains a prototype action.", this);
+            if (multiplayer != null) multiplayer.Surrender();
+            else Debug.Log("Surrender remains a prototype action.", this);
             return;
         }
 
-        if (!TryGetDuel(out DuelBoardReadOnlyDemo board, out GameState state))
+        if (!TryGetDuel(out DuelBoardReadOnlyDemo board, out DuelBoardState state) ||
+            !board.CanUseInput(state.InteractionPlayerIndex))
             return;
 
         if (confirmedAction == PendingConfirmation.EnterBattle)
@@ -342,39 +376,43 @@ public class DuelHudPrototypeController : MonoBehaviour
             {
                 if (!ApplyAction(board, enterEnd, false))
                     return;
+                if (board.IsNetworkDuel)
+                    return;
+                state = board.InputState;
             }
 
             GameAction endTurn = FindLegalAction(
                 state,
                 GameActionType.EndTurn);
-            if (endTurn == null || !ApplyAction(board, endTurn, false))
+            if (endTurn == null)
+            {
+                board.RefreshBoard();
+                return;
+            }
+            if (!ApplyAction(board, endTurn, false))
                 return;
 
-            board.PresentTurnTransitionThenResolveAutomatic();
+            if (!board.IsNetworkDuel) board.PresentTurnTransitionThenResolveAutomatic();
         }
     }
 
     private bool TryGetDuel(
         out DuelBoardReadOnlyDemo board,
-        out GameState state)
+        out DuelBoardState state)
     {
         board = GetComponentInParent<DuelBoardReadOnlyDemo>();
-        state = board != null && board.Session != null
-            ? board.Session.State
-            : null;
+        state = board?.InputState;
         return state != null && !state.IsFinished;
     }
 
     private static GameAction FindLegalAction(
-        GameState state,
+        DuelBoardState state,
         GameActionType type)
     {
         if (state == null || state.IsFinished)
             return null;
 
-        var actions = GameRules.GetLegalActions(
-            state,
-            state.InteractionPlayerIndex);
+        var actions = state.LegalActions;
         for (int index = 0; index < actions.Count; index++)
         {
             if (actions[index].Type == type)

@@ -13,14 +13,16 @@ public sealed class MatchHeader
     public int CardCatalogVersion { get; }
     public int RandomAlgorithmVersion { get; }
     public uint Seed { get; }
+    public int FirstPlayerIndex { get; }
 
-    public MatchHeader(uint seed)
+    public MatchHeader(uint seed, int firstPlayerIndex = -1)
     {
         SchemaVersion = CurrentSchemaVersion;
         RulesVersion = CurrentRulesVersion;
         CardCatalogVersion = CurrentCardCatalogVersion;
         RandomAlgorithmVersion = SeededGameRandom.AlgorithmVersion;
         Seed = seed;
+        FirstPlayerIndex = firstPlayerIndex;
     }
 }
 
@@ -46,9 +48,9 @@ public sealed class MatchLog
     public MatchHeader Header { get; }
     public IReadOnlyList<ActionRecord> Actions => actions;
 
-    public MatchLog(uint seed)
+    public MatchLog(uint seed, int firstPlayerIndex = -1)
     {
-        Header = new MatchHeader(seed);
+        Header = new MatchHeader(seed, firstPlayerIndex);
     }
 
     internal void Add(GameAction action)
