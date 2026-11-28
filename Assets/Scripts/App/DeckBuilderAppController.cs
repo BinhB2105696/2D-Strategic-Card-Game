@@ -767,6 +767,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
         label.alignment = TextAlignmentOptions.Center;
         label.enableWordWrapping = false;
         label.overflowMode = TextOverflowModes.Ellipsis;
+        if (shellSkin != null) AppShellSkin.GrowSmallLabel(label);
         return label;
     }
 

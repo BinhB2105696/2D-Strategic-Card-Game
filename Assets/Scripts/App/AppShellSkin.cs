@@ -17,6 +17,9 @@ internal sealed class AppShellSkin
     private static readonly Color DeepSurface = new Color32(10, 24, 42, 250);
     private static readonly Color ButtonSurface = new Color32(24, 49, 76, 255);
     private static readonly Color ActionSurface = new Color32(21, 79, 105, 255);
+    private static readonly Color DeckActionSurface = new Color32(91, 64, 28, 255);
+    private static readonly Color OnlineActionSurface = new Color32(100, 36, 52, 255);
+    private static readonly Color OnlineAccent = new Color32(255, 147, 161, 255);
     private static readonly Color QuietEdge = new Color32(153, 196, 221, 123);
     private static readonly Color ActionEdge = new Color32(118, 222, 246, 200);
     private static Sprite rounded, edge, halo, backdrop, gear, duel, link, cards;
@@ -62,6 +65,9 @@ internal sealed class AppShellSkin
             foreach (Button button in screen.GetComponentsInChildren<Button>(true))
                 if (!button.name.StartsWith("Card_", StringComparison.Ordinal))
                     StyleButton(button, screen.name);
+            foreach (TMP_Text text in screen.GetComponentsInChildren<TMP_Text>(true))
+                if (text.GetComponentInParent<CardView>(true) == null)
+                    GrowSmallLabel(text);
         }
         if (!animate || !screen.activeInHierarchy) return;
         if (modal)
@@ -112,10 +118,16 @@ internal sealed class AppShellSkin
             case "GuestEntry":
                 Plate(screen, "EntrySurface", 55, 245, 970, 1010, DeepSurface);
                 SetTextColor(screen, "Subtitle", Accent);
-                SetTextColor(screen, "Hint", MutedText);
+                TMP_Text guestHint = screen.Find("Hint")?.GetComponent<TMP_Text>();
+                if (guestHint != null)
+                {
+                    guestHint.text = "Your guest name is saved on this device.";
+                    guestHint.color = MutedText;
+                }
                 break;
             case "Settings":
                 Plate(screen, "AudioSurface", 55, 340, 970, 880, Surface);
+                StyleSettingsActions(screen);
                 TMP_Text hint = screen.Find("AudioHint")?.GetComponent<TMP_Text>();
                 if (hint != null)
                 {
@@ -160,12 +172,25 @@ internal sealed class AppShellSkin
         SetTextColor(screen, "PlayerName", MutedText);
         Move(screen, "SelectedDeck", 110, 630, 860, 57);
         SetTextColor(screen, "SelectedDeck", Accent);
-        Move(screen, "Pve", 86, 810, 908, 156);
-        Move(screen, "Pvp", 86, 997, 908, 156);
-        Move(screen, "DeckBuilding", 86, 1184, 908, 156);
+        Move(screen, "DeckBuilding", 86, 810, 908, 156);
+        Move(screen, "Pve", 86, 997, 908, 156);
+        Move(screen, "Pvp", 86, 1184, 908, 156);
         Move(screen, "Profile", 260, 1410, 560, 105);
         Transform buildNote = screen.Find("BuildNote");
         if (buildNote != null) buildNote.gameObject.SetActive(false);
+    }
+
+    private static void StyleSettingsActions(Transform screen)
+    {
+        Transform back = screen.Find("Back");
+        if (back != null) back.gameObject.SetActive(false);
+        Transform confirm = screen.Find("SaveSettings");
+        if (confirm == null) return;
+        Place((RectTransform)confirm, 265, 1740, 550, 110);
+        TMP_Text label = confirm.Find("Label")?.GetComponent<TMP_Text>();
+        if (label == null) return;
+        label.text = "OK";
+        FitButtonLabel(label, 24);
     }
 
     private static void StyleButton(Button button, string page)
@@ -173,9 +198,13 @@ internal sealed class AppShellSkin
         Image face = button.GetComponent<Image>();
         if (face == null || face.sprite != null || button.GetComponent<AppShellButtonAppearance>() != null) return;
         bool selected = face.color.r > .55f && face.color.b < .55f && face.color.g > .4f;
-        bool primary = IsPrimary(button.name);
+        bool deckEntry = page == "MainMenu" && button.name == "DeckBuilding";
+        bool onlineEntry = page == "MainMenu" && button.name == "Pvp";
+        bool primary = IsPrimary(button.name) || deckEntry || onlineEntry;
+        Color accent = deckEntry ? WarmAccent : onlineEntry ? OnlineAccent : Accent;
+        Color actionFace = deckEntry ? DeckActionSurface : onlineEntry ? OnlineActionSurface : ActionSurface;
         bool secondary = button.name == "Back" || button.name == "Close" || button.name == "Cancel";
-        face.color = selected ? face.color : primary ? ActionSurface : secondary ? DeepSurface : ButtonSurface;
+        face.color = selected ? face.color : primary ? actionFace : secondary ? DeepSurface : ButtonSurface;
         Slice(face, rounded);
         if (button.targetGraphic == null) button.targetGraphic = face;
         button.transition = Selectable.Transition.ColorTint;
@@ -185,7 +214,8 @@ internal sealed class AppShellSkin
             selectedColor = new Color32(229, 239, 249, 255), pressedColor = new Color32(194, 221, 247, 255),
             disabledColor = new Color32(130, 153, 174, 140), colorMultiplier = 1f, fadeDuration = .1f
         };
-        Color border = primary ? ActionEdge : QuietEdge;
+        Color border = deckEntry || onlineEntry ? new Color(accent.r, accent.g, accent.b, ActionEdge.a) :
+            primary ? ActionEdge : QuietEdge;
         Image glow = Overlay(button.transform, "ButtonGlow", halo, Color.clear, -6f);
         Image borderImage = Overlay(button.transform, "ButtonBorder", edge, border, 0);
         glow.transform.SetAsFirstSibling();
@@ -197,16 +227,16 @@ internal sealed class AppShellSkin
             if (primary) label.fontStyle |= FontStyles.Bold;
         }
         if (page == "MainMenu" && label != null)
-            StyleHomeButton(button.transform, label);
+            StyleHomeButton(button.transform, label, accent);
         button.gameObject.AddComponent<AppShellButtonAppearance>()
-            .Configure(button, face, borderImage, glow, label, border);
+            .Configure(button, face, borderImage, glow, label, border, accent);
     }
 
     private static bool IsPrimary(string name) => name == "Pve" || name == "ContinueButton" ||
         name == "Confirm" || name == "Continue" || name == "Create" || name == "Join" ||
         name == "Save" || name == "SaveProfile" || name == "SaveSettings" || name == "Apply";
 
-    private static void StyleHomeButton(Transform button, TMP_Text label)
+    private static void StyleHomeButton(Transform button, TMP_Text label, Color accent)
     {
         if (button.name == "Profile")
         {
@@ -216,15 +246,15 @@ internal sealed class AppShellSkin
         Sprite icon;
         switch (button.name)
         {
-            case "Pve": icon = duel; break;
-            case "Pvp": icon = link; break;
-            case "DeckBuilding": icon = cards; break;
+            case "Pve": icon = duel; label.text = "PVE DUEL MODE"; break;
+            case "Pvp": icon = link; label.text = "PVP ONLINE"; break;
+            case "DeckBuilding": icon = cards; label.text = "DECK CONSTRUCTION"; break;
             case "SettingsShortcut": icon = gear; break;
             default: return;
         }
         bool settings = button.name == "SettingsShortcut";
         float size = settings ? 42 : 55;
-        Image mark = Overlay(button, "ActionIcon", icon, Accent, 0);
+        Image mark = Overlay(button, "ActionIcon", icon, accent, 0);
         RectTransform marker = mark.rectTransform;
         marker.anchorMin = marker.anchorMax = new Vector2(0f, .5f);
         marker.pivot = new Vector2(0f, .5f);
@@ -247,10 +277,37 @@ internal sealed class AppShellSkin
     {
         Image face = field.GetComponent<Image>();
         StyleSurface(face, DeepSurface);
-        if (field.placeholder != null) field.placeholder.color = MutedText;
+        CenterInputText(field.textComponent);
+        if (field.placeholder is TMP_Text placeholder)
+        {
+            CenterInputText(placeholder);
+            placeholder.color = MutedText;
+        }
         field.customCaretColor = true;
         field.caretColor = Accent;
         field.selectionColor = new Color32(65, 160, 208, 118);
+    }
+
+    private static void CenterInputText(TMP_Text text)
+    {
+        if (text == null) return;
+        RectTransform rect = text.rectTransform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = new Vector2(18, 0);
+        rect.offsetMax = new Vector2(-18, 0);
+        text.margin = Vector4.zero;
+        text.alignment = TextAlignmentOptions.Left;
+    }
+
+    internal static void GrowSmallLabel(TMP_Text text)
+    {
+        float original = text.fontSize;
+        if (text.enableAutoSizing || original > 34f || original <= 0f) return;
+        float increase = original < 27f ? 5f : original < 32f ? 3f : 2f;
+        text.fontSizeMax = original + increase;
+        text.fontSizeMin = original;
+        text.enableAutoSizing = true;
     }
 
     private static void StyleSlider(Slider slider)

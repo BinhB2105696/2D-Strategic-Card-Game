@@ -91,13 +91,23 @@ public sealed partial class DeckBuilderAppController
         foreach (CardData card in byId.Values) { ShowCardDetail(card, true); break; }
         ShowFilter();
         filterTab = 1; ShowFilter();
-        OpenProfile(); OpenSettings(); ShowPage(homePage);
+        OpenProfile();
+        OpenSettings();
+        if (settingsPage.transform.Find("Back").gameObject.activeSelf ||
+            settingsPage.transform.Find("SaveSettings/Label").GetComponent<TMP_Text>().text != "OK")
+            throw new InvalidOperationException("Audio settings must show a single OK action.");
+        ShowPage(entryPage);
+        if (nameInput.textComponent.rectTransform.anchorMin != Vector2.zero ||
+            nameInput.textComponent.rectTransform.anchorMax != Vector2.one ||
+            nameInput.textComponent.alignment != TextAlignmentOptions.Left)
+            throw new InvalidOperationException("The guest name is not centered in its field.");
+        ShowPage(homePage);
         if (duelOverlayPrefab == null || avatarSprites == null || avatarSprites.Length == 0)
             throw new InvalidOperationException("Profile avatars or result prefab are missing.");
 
         Button duelButton = buttonReferences.Find(item => item.key == "MainMenu/Pve").button;
         if (duelButton.GetComponent<Image>().type != Image.Type.Sliced ||
-            duelButton.GetComponentInChildren<TMP_Text>(true).text != "DUEL MODE")
+            duelButton.GetComponentInChildren<TMP_Text>(true).text != "PVE DUEL MODE")
             throw new InvalidOperationException("The AppShell skin did not preserve the existing Duel Mode control.");
         duelButton.onClick.Invoke();
         if (duelModePanel == null || !duelModePanel.activeInHierarchy)

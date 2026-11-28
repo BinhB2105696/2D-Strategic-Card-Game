@@ -15,10 +15,11 @@ internal sealed class AppShellButtonAppearance : MonoBehaviour, IPointerEnterHan
     private TMP_Text label;
     private Vector3 labelScale;
     private Color restEdge;
+    private Color focusColor;
     private bool hovered, pressed, focused;
     private float emphasis, pressAmount;
 
-    internal void Configure(Button control, Image face, Image border, Image halo, TMP_Text text, Color borderColor)
+    internal void Configure(Button control, Image face, Image border, Image halo, TMP_Text text, Color borderColor, Color accent)
     {
         button = control;
         fill = face;
@@ -27,6 +28,7 @@ internal sealed class AppShellButtonAppearance : MonoBehaviour, IPointerEnterHan
         label = text;
         labelScale = label != null ? label.transform.localScale : Vector3.one;
         restEdge = borderColor;
+        focusColor = accent;
     }
 
     public void OnPointerEnter(PointerEventData data) => hovered = data.pointerId < 0;
@@ -55,7 +57,7 @@ internal sealed class AppShellButtonAppearance : MonoBehaviour, IPointerEnterHan
         pressAmount = Mathf.MoveTowards(pressAmount, enabledInput && pressed ? 1f : 0f,
             Time.unscaledDeltaTime * 17f);
 
-        Color accent = selected ? AppShellSkin.WarmAccent : AppShellSkin.Accent;
+        Color accent = selected ? AppShellSkin.WarmAccent : focusColor;
         Color border = selected ? accent : restEdge;
         SetColor(edge, enabledInput ? Color.Lerp(border, accent, emphasis) :
             new Color(restEdge.r, restEdge.g, restEdge.b, .27f));
