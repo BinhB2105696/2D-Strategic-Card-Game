@@ -192,6 +192,7 @@ public sealed class PvpDuelCoordinator : MonoBehaviour
                     message.view.presentationSequence != receivedPresentation ||
                     message.view.revision != actionRevision || uiActions.Count != actionTotal))
                     throw new InvalidOperationException("The duel presentation or action sequence is incomplete.");
+                NormalizePlayerNames(message.view);
                 View = message.view; Pending = false; Notice = View.notice;
                 CaptureView();
                 if (View.finished)
@@ -314,7 +315,14 @@ public sealed class PvpDuelCoordinator : MonoBehaviour
             batch.opening != (receivedPresentation == 0))
             throw new InvalidOperationException("Duel presentation updates arrived out of sequence.");
         receivedPresentation++;
+        NormalizePlayerNames(batch.board);
         presentation.Enqueue(batch);
+    }
+
+    private static void NormalizePlayerNames(PvpMatchView view)
+    {
+        for (int i = 0; i < view.names.Length; i++)
+            view.names[i] = PvpDuelAuthority.CleanName(view.names[i]);
     }
 
     private void SendActionPages(PvpMatchView view, PvpLegalAction[] actions)

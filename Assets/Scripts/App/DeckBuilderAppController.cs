@@ -30,6 +30,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
 
     private LocalPlayerProfile profile;
     private SavedDeck editingDeck;
+    private bool isNewDeck;
     [SerializeField, HideInInspector] private Canvas canvas;
     [SerializeField, HideInInspector] private RectTransform safeRoot;
     [SerializeField, HideInInspector] private RectTransform portraitFrame;
@@ -184,8 +185,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
         ButtonAt(parent, "ContinueButton", "ENTER GAME", 40,
             135, 1000, 810, 110, Blue, () =>
             {
-                profile.guestName = string.IsNullOrWhiteSpace(nameInput.text)
-                    ? "Player" : nameInput.text.Trim();
+                profile.guestName = AppTextInput.PlayerName(nameInput.text);
                 ShowPage(homePage);
                 if (!saveRequiresExplicitAction && profile.decks.Count > 0 &&
                     !AppProfileServices.Profiles.Save(profile, byId, out string error))
@@ -226,10 +226,6 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
             Blue, () => SelectDeck(-1));
         ButtonAt(parent, "NextDeck", ">", 40, 165, 190, 115, 70,
             Blue, () => SelectDeck(1));
-        ButtonAt(parent, "FavoriteInfo", "* FAVORITES", 28,
-            355, 190, 280, 70, Blue,
-            () => SelectQuickCategory(4));
-
         RectTransform deckViewport = Stretch(parent, "DeckViewport",
             12, 145, 12, 275);
         deckViewport.gameObject.AddComponent<Image>().color =
@@ -327,6 +323,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
             return;
         }
         editingDeck = Copy(profile.decks[profile.selectedDeck]);
+        isNewDeck = false;
         quickCategory = -1;
         favoritesOnly = false;
         detailedScope = -1;
@@ -349,8 +346,10 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
     private void SelectDeckConfirmed(int direction)
     {
         if (profile.decks.Count == 0) return;
-        profile.selectedDeck = (profile.selectedDeck + direction +
-            profile.decks.Count) % profile.decks.Count;
+        int count = profile.decks.Count;
+        profile.selectedDeck = isNewDeck ? (direction < 0 ? count - 1 : 0) :
+            (profile.selectedDeck + direction + count) % count;
+        isNewDeck = false;
         editingDeck = Copy(profile.decks[profile.selectedDeck]);
         RebuildDeck();
         RebuildCatalog();
@@ -374,7 +373,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
             {
                 CardData displayed = cards[i];
                 CardTile(deckContent, displayed, false, 0,
-                    () => ShowCardDetail(displayed, false));
+                    () => ShowCardDetail(displayed));
             }
             else
             {
@@ -387,6 +386,8 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
         }
         countText.text = cards.Count + "/" + GameConfig.CreateDefault().MaximumDeckSize;
         deckNameText.text = editingDeck.name;
+        if (newDeckButton != null)
+            newDeckButton.interactable = profile.decks.Count < LocalDeckStore.MaximumSavedDecks;
         saveButton.interactable = cards.Count >= GameConfig.CreateDefault().MinimumDeckSize;
     }
 
@@ -395,13 +396,14 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
         if (catalogContent == null || editingDeck == null) return;
         Clear(catalogContent);
         List<CardData> cards = new List<CardData>(byId.Values);
-        cards.RemoveAll(card => !Matches(card));
+        string query = searchInput == null ? "" : AppTextInput.Filter(searchInput.text).Trim();
+        cards.RemoveAll(card => !Matches(card, query));
         cards.Sort(CompareCatalog);
         foreach (CardData card in cards)
         {
             int copies = editingDeck.cardIds.FindAll(id => id == card.CardId).Count;
             CardTile(catalogContent, card, true, copies,
-                () => ShowCardDetail(card, true));
+                () => ShowCardDetail(card));
         }
         summaryText.text = cards.Count + " cards  -  " +
             (favoritesOnly ? "Favorites  -  " : "") +
@@ -410,13 +412,12 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
         directionText.text = sortDescending ? "DN" : "UP";
     }
 
-    private bool Matches(CardData card)
+    private bool Matches(CardData card, string query)
     {
         if (quickCategory >= 0 && (int)card.Category != quickCategory)
             return false;
         if (favoritesOnly && !profile.favoriteCardIds.Contains(card.CardId))
             return false;
-        string query = searchInput == null ? null : searchInput.text.Trim();
         if (!string.IsNullOrEmpty(query) &&
             card.CardName.IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0 &&
             (card.EffectText == null || card.EffectText.IndexOf(query,
@@ -497,10 +498,9 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
         RebuildCatalog();
     }
 
-    private void ShowCardDetail(CardData card, bool fromCatalog)
+    private void ShowCardDetail(CardData card)
     {
         detailCard = card;
-        detailFromCatalog = fromCatalog;
         OpenModalPanel(detailPanel);
         Clear(detailArt);
         GameObject prefab = card.Category == CardCategory.Monster ? monsterCardPrefab : spellTrapCardPrefab;
@@ -511,7 +511,10 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
             rect.anchoredPosition = Vector2.zero;
             rect.sizeDelta = new Vector2(250, 350);
+            rect.localScale = Vector3.one * (detailArt.rect.width / rect.sizeDelta.x);
             visual.GetComponent<CardView>()?.SetCardData(card);
+            foreach (Graphic graphic in visual.GetComponentsInChildren<Graphic>(true))
+                graphic.raycastTarget = false;
         }
         detailName.text = card.CardName;
         detailType.text = card.Category == CardCategory.Monster ?
@@ -520,24 +523,37 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
             "   Energy " + card.AttackEnergyRequirement :
             card.Category == CardCategory.Spell ? card.SpellType + " Spell" : card.TrapType + " Trap";
         detailEffect.text = card.EffectText ?? "";
-        detailFavorite.GetComponentInChildren<TMP_Text>().text =
-            profile.favoriteCardIds.Contains(card.CardId) ? "*" : "+*";
-        detailChange.GetComponentInChildren<TMP_Text>().text = fromCatalog ? "+ ADD" : "- REMOVE";
+        detailEffect.rectTransform.anchoredPosition = new Vector2(14f, -10f);
+        RefreshDetailFavorite();
+        RefreshDetailCopies();
     }
 
-    private void ChangeDetailDeck()
+    private void ChangeDetailDeck(bool add)
     {
-        if (detailCard == null || editingDeck == null) return;
-        if (detailFromCatalog)
+        if (!detailPanel.activeInHierarchy || detailCard == null || editingDeck == null) return;
+        if (add)
         {
-            if (!LocalDeckStore.CanAdd(editingDeck, detailCard.CardId, out string reason, detailCard.MaxCopiesPerDeck))
-            { SetMessage(reason); return; }
+            if (!LocalDeckStore.CanAdd(editingDeck, detailCard.CardId, out _, detailCard.MaxCopiesPerDeck))
+                return;
             editingDeck.cardIds.Add(detailCard.CardId);
         }
-        else editingDeck.cardIds.Remove(detailCard.CardId);
+        else if (!editingDeck.cardIds.Remove(detailCard.CardId))
+        {
+            return;
+        }
         RebuildDeck();
         RebuildCatalog();
-        CloseModal();
+        RefreshDetailCopies();
+    }
+
+    private void RefreshDetailCopies()
+    {
+        string cardId = detailCard.CardId;
+        int maximum = detailCard.MaxCopiesPerDeck;
+        int copies = editingDeck.cardIds.FindAll(id => id == cardId).Count;
+        detailCopyCount.text = copies + "/" + maximum;
+        detailAddCopy.interactable = LocalDeckStore.CanAdd(editingDeck, cardId, out _, maximum);
+        detailRemoveCopy.interactable = copies > 0;
     }
 
     private void ToggleDetailFavorite()
@@ -546,8 +562,13 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
         if (!profile.favoriteCardIds.Remove(detailCard.CardId))
             profile.favoriteCardIds.Add(detailCard.CardId);
         RebuildCatalog();
-        ShowCardDetail(detailCard, detailFromCatalog);
+        RefreshDetailFavorite();
         PersistProfile();
+    }
+
+    private void RefreshDetailFavorite()
+    {
+        detailFavoriteStar.sprite = AppShellSkin.FavoriteStar(profile.favoriteCardIds.Contains(detailCard.CardId));
     }
 
     private void ShowFilter()
@@ -574,36 +595,71 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
 
     private void SaveDeck()
     {
-        SavedDeck previous = profile.decks[profile.selectedDeck];
-        profile.decks[profile.selectedDeck] = Copy(editingDeck);
-        if (AppProfileServices.Profiles.Save(profile, byId, out string error))
+        if (editingDeck == null) return;
+        int previousSelection = profile.selectedDeck;
+        SavedDeck previous = profile.decks[previousSelection];
+        SavedDeck toSave = Copy(editingDeck);
+        if (isNewDeck || toSave.name != previous.name)
+        {
+            toSave.name = AppTextInput.CleanName(toSave.name);
+            if (toSave.name.Length == 0)
+            { SetMessage("Enter a deck name before saving."); return; }
+        }
+        if (!LocalDeckStore.Validate(toSave, byId, GameConfig.CreateDefault(), out string error))
+        { SetMessage(error); return; }
+
+        if (isNewDeck)
+        {
+            if (!CanCreateDeck()) return;
+            profile.decks.Add(toSave);
+            profile.selectedDeck = profile.decks.Count - 1;
+        }
+        else
+        {
+            profile.decks[previousSelection] = toSave;
+        }
+
+        if (AppProfileServices.Profiles.Save(profile, byId, out error))
         {
             saveRequiresExplicitAction = false;
+            isNewDeck = false;
+            editingDeck = Copy(toSave);
+            RebuildDeck();
             SetMessage("Saved " + editingDeck.name + " on this device.");
         }
         else
         {
-            profile.decks[profile.selectedDeck] = previous;
+            if (isNewDeck)
+                profile.decks.RemoveAt(profile.decks.Count - 1);
+            else
+                profile.decks[previousSelection] = previous;
+            profile.selectedDeck = previousSelection;
             SetMessage(error);
         }
     }
 
+    private bool CanCreateDeck()
+    {
+        if (profile.decks.Count < LocalDeckStore.MaximumSavedDecks) return true;
+        SetMessage("Maximum " + LocalDeckStore.MaximumSavedDecks + " saved decks. Select one to edit.");
+        return false;
+    }
+
     private void CopyDeck()
     {
-        if (profile.decks.Count >= LocalDeckStore.MaximumSavedDecks)
-        {
-            SetMessage("Maximum " + LocalDeckStore.MaximumSavedDecks + " saved decks. Select one to edit.");
-            return;
-        }
+        if (isNewDeck) { SetMessage("Save this deck before copying it."); return; }
+        if (!CanCreateDeck()) return;
         if (!LocalDeckStore.Validate(editingDeck, byId,
             GameConfig.CreateDefault(), out string error))
         { SetMessage(error); return; }
         SavedDeck copy = Copy(editingDeck);
         copy.deckId = Guid.NewGuid().ToString("N");
-        copy.name += " Copy";
-        profile.decks.Add(copy);
-        profile.selectedDeck = profile.decks.Count - 1;
-        editingDeck = Copy(copy);
+        const string suffix = " Copy";
+        string name = AppTextInput.CleanName(copy.name);
+        if (name.Length == 0) name = "Deck";
+        copy.name = name.Substring(0, Math.Min(name.Length, AppTextInput.MaxLength - suffix.Length)).TrimEnd() + suffix;
+        editingDeck = copy;
+        isNewDeck = true;
         RebuildDeck();
         RebuildCatalog();
         SetMessage("Copy created. Press SAVE to store it on this device.");
@@ -619,11 +675,13 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
     private void OpenModalPanel(GameObject panel)
     {
         bool alreadyVisible = panel.activeInHierarchy;
-        modalLayer.SetActive(true);
+        // TMP initializes its caret using the text rect when the field first becomes active.
+        shellSkin?.Prepare(panel, modal: true);
         foreach (Transform child in modalLayer.transform)
             child.gameObject.SetActive(child.gameObject == panel || child.name == "Dim");
         panel.transform.SetAsLastSibling();
-        shellSkin?.Apply(panel, modal: true, animate: Application.isPlaying && !alreadyVisible);
+        modalLayer.SetActive(true);
+        if (Application.isPlaying && !alreadyVisible) shellSkin?.AnimateOpening(panel, modal: true);
     }
 
     private void CloseModal()
@@ -641,6 +699,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
     private void ShowPage(GameObject page)
     {
         bool alreadyVisible = page.activeInHierarchy;
+        shellSkin?.Prepare(page, modal: false);
         entryPage.SetActive(page == entryPage);
         homePage.SetActive(page == homePage);
         builderPage.SetActive(page == builderPage);
@@ -648,7 +707,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
         if (settingsPage != null) settingsPage.SetActive(page == settingsPage);
         if (page == homePage && profile != null) RefreshHome();
         if (modalLayer != null) CloseModal();
-        shellSkin?.Apply(page, modal: false, animate: Application.isPlaying && !alreadyVisible);
+        if (Application.isPlaying && !alreadyVisible) shellSkin?.AnimateOpening(page, modal: false);
     }
 
     private void CardTile(RectTransform parent, CardData card,
@@ -792,11 +851,12 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
     {
         RectTransform rect = NewRect(parent, name);
         Position(rect, x, y, width, height);
+        rect.gameObject.SetActive(false);
         rect.gameObject.AddComponent<Image>().color = new Color(.01f, .06f, .13f, 1f);
         TMP_InputField input = rect.gameObject.AddComponent<TMP_InputField>();
         TextMeshProUGUI text = Label(rect, "Text", value, 31, White,
             16, 5, width - 32, height - 10);
-        text.alignment = TextAlignmentOptions.MidlineLeft;
+        AppShellSkin.CenterInputText(text);
         text.enableWordWrapping = false;
         input.textComponent = text;
         input.textViewport = rect;
@@ -805,10 +865,11 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
             TextMeshProUGUI hint = Label(rect, "Placeholder", placeholder,
                 29, new Color(.55f, .66f, .75f, 1f),
                 16, 5, width - 32, height - 10);
-            hint.alignment = TextAlignmentOptions.MidlineLeft;
+            AppShellSkin.CenterInputText(hint);
             input.placeholder = hint;
         }
         input.text = value;
+        rect.gameObject.SetActive(true);
         return input;
     }
 }

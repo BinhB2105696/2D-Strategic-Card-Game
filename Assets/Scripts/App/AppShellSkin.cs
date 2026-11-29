@@ -23,6 +23,7 @@ internal sealed class AppShellSkin
     private static readonly Color QuietEdge = new Color32(153, 196, 221, 123);
     private static readonly Color ActionEdge = new Color32(118, 222, 246, 200);
     private static Sprite rounded, edge, halo, backdrop, gear, duel, link, cards;
+    private static Sprite roundFace, roundEdge, roundHalo, favoriteOutline, favoriteFilled;
 
     private readonly MonoBehaviour owner;
     private readonly HashSet<GameObject> styled = new HashSet<GameObject>();
@@ -47,29 +48,30 @@ internal sealed class AppShellSkin
         shade.raycastTarget = false;
     }
 
-    internal void Apply(GameObject screen, bool modal, bool animate)
+    internal void Prepare(GameObject screen, bool modal)
     {
-        if (screen == null) return;
-        if (styled.Add(screen))
-        {
-            if (modal)
-                StyleSurface(screen.GetComponent<Image>(), Surface);
-            StyleScreen(screen.transform);
-            foreach (Image image in screen.GetComponentsInChildren<Image>(true))
-                if (image.sprite == null && IsSurface(image.name) && image.GetComponent<Selectable>() == null)
-                    StyleSurface(image, DeepSurface);
-            foreach (TMP_InputField field in screen.GetComponentsInChildren<TMP_InputField>(true))
-                StyleInput(field);
-            foreach (Slider slider in screen.GetComponentsInChildren<Slider>(true))
-                StyleSlider(slider);
-            foreach (Button button in screen.GetComponentsInChildren<Button>(true))
-                if (!button.name.StartsWith("Card_", StringComparison.Ordinal))
-                    StyleButton(button, screen.name);
-            foreach (TMP_Text text in screen.GetComponentsInChildren<TMP_Text>(true))
-                if (text.GetComponentInParent<CardView>(true) == null)
-                    GrowSmallLabel(text);
-        }
-        if (!animate || !screen.activeInHierarchy) return;
+        if (screen == null || !styled.Add(screen)) return;
+        if (modal)
+            StyleSurface(screen.GetComponent<Image>(), Surface);
+        StyleScreen(screen.transform);
+        foreach (Image image in screen.GetComponentsInChildren<Image>(true))
+            if (image.sprite == null && IsSurface(image.name) && image.GetComponent<Selectable>() == null)
+                StyleSurface(image, DeepSurface);
+        foreach (TMP_InputField field in screen.GetComponentsInChildren<TMP_InputField>(true))
+            StyleInput(field);
+        foreach (Slider slider in screen.GetComponentsInChildren<Slider>(true))
+            StyleSlider(slider);
+        foreach (Button button in screen.GetComponentsInChildren<Button>(true))
+            if (!button.name.StartsWith("Card_", StringComparison.Ordinal))
+                StyleButton(button, screen.name);
+        foreach (TMP_Text text in screen.GetComponentsInChildren<TMP_Text>(true))
+            if (text.GetComponentInParent<CardView>(true) == null)
+                GrowSmallLabel(text);
+    }
+
+    internal void AnimateOpening(GameObject screen, bool modal)
+    {
+        if (!screen.activeInHierarchy) return;
         if (modal)
             RestartFade(screen, ref modalFade);
         else
@@ -200,6 +202,21 @@ internal sealed class AppShellSkin
         StyleButton(button, "", true, primary, destructive);
     }
 
+    internal static void StyleRoundButton(Button button)
+    {
+        EnsureSprites();
+        if (roundFace == null)
+        {
+            roundFace = Draw("Round Button Fill", 80, 80, Vector4.zero, (x, y) =>
+                WhitePixel(Coverage(new Vector2(x, y).magnitude - 38f)));
+            roundEdge = Draw("Round Button Edge", 80, 80, Vector4.zero, (x, y) =>
+                WhitePixel(Coverage(Mathf.Abs(new Vector2(x, y).magnitude - 36.5f) - 1.5f)));
+            roundHalo = Draw("Round Button Halo", 80, 80, Vector4.zero, (x, y) =>
+                WhitePixel(Mathf.Clamp01(1f - Mathf.Abs(new Vector2(x, y).magnitude - 35f) / 5f)));
+        }
+        StyleButton(button, "", circular: true);
+    }
+
     internal static void StyleDuelSurface(Image image)
     {
         if (image == null) return;
@@ -208,7 +225,7 @@ internal sealed class AppShellSkin
     }
 
     private static void StyleButton(Button button, string page,
-        bool duel = false, bool duelPrimary = false, bool destructive = false)
+        bool duel = false, bool duelPrimary = false, bool destructive = false, bool circular = false)
     {
         Image face = button.GetComponent<Image>();
         if (face == null || (!duel && face.sprite != null) || button.GetComponent<AppShellButtonAppearance>() != null) return;
@@ -220,7 +237,7 @@ internal sealed class AppShellSkin
         Color actionFace = deckEntry ? DeckActionSurface : onlineEntry ? OnlineActionSurface : ActionSurface;
         bool secondary = button.name == "Back" || button.name == "Close" || button.name == "Cancel";
         face.color = selected ? face.color : primary ? actionFace : secondary ? DeepSurface : ButtonSurface;
-        Slice(face, rounded);
+        Slice(face, circular ? roundFace : rounded);
         if (button.targetGraphic == null) button.targetGraphic = face;
         button.transition = Selectable.Transition.ColorTint;
         button.colors = new ColorBlock
@@ -231,8 +248,8 @@ internal sealed class AppShellSkin
         };
         Color border = deckEntry || onlineEntry ? new Color(accent.r, accent.g, accent.b, ActionEdge.a) :
             primary ? ActionEdge : QuietEdge;
-        Image glow = Overlay(button.transform, "ButtonGlow", halo, Color.clear, -6f);
-        Image borderImage = Overlay(button.transform, "ButtonBorder", edge, border, 0);
+        Image glow = Overlay(button.transform, "ButtonGlow", circular ? roundHalo : halo, Color.clear, -6f);
+        Image borderImage = Overlay(button.transform, "ButtonBorder", circular ? roundEdge : edge, border, 0);
         glow.transform.SetAsFirstSibling();
         borderImage.transform.SetSiblingIndex(1);
         TMP_Text label = button.transform.Find("Label")?.GetComponent<TMP_Text>();
@@ -249,8 +266,55 @@ internal sealed class AppShellSkin
     }
 
     private static bool IsPrimary(string name) => name == "Pve" || name == "ContinueButton" ||
-        name == "Confirm" || name == "Continue" || name == "Create" || name == "Join" ||
+        name == "Confirm" || name == "Continue" || name == "Create" || name == "Join" || name == "NewDeck" ||
         name == "Save" || name == "SaveProfile" || name == "SaveSettings" || name == "Apply";
+
+    internal static Sprite FavoriteStar(bool favorite)
+    {
+        if (favorite)
+        {
+            if (favoriteFilled == null) favoriteFilled = DrawFavoriteStar(true);
+            return favoriteFilled;
+        }
+        if (favoriteOutline == null) favoriteOutline = DrawFavoriteStar(false);
+        return favoriteOutline;
+    }
+
+    private static Sprite DrawFavoriteStar(bool filled)
+    {
+        var vertices = new Vector2[10];
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            float angle = Mathf.PI * (.5f + i / 5f);
+            float radius = i % 2 == 0 ? 29f : 13f;
+            vertices[i] = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+        }
+
+        return Draw(filled ? "Favorite Star Filled" : "Favorite Star Outline", 64, 64, Vector4.zero, (x, y) =>
+        {
+            Vector2 point = new Vector2(x, y);
+            bool inside = false;
+            float minDistanceSquared = float.PositiveInfinity;
+            for (int i = 0; i < vertices.Length; i++)
+            {
+                Vector2 start = vertices[i];
+                Vector2 end = vertices[(i + 1) % vertices.Length];
+                Vector2 segment = end - start;
+                Vector2 offset = point - start;
+                float projection = Mathf.Clamp01(Vector2.Dot(offset, segment) / segment.sqrMagnitude);
+                minDistanceSquared = Mathf.Min(minDistanceSquared, (offset - projection * segment).sqrMagnitude);
+                if ((start.y > y) != (end.y > y) && x < start.x + (y - start.y) * segment.x / segment.y)
+                    inside = !inside;
+            }
+            float distance = Mathf.Sqrt(minDistanceSquared) * (inside ? -1f : 1f);
+            float outsideCoverage = Coverage(distance);
+            float insideCoverage = Coverage(distance + 2.1f);
+            if (!filled) return WhitePixel(outsideCoverage - insideCoverage);
+            Color color = Color.Lerp(Color.white, new Color32(255, 201, 59, 255), insideCoverage);
+            color.a = outsideCoverage;
+            return color;
+        });
+    }
 
     private static void StyleHomeButton(Transform button, TMP_Text label, Color accent)
     {
@@ -304,7 +368,7 @@ internal sealed class AppShellSkin
         field.selectionColor = new Color32(65, 160, 208, 118);
     }
 
-    private static void CenterInputText(TMP_Text text)
+    internal static void CenterInputText(TMP_Text text)
     {
         if (text == null) return;
         RectTransform rect = text.rectTransform;

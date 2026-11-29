@@ -439,10 +439,5 @@ public sealed class PvpDuelAuthority
         return text.Length <= 700 ? text : text.Substring(0, 700);
     }
 
-    public static string CleanName(string name)
-    {
-        string clean = new string((name ?? "Player").Where(character =>
-            !char.IsControl(character) && character != '<' && character != '>').Take(24).ToArray()).Trim();
-        return clean.Length == 0 ? "Player" : clean;
-    }
+    public static string CleanName(string name) => AppTextInput.PlayerName(name);
 }

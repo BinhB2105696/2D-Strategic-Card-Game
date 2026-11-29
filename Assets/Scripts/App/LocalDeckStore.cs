@@ -230,6 +230,7 @@ public static class LocalDeckStore
     private static void Normalize(LocalPlayerProfile profile)
     {
         profile.schemaVersion = SchemaVersion;
+        profile.guestName = AppTextInput.PlayerName(profile.guestName);
         if (!Guid.TryParseExact(profile.localPlayerId, "N", out _)) profile.localPlayerId = Guid.NewGuid().ToString("N");
         if (string.IsNullOrEmpty(profile.createdUtc)) profile.createdUtc = DateTime.UtcNow.ToString("o");
         if (profile.settings == null) profile.settings = new PlayerAudioPreferences();

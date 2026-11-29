@@ -57,6 +57,8 @@ public sealed class AppDuelFlow : MonoBehaviour
 
     private void StyleDuelOverlay()
     {
+        description.richText = false;
+        description.parseCtrlCharacters = false;
         AppShellSkin.StyleDuelButton(home, primary: true);
         AppShellSkin.StyleDuelButton(cancel);
         foreach (TMP_Text text in panel.GetComponentsInChildren<TMP_Text>(true))

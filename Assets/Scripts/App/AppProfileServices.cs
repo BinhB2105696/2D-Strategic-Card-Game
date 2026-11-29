@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
 
 [Serializable]
@@ -46,6 +47,36 @@ public static class AppProfileServices
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void Reset() => Profiles = new LocalPlayerProfileRepository();
+}
+
+internal static class AppTextInput
+{
+    internal const int MaxLength = 24;
+
+    internal static bool IsAllowed(char value) =>
+        (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z') ||
+        (value >= '0' && value <= '9') || value == ' ';
+
+    internal static string Filter(string value)
+    {
+        if (string.IsNullOrEmpty(value)) return "";
+        var filtered = new StringBuilder(Math.Min(value.Length, MaxLength));
+        foreach (char character in value)
+        {
+            if (IsAllowed(character)) filtered.Append(character);
+            if (filtered.Length == MaxLength) break;
+        }
+        return filtered.ToString();
+    }
+
+    internal static string CleanName(string value) =>
+        string.Join(" ", Filter(value).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries));
+
+    internal static string PlayerName(string value)
+    {
+        string name = CleanName(value);
+        return name.Length == 0 ? "Player" : name;
+    }
 }
 
 public static class AppAudioSettings

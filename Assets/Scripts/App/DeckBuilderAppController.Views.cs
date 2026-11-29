@@ -29,10 +29,18 @@ public sealed partial class DeckBuilderAppController
     [SerializeField, HideInInspector] private Button detailFavorite, detailChange;
     [SerializeField, HideInInspector] private List<AppFilterOption> filterOptions = new List<AppFilterOption>();
     private CardData detailCard;
-    private bool detailFromCatalog;
+    private Button detailAddCopy, detailRemoveCopy;
+    private TMP_Text detailCopyCount;
+    private Image detailFavoriteStar;
     private Action pendingConfirmation;
     private int draftAvatarIndex;
     private GameObject duelModePanel;
+    private Button newDeckButton;
+    private GameObject deckNamePanel;
+    private TMP_InputField deckNameInput;
+    private TMP_Text deckNameTitle;
+    private Button confirmDeckNameButton;
+    private bool namingNewDeck;
 
     public bool HasAuthoredUi => canvas != null;
 
@@ -88,7 +96,7 @@ public sealed partial class DeckBuilderAppController
         OpenBuilder();
         if (deckContent.childCount < 30 || catalogContent.childCount == 0)
             throw new InvalidOperationException("Deck/catalog preview content is incomplete.");
-        foreach (CardData card in byId.Values) { ShowCardDetail(card, true); break; }
+        foreach (CardData card in byId.Values) { ShowCardDetail(card); break; }
         ShowFilter();
         filterTab = 1; ShowFilter();
         OpenProfile();
@@ -152,7 +160,7 @@ public sealed partial class DeckBuilderAppController
     {
         Bind("GuestEntry/ContinueButton", () =>
         {
-            profile.guestName = CleanName(nameInput.text);
+            profile.guestName = AppTextInput.PlayerName(nameInput.text);
             ShowPage(homePage);
             PersistProfile();
         });
@@ -174,7 +182,7 @@ public sealed partial class DeckBuilderAppController
         Bind("MainMenu/SettingsShortcut", OpenSettings);
         Bind("DeckBuilder/PreviousDeck", () => SelectDeck(-1));
         Bind("DeckBuilder/NextDeck", () => SelectDeck(1));
-        Bind("DeckBuilder/FavoriteInfo", () => SelectQuickCategory(4));
+        builderPage.transform.Find("FavoriteInfo")?.gameObject.SetActive(false);
         Bind("DeckBuilder/Back", LeaveBuilder);
         Bind("DeckBuilder/Home", LeaveBuilder);
         Bind("DeckBuilder/Save", SaveDeck);
@@ -190,13 +198,12 @@ public sealed partial class DeckBuilderAppController
         Bind(toolbarKey + "AdvancedFilter", ShowFilter);
         Bind(toolbarKey + "SortButton", CycleSort);
         Bind(toolbarKey + "SortDirection", () => { sortDescending = !sortDescending; RebuildCatalog(); });
-        searchInput.onValueChanged.RemoveAllListeners();
-        searchInput.onValueChanged.AddListener(_ => RebuildCatalog());
+        ConfigureKeyboardText(searchInput, RebuildCatalog);
         catalogPanel.GetComponentInChildren<DeckCatalogDragHandle>(true).Initialize(this);
         catalogHeight = catalogPanel.sizeDelta.y;
         Bind("ModalLayer/CardPanel/Favorite", ToggleDetailFavorite);
-        Bind("ModalLayer/CardPanel/ChangeDeck", ChangeDetailDeck);
         Bind("ModalLayer/CardPanel/Close", CloseModal);
+        if (detailAddCopy == null) SetUpCardDetailLayout();
         Bind("ModalLayer/FilterPanel/MonsterTab", () => { filterTab = 0; ShowFilter(); });
         Bind("ModalLayer/FilterPanel/SpellTrapTab", () => { filterTab = 1; ShowFilter(); });
         Bind("ModalLayer/FilterPanel/Clear", () =>
@@ -232,11 +239,155 @@ public sealed partial class DeckBuilderAppController
         Bind("Profile/NextAvatar", () => CycleAvatar(1));
         Bind("Settings/Back", SaveSettings);
         Bind("Settings/SaveSettings", SaveSettings);
-        nameInput.characterLimit = profileNameInput.characterLimit = 24;
-        nameInput.richText = profileNameInput.richText = false;
+        ConfigureKeyboardText(nameInput);
+        ConfigureKeyboardText(profileNameInput);
         homePlayerName.richText = guestNameText.richText = false;
+        deckNameText.richText = activeDeckText.richText = historyText.richText = messageText.richText = false;
+        deckNameText.parseCtrlCharacters = activeDeckText.parseCtrlCharacters = historyText.parseCtrlCharacters =
+            messageText.parseCtrlCharacters = false;
+        if (newDeckButton == null) BuildDeckNamingControls();
         Clear(deckContent);
         Clear(catalogContent);
+    }
+
+    private void SetUpCardDetailLayout()
+    {
+        Transform panel = detailPanel.transform;
+        const float panelHeight = 1475f;
+        const float closeSize = 168f;
+        if (detailChange != null) detailChange.gameObject.SetActive(false);
+        Position((RectTransform)panel, 55, 175, 970, panelHeight);
+        Position(detailArt, 310, 70, 350, 490);
+        Position(detailName.rectTransform, 35, 580, 900, 72);
+        detailName.fontSizeMin = 34;
+        detailName.fontSizeMax = 51;
+        detailName.enableAutoSizing = true;
+        Position(detailType.rectTransform, 38, 660, 890, 105);
+        detailType.fontSizeMin = 27;
+        detailType.fontSizeMax = 35;
+        detailType.enableAutoSizing = true;
+        Position((RectTransform)detailEffect.transform.parent, 38, 785, 894, 480);
+        Position(detailEffect.rectTransform, 14, 10, 866, 458);
+        detailEffect.fontSize = 36;
+
+        Position((RectTransform)detailFavorite.transform, 33, 30, 106, 106);
+        detailFavorite.transform.Find("Label").gameObject.SetActive(false);
+        detailFavoriteStar = Panel(detailFavorite.transform, "Star", Color.white, 18, 18, 70, 70);
+        detailFavoriteStar.raycastTarget = false;
+
+        Button close = panel.Find("Close").GetComponent<Button>();
+        Position((RectTransform)close.transform, (970 - closeSize) / 2, panelHeight + 8, closeSize, closeSize);
+        TMP_Text closeLabel = close.transform.Find("Label").GetComponent<TMP_Text>();
+        closeLabel.text = "X";
+        if (TMP_Settings.defaultFontAsset != null) closeLabel.font = TMP_Settings.defaultFontAsset;
+        closeLabel.fontSize = 64;
+        closeLabel.fontStyle = FontStyles.Bold;
+        Position(closeLabel.rectTransform, 0, 0, closeSize, closeSize);
+        AppShellSkin.StyleRoundButton(close);
+
+        detailRemoveCopy = ButtonAt(panel, "RemoveCopy", "-", 58, 256, 1315, 112, 106, Blue,
+            () => ChangeDetailDeck(false));
+        detailAddCopy = ButtonAt(panel, "AddCopy", "+", 58, 602, 1315, 112, 106, Blue,
+            () => ChangeDetailDeck(true));
+        AppShellSkin.StyleDuelButton(detailRemoveCopy, primary: true);
+        AppShellSkin.StyleDuelButton(detailAddCopy, primary: true);
+        Image countSurface = Panel(panel, "CopyCount", Navy, 382, 1315, 206, 106);
+        AppShellSkin.StyleDuelSurface(countSurface);
+        countSurface.raycastTarget = false;
+        detailCopyCount = Label(panel, "CopyCountText", "", 57, White, 386, 1315, 198, 106);
+        detailCopyCount.font = TMP_Settings.defaultFontAsset ?? uiFont;
+        detailCopyCount.fontStyle = FontStyles.Bold;
+        detailCopyCount.raycastTarget = false;
+    }
+
+    private static void ConfigureKeyboardText(TMP_InputField field, Action onChanged = null)
+    {
+        field.characterLimit = AppTextInput.MaxLength;
+        field.lineType = TMP_InputField.LineType.SingleLine;
+        field.richText = false;
+        field.textComponent.richText = false;
+        field.textComponent.parseCtrlCharacters = false;
+        field.onValidateInput = (_, __, character) => AppTextInput.IsAllowed(character) ? character : '\0';
+        field.onValueChanged.RemoveAllListeners();
+        field.onValueChanged.AddListener(value =>
+        {
+            string filtered = AppTextInput.Filter(value);
+            if (filtered != value)
+            {
+                int caret = Mathf.Clamp(field.stringPosition, 0, value.Length);
+                field.SetTextWithoutNotify(filtered);
+                field.stringPosition = AppTextInput.Filter(value.Substring(0, caret)).Length;
+            }
+            onChanged?.Invoke();
+        });
+    }
+
+    private void BuildDeckNamingControls()
+    {
+        Transform header = builderPage.transform;
+        const float actionWidth = 350f;
+        const float actionHeight = 70f;
+        const float actionFontSize = 33f;
+        newDeckButton = ButtonAt(header, "NewDeck", "NEW DECK", actionFontSize,
+            328, 190, actionWidth, actionHeight, Blue, RequestNewDeck);
+        Button rename = ButtonAt(header, "RenameDeck", "RENAME", actionFontSize,
+            695, 190, actionWidth, actionHeight, Navy, () => OpenDeckName(false));
+        foreach (Button button in new[] { newDeckButton, rename })
+        {
+            TMP_Text label = button.transform.Find("Label").GetComponent<TMP_Text>();
+            Position(label.rectTransform, 16, 0, actionWidth - 32, actionHeight);
+            label.fontStyle |= FontStyles.Bold;
+        }
+
+        RectTransform panel = Panel(modalLayer.transform, "DeckNamePanel", Navy, 70, 420, 940, 530).rectTransform;
+        deckNamePanel = panel.gameObject;
+        deckNameTitle = Label(panel, "Title", "NEW DECK", 48, Gold, 40, 35, 860, 70);
+        deckNameInput = Input(panel, "DeckName", "", 60, 145, 820, 100, "Deck name");
+        Label(panel, "NameRules", "Up to 24 letters, numbers and spaces", 32, Cyan, 42, 260, 856, 50);
+        confirmDeckNameButton = ButtonAt(panel, "Confirm", "CONTINUE", 36, 490, 375, 400, 110, Blue, ConfirmDeckName);
+        ButtonAt(panel, "Cancel", "CANCEL", 34, 50, 375, 400, 110, Navy, CloseModal);
+        ConfigureKeyboardText(deckNameInput, RefreshDeckNameConfirmation);
+        deckNamePanel.SetActive(false);
+    }
+
+    private void RequestNewDeck()
+    {
+        if (!CanCreateDeck()) return;
+        if (HasUnsavedDeck()) ConfirmDiscard(() => OpenDeckName(true));
+        else OpenDeckName(true);
+    }
+
+    private void OpenDeckName(bool create)
+    {
+        if (editingDeck == null) return;
+        namingNewDeck = create;
+        deckNameTitle.text = create ? "NEW DECK" : "RENAME DECK";
+        confirmDeckNameButton.transform.Find("Label").GetComponent<TMP_Text>().text = create ? "CONTINUE" : "RENAME";
+        deckNameInput.SetTextWithoutNotify(create ? "" : AppTextInput.CleanName(editingDeck.name));
+        RefreshDeckNameConfirmation();
+        OpenModalPanel(deckNamePanel);
+    }
+
+    private void RefreshDeckNameConfirmation() =>
+        confirmDeckNameButton.interactable = AppTextInput.CleanName(deckNameInput.text).Length > 0;
+
+    private void ConfirmDeckName()
+    {
+        string name = AppTextInput.CleanName(deckNameInput.text);
+        if (name.Length == 0) return;
+        if (namingNewDeck)
+        {
+            if (!CanCreateDeck()) return;
+            editingDeck = new SavedDeck { deckId = Guid.NewGuid().ToString("N"), name = name };
+            isNewDeck = true;
+            RebuildCatalog();
+        }
+        else
+        {
+            editingDeck.name = name;
+        }
+        RebuildDeck();
+        CloseModal();
     }
 
     private void BuildAdditionalPages()
@@ -480,13 +631,10 @@ public sealed partial class DeckBuilderAppController
 
     private void SaveProfileDetails()
     {
-        profile.guestName = CleanName(profileNameInput.text);
+        profile.guestName = AppTextInput.PlayerName(profileNameInput.text);
         profile.avatarIndex = draftAvatarIndex;
         if (PersistProfile()) { ShowPage(homePage); SetMessage("Profile saved on this device."); }
     }
-
-    private static string CleanName(string value) => string.IsNullOrWhiteSpace(value) ? "Player" :
-        value.Trim().Substring(0, Mathf.Min(24, value.Trim().Length));
 
     private bool PersistProfile()
     {
@@ -547,7 +695,7 @@ public sealed partial class DeckBuilderAppController
     }
 
     private bool HasUnsavedDeck() => editingDeck != null && profile.decks.Count > 0 &&
-        (editingDeck.name != profile.decks[profile.selectedDeck].name ||
+        (isNewDeck || editingDeck.name != profile.decks[profile.selectedDeck].name ||
          string.Join("|", editingDeck.cardIds) != string.Join("|", profile.decks[profile.selectedDeck].cardIds));
 
     private void ConfirmDiscard(Action next)
