@@ -21,6 +21,7 @@ public sealed class AppDuelFlow : MonoBehaviour
 
     public void InitializeNetwork(Action returnHome)
     {
+        StyleDuelOverlay();
         enabled = false;
         panel.SetActive(false); cancel.gameObject.SetActive(false);
         home.onClick.RemoveAllListeners(); home.onClick.AddListener(AppGameAudio.WithClick(() => returnHome()));
@@ -42,6 +43,7 @@ public sealed class AppDuelFlow : MonoBehaviour
 
     public void Initialize(DuelBoardReadOnlyDemo duelBoard, AppMatchRequest match, CardData[] opponent)
     {
+        StyleDuelOverlay();
         board = duelBoard; request = match; opponentDeck = opponent;
         bot = board.GetComponent<DuelEasyBotController>();
         panel.SetActive(false);
@@ -51,6 +53,14 @@ public sealed class AppDuelFlow : MonoBehaviour
             panel.SetActive(false); pendingExit = false;
             if (bot != null) bot.enabled = true;
         }));
+    }
+
+    private void StyleDuelOverlay()
+    {
+        AppShellSkin.StyleDuelButton(home, primary: true);
+        AppShellSkin.StyleDuelButton(cancel);
+        foreach (TMP_Text text in panel.GetComponentsInChildren<TMP_Text>(true))
+            AppShellSkin.GrowDuelLabel(text);
     }
 
     private void Update()

@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Linq;
+using System.Collections.Generic;
 
 public class DuelHudPrototypeController : MonoBehaviour
 {
@@ -43,11 +44,14 @@ public class DuelHudPrototypeController : MonoBehaviour
     private TMP_Text easyBotToggleText;
     private Button autoPlayButton;
     private TMP_Text autoPlayText;
+    private Canvas autoPlayCanvas;
     private PvpDuelCoordinator multiplayer;
+    private Slider masterVolume, musicVolume, effectsVolume;
 
     private void Awake()
     {
         BindButtons();
+        StyleHud();
         SetPhaseChoicesVisible(false);
         SetSettingsVisible(false);
         SetConfirmationVisible(false);
@@ -105,7 +109,7 @@ public class DuelHudPrototypeController : MonoBehaviour
         RefreshAutoPlayToggle();
     }
 
-    internal void ConfigureNetwork(PvpDuelCoordinator coordinator, string deckSummary)
+    internal void ConfigureNetwork(PvpDuelCoordinator coordinator)
     {
         multiplayer = coordinator;
         if (easyBotToggleButton != null) easyBotToggleButton.gameObject.SetActive(false);
@@ -115,33 +119,227 @@ public class DuelHudPrototypeController : MonoBehaviour
         autoPlayButton.enabled = false;
         autoPlayButton.gameObject.name = "PvpTurnTimer";
         autoPlayText.text = "02:00";
-        autoPlayText.fontSize = 25;
         DuelLogView log = duelLogContent.GetComponent<DuelLogView>() ?? duelLogContent.AddComponent<DuelLogView>();
         log.InitializeNetwork(() => coordinator.Journal, () => coordinator.View?.logSequence ?? 0);
-        SetNetworkInfo(deckInfoContent, "Your saved deck\n" + deckSummary);
-        SetNetworkInfo(duelSettingsContent, "PvP\n120 seconds per turn.\nLeaving the match is a defeat.");
     }
 
-    private void SetNetworkInfo(GameObject panel, string message)
+    private void StyleHud()
     {
-        TMP_Text text = panel.GetComponentsInChildren<TMP_Text>(true)
-            .FirstOrDefault(item => item.GetComponentInParent<Button>() == null);
-        if (text == null)
+        AppShellSkin.StyleDuelButton(phaseMenuButton, primary: true);
+        AppShellSkin.StyleDuelButton(battlePhaseButton, primary: true);
+        AppShellSkin.StyleDuelButton(endPhaseButton);
+        AppShellSkin.StyleDuelButton(settingsButton);
+        AppShellSkin.StyleDuelButton(closeSettingsButton);
+        AppShellSkin.StyleDuelButton(duelLogTabButton);
+        AppShellSkin.StyleDuelButton(deckInfoTabButton);
+        AppShellSkin.StyleDuelButton(duelSettingsTabButton);
+        AppShellSkin.StyleDuelButton(confirmationAcceptButton, primary: true);
+        AppShellSkin.StyleDuelButton(confirmationCancelButton);
+        SetButtonLabel(battlePhaseButton, "ENTER BATTLE");
+        SetButtonLabel(endPhaseButton, "END TURN");
+        SetButtonLabel(deckInfoTabButton, "MY DECK");
+        SetButtonLabel(duelSettingsTabButton, "AUDIO");
+        AppShellSkin.StyleDuelSurface(deckInfoContent?.transform.parent.GetComponent<Image>());
+        AppShellSkin.StyleDuelSurface(confirmationPopup?.GetComponent<Image>());
+
+        Transform hud = transform.parent;
+        foreach (TMP_Text label in hud.GetComponentsInChildren<TMP_Text>(true))
+            if (label.name != "PhaseText" && label.name != "TurnText") AppShellSkin.GrowDuelLabel(label);
+        Transform turnPhase = hud.Find("TurnPhaseHUD");
+        if (turnPhase != null) StyleTurnPhase(turnPhase);
+        Transform board = hud.parent?.Find("BoardLayer");
+        if (board != null)
+            foreach (TMP_Text label in board.GetComponentsInChildren<TMP_Text>(true))
+                if (label.name == "CountText") AppShellSkin.GrowDuelLabel(label);
+        if (settingsOverlay != null && !settingsOverlay.transform.IsChildOf(hud))
+            foreach (TMP_Text label in settingsOverlay.GetComponentsInChildren<TMP_Text>(true))
+                AppShellSkin.GrowDuelLabel(label);
+        if (confirmationPopup != null && !confirmationPopup.transform.IsChildOf(hud))
+            foreach (TMP_Text label in confirmationPopup.GetComponentsInChildren<TMP_Text>(true))
+                AppShellSkin.GrowDuelLabel(label);
+    }
+
+    private void StyleTurnPhase(Transform turnPhase)
+    {
+        Image background = turnPhase.Find("Background")?.GetComponent<Image>();
+        AppShellSkin.StyleDuelSurface(background);
+        if (background != null) background.raycastTarget = false;
+
+        TMP_Text turn = turnPhase.Find("TurnText")?.GetComponent<TMP_Text>();
+        if (turn != null)
         {
-            text = new GameObject("NetworkInformation", typeof(RectTransform), typeof(TextMeshProUGUI))
-                .GetComponent<TextMeshProUGUI>();
-            RectTransform rect = text.rectTransform;
-            rect.SetParent(panel.transform, false);
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = new Vector2(25, 150);
-            rect.offsetMax = new Vector2(-25, -20);
+            turn.rectTransform.anchorMin = new Vector2(0f, .54f);
+            turn.fontStyle = FontStyles.Bold;
+            turn.color = new Color32(238, 246, 255, 255);
+            turn.enableAutoSizing = true;
+            turn.fontSizeMin = 40f;
+            turn.fontSizeMax = 43f;
         }
-        text.font = autoPlayText.font;
-        text.fontSize = 27;
-        text.richText = false;
-        text.enableWordWrapping = true;
-        text.text = message;
+
+        TMP_Text phase = turnPhase.Find("PhaseText")?.GetComponent<TMP_Text>();
+        if (phase != null)
+        {
+            phase.rectTransform.anchorMax = new Vector2(1f, .54f);
+            TMP_FontAsset headingFont = settingsButton?.GetComponentInChildren<TMP_Text>(true)?.font;
+            if (headingFont != null) phase.font = headingFont;
+            phase.color = AppShellSkin.Accent;
+            phase.fontStyle = FontStyles.Bold;
+            phase.enableWordWrapping = false;
+        }
+    }
+
+    private static void SetButtonLabel(Button button, string value)
+    {
+        TMP_Text label = button?.GetComponentInChildren<TMP_Text>(true);
+        if (label != null) label.text = value;
+    }
+
+    internal void ConfigureMatchSettings(string deckName, IEnumerable<string> cards,
+        LocalPlayerProfile profile, IReadOnlyDictionary<string, CardData> catalog)
+    {
+        AppShellSkin.StyleDuelButton(surrenderButton, destructive: true);
+        if (deckInfoContent != null)
+        {
+            TMP_Text placeholder = deckInfoContent.GetComponentInChildren<TMP_Text>(true);
+            string[] names = cards.ToArray();
+            string entries = string.Join("\n", names.GroupBy(name => name).OrderBy(group => group.Key)
+                .Select(group => group.Count() + "x   " + group.Key));
+            RectTransform viewport = Place(deckInfoContent.transform, "DeckList", 20, 96, 20, 0);
+            viewport.gameObject.AddComponent<Image>().color = Color.clear;
+            viewport.gameObject.AddComponent<RectMask2D>();
+            ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
+            TMP_Text list = SettingsLabel(viewport, "Cards", entries, placeholder?.font, 31);
+            RectTransform listRect = list.rectTransform;
+            listRect.anchorMin = new Vector2(0, 1);
+            listRect.anchorMax = listRect.pivot = Vector2.one;
+            listRect.sizeDelta = new Vector2(-10, 0);
+            listRect.anchoredPosition = Vector2.zero;
+            list.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            scroll.viewport = viewport;
+            scroll.content = listRect;
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            TMP_Text header = SettingsLabel(PlaceTop(deckInfoContent.transform, "Header", 20, 0, 76),
+                "DeckTitle",
+                deckName + "   " + names.Length + " cards", placeholder?.font, 34);
+            Stretch(header.rectTransform);
+            header.enableAutoSizing = true;
+            header.fontSizeMin = 29;
+            header.fontSizeMax = 34;
+            header.overflowMode = TextOverflowModes.Ellipsis;
+            if (placeholder != null) placeholder.gameObject.SetActive(false);
+        }
+
+        if (duelSettingsContent == null) return;
+        Transform panel = duelSettingsContent.transform;
+        TMP_Text original = panel.GetComponentsInChildren<TMP_Text>(true)
+            .FirstOrDefault(item => item.GetComponentInParent<Button>() == null);
+        TMP_FontAsset font = original?.font;
+        if (original != null) original.gameObject.SetActive(false);
+        masterVolume = VolumeSlider(panel, "Master volume", font, 18);
+        musicVolume = VolumeSlider(panel, "Music", font, 156);
+        effectsVolume = VolumeSlider(panel, "Sound effects", font, 294);
+
+        RectTransform okRect = PlaceTop(panel, "ApplyVolume", 285, 430, 78);
+        Button ok = okRect.gameObject.AddComponent<Button>();
+        ok.targetGraphic = okRect.gameObject.AddComponent<Image>();
+        TMP_Text okLabel = SettingsLabel(okRect, "Label", "OK", font, 34);
+        Stretch(okLabel.rectTransform);
+        okLabel.alignment = TextAlignmentOptions.Center;
+        AppShellSkin.StyleDuelButton(ok, primary: true);
+        TMP_Text note = SettingsLabel(PlaceTop(panel, "SettingsNote", 26, 526, 105),
+            "Label", "", font, 30);
+        Stretch(note.rectTransform);
+        string modeNote = multiplayer != null ? "120 seconds per turn\nLeaving the match counts as a loss" : "";
+        note.text = modeNote;
+        ok.onClick.AddListener(AppGameAudio.WithClick(() =>
+        {
+            var volumes = new PlayerAudioPreferences
+            {
+                masterVolume = masterVolume.value,
+                musicVolume = musicVolume.value,
+                effectsVolume = effectsVolume.value
+            };
+            if (profile != null)
+            {
+                PlayerAudioPreferences previous = profile.settings;
+                profile.settings = volumes;
+                if (!AppProfileServices.Profiles.Save(profile, catalog, out string error))
+                {
+                    profile.settings = previous;
+                    note.text = "Could not save audio settings";
+                    Debug.LogWarning(error, this);
+                    return;
+                }
+            }
+            AppAudioSettings.Apply(volumes);
+            note.text = modeNote;
+            CloseSettings();
+        }));
+    }
+
+    private static Slider VolumeSlider(Transform parent, string title, TMP_FontAsset font, float top)
+    {
+        RectTransform row = PlaceTop(parent, title, 26, top, 118);
+        TMP_Text label = SettingsLabel(row, "Caption", title + "   0%", font, 32);
+        Stretch(label.rectTransform);
+        RectTransform track = Place(row, "Track", 0, 52, 0, 0);
+        Image rail = track.gameObject.AddComponent<Image>();
+        Slider slider = track.gameObject.AddComponent<Slider>();
+        RectTransform lane = Place(track, "HandleArea", 30, 1, 30, 1);
+        RectTransform handle = new GameObject("Handle", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
+        handle.gameObject.layer = parent.gameObject.layer;
+        handle.SetParent(lane, false);
+        handle.sizeDelta = new Vector2(56, 0);
+        slider.handleRect = handle;
+        slider.targetGraphic = handle.GetComponent<Image>();
+        slider.onValueChanged.AddListener(value => label.text = title + "   " + Mathf.RoundToInt(100 * value) + "%");
+        AppShellSkin.StyleSlider(slider);
+        rail.raycastTarget = true;
+        return slider;
+    }
+
+    private static TMP_Text SettingsLabel(Transform parent, string name, string value, TMP_FontAsset font, float size)
+    {
+        var label = new GameObject(name, typeof(TextMeshProUGUI)).GetComponent<TMP_Text>();
+        label.gameObject.layer = parent.gameObject.layer;
+        label.transform.SetParent(parent, false);
+        label.font = font != null ? font : TMP_Settings.defaultFontAsset;
+        label.text = value;
+        label.fontSize = size;
+        label.richText = false;
+        label.raycastTarget = false;
+        label.enableWordWrapping = true;
+        label.alignment = TextAlignmentOptions.TopLeft;
+        return label;
+    }
+
+    private static RectTransform Place(Transform parent, string name, float left, float top, float right, float bottom)
+    {
+        var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+        rect.gameObject.layer = parent.gameObject.layer;
+        rect.SetParent(parent, false);
+        Stretch(rect);
+        rect.offsetMin = new Vector2(left, bottom);
+        rect.offsetMax = new Vector2(-right, -top);
+        return rect;
+    }
+
+    private static void Stretch(RectTransform rect)
+    {
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+    }
+
+    private static RectTransform PlaceTop(Transform parent, string name, float inset, float top, float height)
+    {
+        RectTransform rect = Place(parent, name, 0, 0, 0, 0);
+        rect.anchorMin = new Vector2(0, 1);
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = new Vector2(inset, -top - height);
+        rect.offsetMax = new Vector2(-inset, -top);
+        return rect;
     }
 
     internal void UpdateNetworkTimer()
@@ -170,12 +368,12 @@ public class DuelHudPrototypeController : MonoBehaviour
         SetSettingsVisible(false);
     }
 
-    public void ConfigureDuelLog(DuelLogModel journal, DuelBoardReadOnlyDemo board)
+    public void ConfigureDuelLog(DuelLogModel journal)
     {
         if (duelLogContent == null) return;
         DuelLogView view = duelLogContent.GetComponent<DuelLogView>();
         if (view == null) view = duelLogContent.AddComponent<DuelLogView>();
-        view.Initialize(journal, board);
+        view.Initialize(journal);
     }
 
     private void BindButtons()
@@ -472,6 +670,19 @@ public class DuelHudPrototypeController : MonoBehaviour
         {
             duelSettingsContent.SetActive(visibleContent == duelSettingsContent);
         }
+
+        HighlightTab(duelLogTabButton, visibleContent == duelLogContent);
+        HighlightTab(deckInfoTabButton, visibleContent == deckInfoContent);
+        HighlightTab(duelSettingsTabButton, visibleContent == duelSettingsContent);
+    }
+
+    private static void HighlightTab(Button button, bool active)
+    {
+        if (button == null) return;
+        if (button.targetGraphic is Image image)
+            image.color = active ? new Color32(21, 79, 105, 255) : new Color32(24, 49, 76, 255);
+        TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+        if (label != null) label.color = active ? AppShellSkin.Accent : Color.white;
     }
 
     private void SetPhaseChoicesVisible(bool visible)
@@ -484,6 +695,12 @@ public class DuelHudPrototypeController : MonoBehaviour
 
     private void SetSettingsVisible(bool visible)
     {
+        if (visible && masterVolume != null)
+        {
+            masterVolume.value = AudioListener.volume;
+            musicVolume.value = AppAudioSettings.MusicVolume;
+            effectsVolume.value = AppAudioSettings.EffectsVolume;
+        }
         if (settingsOverlay != null)
         {
             settingsOverlay.SetActive(visible);
@@ -531,6 +748,7 @@ public class DuelHudPrototypeController : MonoBehaviour
 
         easyBotToggleText =
             toggleObject.GetComponentInChildren<TMP_Text>(true);
+        AppShellSkin.StyleDuelButton(easyBotToggleButton);
     }
 
     private void ToggleEasyBot()
@@ -552,8 +770,8 @@ public class DuelHudPrototypeController : MonoBehaviour
         string botName = easyBotController != null ? easyBotController.BotDisplayName : "Easy Bot";
         easyBotToggleText.text = easyBotController != null &&
             easyBotController.IsEnabled
-            ? botName + " (Player 2): ON"
-            : botName + " (Player 2): OFF";
+            ? botName + " Opponent ON"
+            : botName + " Opponent OFF";
     }
 
     private void CreateAutoPlayToggle()
@@ -589,9 +807,9 @@ public class DuelHudPrototypeController : MonoBehaviour
         autoPlayButton.targetGraphic = background;
         autoPlayButton.onClick.AddListener(AppGameAudio.WithClick(ToggleAutoPlay));
 
-        Canvas canvas = buttonObject.GetComponent<Canvas>();
-        canvas.overrideSorting = true;
-        canvas.sortingOrder = 20;
+        autoPlayCanvas = buttonObject.GetComponent<Canvas>();
+        autoPlayCanvas.overrideSorting = true;
+        autoPlayCanvas.sortingOrder = DuelPresentationController.InputBlockerOrder - 1;
 
         GameObject textObject = new GameObject(
             "Label",
@@ -613,11 +831,13 @@ public class DuelHudPrototypeController : MonoBehaviour
         if (phaseLabel != null)
             autoPlayText.font = phaseLabel.font;
         autoPlayText.text = "Auto";
-        autoPlayText.fontSize = 28f;
+        autoPlayText.fontSize = 31f;
         autoPlayText.fontStyle = FontStyles.Bold;
         autoPlayText.alignment = TextAlignmentOptions.Center;
         autoPlayText.color = Color.white;
         autoPlayText.raycastTarget = false;
+        autoPlayText.enableWordWrapping = false;
+        AppShellSkin.StyleDuelButton(autoPlayButton);
     }
 
     private void ToggleAutoPlay()
@@ -641,14 +861,19 @@ public class DuelHudPrototypeController : MonoBehaviour
 
         bool active = easyBotController != null &&
             easyBotController.IsAutoPlayerEnabled;
+        // Only the active Auto control can receive a click through presentation.
+        autoPlayCanvas.sortingOrder = DuelPresentationController.InputBlockerOrder + (active ? 1 : -1);
         Image background = autoPlayButton.targetGraphic as Image;
         if (background != null)
         {
             background.color = active
-                ? new Color32(220, 157, 33, 250)
-                : new Color32(20, 72, 126, 240);
+                ? AppShellSkin.WarmAccent
+                : new Color32(24, 49, 76, 255);
         }
         if (autoPlayText != null)
-            autoPlayText.text = "Auto";
+        {
+            autoPlayText.text = active ? "AUTO\nON" : "AUTO\nOFF";
+            autoPlayText.color = active ? new Color32(12, 28, 47, 255) : Color.white;
+        }
     }
 }

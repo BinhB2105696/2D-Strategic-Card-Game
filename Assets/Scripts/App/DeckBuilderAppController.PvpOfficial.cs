@@ -44,7 +44,7 @@ public sealed partial class DeckBuilderAppController
         {
             DuelBoardReadOnlyDemo board = components.OfType<DuelBoardReadOnlyDemo>().First();
             officialPvp = board.gameObject.AddComponent<PvpOfficialDuelView>();
-            officialPvp.Configure(board, pvpDuel, pvpRoom, byId, pvpDuel.MatchDeck, CurrentAvatar(), avatarSprites, duelOverlayPrefab,
+            officialPvp.Configure(board, pvpDuel, pvpRoom, byId, pvpDuel.MatchDeck, CurrentAvatar(), avatarSprites, duelOverlayPrefab, profile,
                 () => StartCoroutine(ReturnFromOfficialPvp()));
             canvas.enabled = false;
             GraphicRaycaster raycaster = canvas.GetComponent<GraphicRaycaster>();

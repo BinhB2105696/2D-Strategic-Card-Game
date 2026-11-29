@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System;
+using System.Linq;
+using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,14 +10,13 @@ using UnityEngine.UI;
 public sealed class DuelLogView : MonoBehaviour
 {
     private DuelLogModel journal;
-    private DuelBoardReadOnlyDemo board;
     private ScrollRect scroll;
     private RectTransform viewport, content;
     private TMP_Text measure;
     private readonly List<TMP_Text> rows = new List<TMP_Text>();
     private readonly List<float> offsets = new List<float>();
     private IReadOnlyList<string> messages;
-    private int revision = -1, viewer = -1;
+    private int revision = -1;
     private float width = -1;
     private bool initialized;
     private Func<IReadOnlyList<string>> networkLines;
@@ -23,20 +24,21 @@ public sealed class DuelLogView : MonoBehaviour
 
     public void InitializeNetwork(Func<IReadOnlyList<string>> lines, Func<int> version)
     {
-        Initialize(null, null);
+        Initialize(null);
         networkLines = lines; networkRevision = version;
     }
 
-    public void Initialize(DuelLogModel model, DuelBoardReadOnlyDemo duelBoard)
+    public void Initialize(DuelLogModel model)
     {
         if (initialized) return;
-        initialized = true; journal = model; board = duelBoard;
+        initialized = true; journal = model;
         TMP_Text placeholder = GetComponentInChildren<TMP_Text>(true);
-        TMP_FontAsset font = placeholder != null ? placeholder.font : TMP_Settings.defaultFontAsset;
+        TMP_FontAsset font = TMP_Settings.defaultFontAsset;
+        if (font == null && placeholder != null) font = placeholder.font;
         if (placeholder != null) placeholder.gameObject.SetActive(false);
         RectTransform root = Rect(transform, "RuntimeDuelLog");
         Stretch(root);
-        root.gameObject.AddComponent<Image>().color = new Color(0, 0, 0, 0.08f);
+        AppShellSkin.StyleDuelSurface(root.gameObject.AddComponent<Image>());
         scroll = root.gameObject.AddComponent<ScrollRect>();
         viewport = Rect(root, "Viewport"); Stretch(viewport);
         viewport.offsetMax = new Vector2(-20, 0);
@@ -69,24 +71,23 @@ public sealed class DuelLogView : MonoBehaviour
     private void LateUpdate()
     {
         if ((journal == null && networkLines == null) || viewport == null || viewport.rect.width <= 0) return;
-        int perspective = networkLines != null ? 0 : board.ViewingPlayerIndex;
         int currentRevision = networkRevision != null ? networkRevision() : journal.Revision;
-        bool changed = viewer != perspective || revision != currentRevision ||
-            Mathf.Abs(width - viewport.rect.width) > 0.5f;
+        bool widthChanged = Mathf.Abs(width - viewport.rect.width) > 0.5f;
+        bool changed = revision != currentRevision || widthChanged;
         if (changed)
         {
-            bool rebuild = networkLines != null || viewer != perspective || Mathf.Abs(width - viewport.rect.width) > 0.5f || offsets.Count == 0;
-            bool bottom = viewer < 0 || viewer != perspective || content.rect.height <= viewport.rect.height ||
+            bool rebuild = networkLines != null || widthChanged || offsets.Count == 0;
+            bool bottom = revision < 0 || content.rect.height <= viewport.rect.height ||
                 content.rect.height - viewport.rect.height - content.anchoredPosition.y < 36;
             float oldY = content.anchoredPosition.y;
-            viewer = perspective; revision = currentRevision; width = viewport.rect.width;
-            messages = networkLines != null ? networkLines() : journal.Lines(viewer);
+            revision = currentRevision; width = viewport.rect.width;
+            messages = networkLines != null ? networkLines().Select(FormatNetworkLine).ToArray() : journal.PublicActions;
             if (rebuild) { offsets.Clear(); offsets.Add(8); }
             for (int i = offsets.Count - 1; i < messages.Count; i++)
             {
                 string message = messages[i];
-                float height = measure.GetPreferredValues(message, Mathf.Max(1, width - 16), Mathf.Infinity).y + 8;
-                offsets.Add(offsets[offsets.Count - 1] + Mathf.Max(34, height));
+                float height = measure.GetPreferredValues(message, Mathf.Max(1, width - 32), Mathf.Infinity).y + 10;
+                offsets.Add(offsets[offsets.Count - 1] + Mathf.Max(50, height));
             }
             content.sizeDelta = new Vector2(0, offsets[offsets.Count - 1] + 8);
             float maxY = Mathf.Max(0, content.sizeDelta.y - viewport.rect.height);
@@ -109,11 +110,21 @@ public sealed class DuelLogView : MonoBehaviour
             if (used == rows.Count) rows.Add(CreateText(measure.font));
             TMP_Text row = rows[used++];
             row.gameObject.SetActive(true); row.text = messages[i];
-            row.color = messages[i].StartsWith("#") ? new Color32(255, 215, 110, 255) : Color.white;
-            row.rectTransform.anchoredPosition = new Vector2(8, -offsets[i]);
-            row.rectTransform.sizeDelta = new Vector2(-16, offsets[i + 1] - offsets[i]);
+            row.rectTransform.anchoredPosition = new Vector2(16, -offsets[i]);
+            row.rectTransform.sizeDelta = new Vector2(-32, offsets[i + 1] - offsets[i]);
         }
         for (int i = used; i < rows.Count; i++) rows[i].gameObject.SetActive(false);
+    }
+
+    private static string FormatNetworkLine(string line)
+    {
+        Match action = Regex.Match(line, @"^Player ([12])( time expired)?: ([A-Za-z]+)$");
+        if (action.Success && Enum.TryParse(action.Groups[3].Value, out GameActionType type))
+        {
+            string text = DuelLogModel.FormatAction(action.Groups[1].Value[0] - '0', type);
+            return action.Groups[2].Success ? text + " after timeout" : text;
+        }
+        return Regex.Replace(line, @"[^A-Za-z0-9]+", " ").Trim();
     }
 
     private TMP_Text CreateText(TMP_FontAsset font)
@@ -122,7 +133,7 @@ public sealed class DuelLogView : MonoBehaviour
         rect.anchorMin = new Vector2(0, 1); rect.anchorMax = Vector2.one;
         rect.pivot = new Vector2(0, 1);
         var text = rect.gameObject.AddComponent<TextMeshProUGUI>();
-        text.font = font; text.fontSize = 25; text.richText = false;
+        text.font = font; text.fontSize = 35; text.richText = false;
         text.enableWordWrapping = true; text.alignment = TextAlignmentOptions.TopLeft;
         text.raycastTarget = false;
         return text;

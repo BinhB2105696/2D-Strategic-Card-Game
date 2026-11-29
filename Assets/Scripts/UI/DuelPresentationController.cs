@@ -10,6 +10,7 @@ using Sound = AppGameAudio.Cue;
 // already resolved each action; these objects never change gameplay state.
 public sealed class DuelPresentationController : MonoBehaviour
 {
+    internal const int InputBlockerOrder = 21;
     private sealed class CardBefore
     {
         public BotCardView Card;
@@ -80,6 +81,9 @@ public sealed class DuelPresentationController : MonoBehaviour
     private float recoveryStepStartedAt;
     private int displayedTurnNumber;
     private float phaseHudBaseFontSize;
+    private GameObject activationPreview;
+    private readonly HashSet<long> announcedActivations = new HashSet<long>();
+    private readonly HashSet<long> announcedChainSources = new HashSet<long>();
     private GameObject movingStatus;
     private GameObject hiddenStatus;
 
@@ -151,13 +155,14 @@ public sealed class DuelPresentationController : MonoBehaviour
         blockerImage.raycastTarget = true;
         Canvas blockerCanvas = blocker.AddComponent<Canvas>();
         blockerCanvas.overrideSorting = true;
-        blockerCanvas.sortingOrder = 21;
+        blockerCanvas.sortingOrder = InputBlockerOrder;
         blocker.AddComponent<GraphicRaycaster>();
         blocker.SetActive(false);
         TMP_Text phaseText = transform.Find(
             "SafeAreaRoot/HudLayer/TurnPhaseHUD/PhaseText")
             ?.GetComponent<TMP_Text>();
         phaseHudBaseFontSize = phaseText != null ? phaseText.fontSize : 30f;
+        AppShellSkin.GrowDuelLabel(phaseText);
     }
 
     internal void CaptureBeforeAction(DuelPresentationFrame frame)
@@ -214,6 +219,7 @@ public sealed class DuelPresentationController : MonoBehaviour
         List<GameEvent> events = new List<GameEvent>(pendingEvents);
         pendingEvents.Clear();
         playbackFrame = finalFrame;
+        board.GetComponent<DuelCardInteractionController>()?.DismissForPresentation();
         IsPlaying = true;
         blocker.SetActive(true);
         board.CloseCardWindows();
@@ -322,6 +328,7 @@ public sealed class DuelPresentationController : MonoBehaviour
         Action renderFinal,
         Action onComplete)
     {
+        announcedActivations.Clear();
         if (before.Phase == TurnPhase.Recovery)
             SetRecoveryHud(before.RecoveryStep);
         for (int index = 0; index < events.Count; index++)
@@ -364,6 +371,7 @@ public sealed class DuelPresentationController : MonoBehaviour
         IsPlaying = false;
         if (!completedFrame.HasOpenResponseWindow)
         {
+            announcedChainSources.Clear();
             ClearAttackDeclaration();
             pendingAttackerId = 0;
             pendingAttackTargetId = 0;
@@ -483,8 +491,19 @@ public sealed class DuelPresentationController : MonoBehaviour
             case GameEventType.TrapActivated:
                 AppGameAudio.Play(eventData.Type == GameEventType.TrapActivated ? Sound.Trap : Sound.Spell);
                 yield return SetFace(eventData.CardInstanceId, false);
+                announcedChainSources.Add(eventData.CardInstanceId);
+                yield return ShowActivationCard(eventData.CardInstanceId, eventData.PlayerIndex);
                 yield return Pulse(CardPosition(eventData.CardInstanceId),
                     new Color32(100, 210, 255, 220));
+                break;
+            case GameEventType.EffectResolved:
+                // Triggered monster effects can resolve without a spell or trap activation event.
+                BotCardView source = FindCard(eventData.CardInstanceId);
+                if (source != null && source.Category == CardCategory.Monster && !source.IsFaceDown &&
+                    source.Zone != CardZone.Hand && source.Zone != CardZone.Deck &&
+                    !announcedChainSources.Contains(eventData.CardInstanceId) &&
+                    announcedActivations.Add(eventData.CardInstanceId))
+                    yield return ShowActivationCard(eventData.CardInstanceId, eventData.PlayerIndex);
                 break;
             case GameEventType.MonsterTributed:
             case GameEventType.MonsterDestroyed:
@@ -585,10 +604,57 @@ public sealed class DuelPresentationController : MonoBehaviour
         }
     }
 
+    private IEnumerator ShowActivationCard(long instanceId, int owner)
+    {
+        BotCardView card = FindCard(instanceId);
+        if (card == null || card.CardId == DuelBoardState.HiddenCardId)
+            yield break;
+
+        activationPreview = board.CreateRuntimeCardPreview(card.CardId, visualRoot);
+        if (activationPreview == null)
+            yield break;
+
+        activationPreview.name = "RuntimeActivationPreview";
+        foreach (Graphic graphic in activationPreview.GetComponentsInChildren<Graphic>(true))
+            graphic.raycastTarget = false;
+        foreach (Button button in activationPreview.GetComponentsInChildren<Button>(true))
+            button.enabled = false;
+        activationPreview.GetComponent<CardView>()?.SetFaceDown(false);
+        RectTransform rect = activationPreview.GetComponent<RectTransform>();
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+        rect.sizeDelta = new Vector2(250f, 350f);
+        rect.localRotation = Quaternion.identity;
+        float scale = Mathf.Min(visualRoot.rect.width * .46f / 250f, visualRoot.rect.height * .48f / 350f);
+        rect.localScale = Vector3.one * scale;
+        float edge = (visualRoot.rect.width + 250f * scale) * .5f;
+        float direction = owner == playbackFrame.ViewingPlayer ? -1f : 1f;
+        Vector2 entry = new Vector2(direction * edge, 0f);
+        const float slide = .20f;
+        const float pause = .38f;
+        float elapsed = 0f;
+        while (elapsed < 2f * slide + pause)
+        {
+            float entering = Mathf.Clamp01(elapsed / slide);
+            float leaving = Mathf.Clamp01((elapsed - slide - pause) / slide);
+            rect.anchoredPosition = entry * (1f - Mathf.SmoothStep(0f, 1f, entering) - Mathf.SmoothStep(0f, 1f, leaving));
+            yield return null;
+            elapsed += Time.unscaledDeltaTime;
+        }
+        ClearActivationPreview();
+    }
+
+    private void ClearActivationPreview()
+    {
+        if (activationPreview == null) return;
+        activationPreview.SetActive(false);
+        Destroy(activationPreview);
+        activationPreview = null;
+    }
+
     private void SetRecoveryHud(RecoveryStep step)
     {
         SetPhaseHud("Recovery Phase\n" +
-            (step == RecoveryStep.Draw ? "Draw Step" : "Energy Refresh Step"));
+            (step == RecoveryStep.Draw ? "Draw Step" : "Energy Refresh"));
         recoveryStepStartedAt = Time.unscaledTime;
     }
 
@@ -604,13 +670,15 @@ public sealed class DuelPresentationController : MonoBehaviour
         TMP_Text turn = hud?.Find("TurnText")?.GetComponent<TMP_Text>();
         TMP_Text phaseText = hud?.Find("PhaseText")?.GetComponent<TMP_Text>();
         if (turn != null)
-            turn.text = "Turn " + displayedTurnNumber;
+            turn.text = "TURN " + displayedTurnNumber.ToString("00");
         if (phaseText != null)
         {
-            phaseText.text = phase;
-            phaseText.fontSize = phase.Contains("\n")
+            phaseText.text = phase.ToUpperInvariant();
+            float size = phase.Contains("\n")
                 ? Mathf.Min(phaseHudBaseFontSize, 22f)
                 : phaseHudBaseFontSize;
+            phaseText.fontSizeMin = size;
+            phaseText.fontSizeMax = size + 3f;
         }
     }
 
@@ -1036,8 +1104,12 @@ public sealed class DuelPresentationController : MonoBehaviour
             change > 0
                 ? new Color32(108, 255, 160, 255)
                 : new Color32(255, 105, 95, 255),
-            48f);
+            53f);
+        TMP_Text scoreFont = transform.Find("SafeAreaRoot/HudLayer/Player_HUD/LpText")?.GetComponent<TMP_Text>();
+        if (scoreFont != null) flying.font = scoreFont.font;
+        flying.fontStyle = FontStyles.Bold;
         RectTransform rect = flying.rectTransform;
+        rect.sizeDelta = new Vector2(300f, 95f);
         rect.anchoredPosition = source;
         float elapsed = 0f;
         while (elapsed < numberSeconds)
@@ -1416,6 +1488,8 @@ public sealed class DuelPresentationController : MonoBehaviour
     internal void StopPlayback()
     {
         StopAllCoroutines();
+        ClearActivationPreview();
+        announcedChainSources.Clear();
         ClearAttackDeclaration();
         pendingAttackerId = 0;
         pendingAttackTargetId = 0;

@@ -196,7 +196,6 @@ public sealed class DuelMonsterZoneStatusView : MonoBehaviour
         TextMeshProUGUI text = labelObject.GetComponent<TextMeshProUGUI>();
         text.font = font;
         text.fontSize = fontSize;
-        text.enableAutoSizing = false;
         text.fontStyle = fontStyle;
         text.characterSpacing = characterSpacing;
         text.alignment = alignment;
@@ -206,6 +205,7 @@ public sealed class DuelMonsterZoneStatusView : MonoBehaviour
         text.fontMaterial.SetFloat(ShaderUtilities.ID_FaceDilate, faceDilate);
         text.outlineWidth = outlineThickness;
         text.outlineColor = new Color32(0, 0, 0, 220);
+        AppShellSkin.GrowDuelLabel(text);
         return text;
     }
 

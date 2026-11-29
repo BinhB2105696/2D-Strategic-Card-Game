@@ -181,7 +181,11 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
             if (hudController != null)
             {
                 hudController.ConfigureEasyBot(easyBotController);
-                hudController.ConfigureDuelLog(duelLog, this);
+                hudController.ConfigureDuelLog(duelLog);
+                var deckEntries = new List<string>(playerDeck.Count);
+                foreach (CardDefinition card in playerDeck) deckEntries.Add(card.CardName);
+                hudController.ConfigureMatchSettings(appMatch?.deck.name ?? "Sample deck",
+                    deckEntries, appMatch?.profile, appMatch?.catalog);
             }
 
             if (appMatch != null)
@@ -412,19 +416,17 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
             board,
             hud,
             "Player",
-            true,
-            humanMayInteract);
+            true);
         RenderPlayer(
             opponent,
             board,
             hud,
             "Opp",
-            false,
-            humanMayInteract);
+            false);
 
         string phase = state.CurrentPhase + " Phase";
-        SetText(hud, "TurnPhaseHUD/TurnText", "Turn " + state.TurnNumber);
-        SetText(hud, "TurnPhaseHUD/PhaseText", phase);
+        SetText(hud, "TurnPhaseHUD/TurnText", "TURN " + state.TurnNumber.ToString("00"));
+        SetText(hud, "TurnPhaseHUD/PhaseText", phase.ToUpperInvariant());
         SetText(overlay, "SettingsOverlay/TurnPhaseText",
             "Turn " + state.TurnNumber + " - " + phase);
         SetText(overlay, "SettingsOverlay/PlayerHpText",
@@ -439,9 +441,9 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
 
         if (state.IsFinished && !IsNetworkDuel)
             cardInteraction?.ShowMatchResult(state);
-        else if (state.HasOpenResponseWindow && humanMayInteract)
+        else if (state.HasOpenResponseWindow && humanMayInteract && state.InteractionPlayerIndex == viewingPlayerIndex)
             cardInteraction?.ShowResponsePrompt();
-        else if (state.HasPendingTriggeredEffect && humanMayInteract)
+        else if (state.HasPendingTriggeredEffect && humanMayInteract && state.InteractionPlayerIndex == viewingPlayerIndex)
             cardInteraction?.ShowTriggeredEffectPrompt();
         hasRenderedMatch = true;
     }
@@ -451,8 +453,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         Transform board,
         Transform hud,
         string side,
-        bool showHand,
-        bool allowAnyInteraction)
+        bool showHand)
     {
         SetText(hud, side + "_HUD/LpText", "LP:" + player.Health);
         SetText(hud, side + "_EnergyWidget/ValueText",
@@ -479,19 +480,15 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
             player.Hand,
             board,
             side,
-            showHand,
-            allowAnyInteraction);
+            showHand);
         RenderZones(player.MonsterZones, board, side + "_MonsterRow",
-            side + "_MonsterZone_", true, showHand, !showHand,
-            allowAnyInteraction);
+            side + "_MonsterZone_", true, showHand, !showHand);
         RenderZones(player.SpellTrapZones, board, side + "_SpellTrapRow",
-            side + "_SpellTrapZone_", false, showHand, !showHand,
-            allowAnyInteraction);
+            side + "_SpellTrapZone_", false, showHand, !showHand);
         RenderFieldSpell(
             player.FieldSpell,
             board,
-            side,
-            allowAnyInteraction);
+            side);
     }
 
     private void ApplyBoardBackground()
@@ -561,10 +558,10 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         Transform graveyardAnchor = graveyardZone != null
             ? graveyardZone.Find("CardAnchor")
             : null;
+        CardInstance latest = null;
         if (player.Graveyard.Count > 0 && graveyardAnchor != null)
         {
-            CardInstance latest =
-                player.Graveyard[player.Graveyard.Count - 1];
+            latest = player.Graveyard[player.Graveyard.Count - 1];
             CreateCard(
                 latest,
                 graveyardAnchor,
@@ -574,10 +571,10 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
                 false);
         }
         if (graveyardZone != null)
-            CreateGraveyardTapTarget(graveyardZone, player.PlayerIndex);
+            CreateGraveyardTapTarget(graveyardZone, player.PlayerIndex, latest);
     }
 
-    private void CreateGraveyardTapTarget(Transform zone, int playerIndex)
+    private void CreateGraveyardTapTarget(Transform zone, int playerIndex, CardInstance latest)
     {
         GameObject target = new GameObject(
             "RuntimeGraveyardTapTarget", typeof(RectTransform),
@@ -597,6 +594,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         button.targetGraphic = image;
         button.onClick.AddListener(() =>
             cardInteraction?.ShowGraveyard(playerIndex));
+        if (latest != null) cardInteraction?.BindCardHold(target, latest);
         displayedCards.Add(target);
     }
 
@@ -629,8 +627,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         IReadOnlyList<CardInstance> hand,
         Transform board,
         string side,
-        bool showHand,
-        bool allowAnyInteraction)
+        bool showHand)
     {
         Transform content = board.Find(side + "_HandArea/HandContent");
         Transform template = content != null
@@ -664,7 +661,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
                 HandCardScale,
                 false,
                 !showHand,
-                allowAnyInteraction && showHand);
+                showHand);
             handLayout.AddSlot(slot.GetComponent<RectTransform>());
             slot.SetActive(true);
         }
@@ -679,8 +676,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
         string zonePrefix,
         bool monsterRow,
         bool ownerCanInteract,
-        bool mirrorZoneOrder,
-        bool allowAnyInteraction)
+        bool mirrorZoneOrder)
     {
         for (int i = 0; i < cards.Count; i++)
         {
@@ -725,8 +721,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
                 1f,
                 defense,
                 cards[i].IsFaceDown,
-                allowAnyInteraction &&
-                (ownerCanInteract || !cards[i].IsFaceDown));
+                ownerCanInteract || !cards[i].IsFaceDown);
             if (monsterRow && readyAttackers.Contains(cards[i].InstanceId))
                 displayedCards.Add(DuelAttackReadyGlow.Create(anchor));
         }
@@ -735,8 +730,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
     private void RenderFieldSpell(
         CardInstance fieldSpell,
         Transform board,
-        string side,
-        bool allowAnyInteraction)
+        string side)
     {
         if (fieldSpell == null)
             return;
@@ -755,7 +749,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
             1f,
             false,
             false,
-            allowAnyInteraction);
+            true);
     }
 
     private void CreateCard(

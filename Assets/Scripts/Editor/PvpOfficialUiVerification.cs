@@ -51,7 +51,8 @@ public static class PvpOfficialUiVerification
             PvpAuthorityChecks.ResolveOpening(authority, 0);
             authority.BoardReady(0); authority.BoardReady(1);
             var view = clone.AddComponent<PvpOfficialDuelView>();
-            view.Configure(clone.GetComponent<DuelBoardReadOnlyDemo>(), coordinator, room, catalog, selectedDeck, null, null, overlay, () => { });
+            view.Configure(clone.GetComponent<DuelBoardReadOnlyDemo>(), coordinator, room,
+                catalog, selectedDeck, null, null, overlay, profile: null, returnHome: () => { });
             PvpMatchView received = JsonUtility.FromJson<PvpMatchMessage>(JsonUtility.ToJson(
                 new PvpMatchMessage { kind = "view", view = authority.View(0) })).view;
             if (received.choices == null || received.seconds == null || received.seconds.Length != 2 || received.query == null)

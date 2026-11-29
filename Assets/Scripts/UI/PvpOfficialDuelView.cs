@@ -34,7 +34,7 @@ public sealed class PvpOfficialDuelView : MonoBehaviour
 
     public void Configure(DuelBoardReadOnlyDemo duelBoard, PvpDuelCoordinator duel, PvpRoomConnection connection,
         IReadOnlyDictionary<string, CardData> cards, SavedDeck deck, Sprite avatar, Sprite[] avatarChoices,
-        GameObject resultPrefab, Action returnHome)
+        GameObject resultPrefab, LocalPlayerProfile profile, Action returnHome)
     {
         board = duelBoard;
         coordinator = duel;
@@ -45,9 +45,8 @@ public sealed class PvpOfficialDuelView : MonoBehaviour
         board.ConfigureNetwork(this, cards);
         windows = board.GetComponent<DuelCardInteractionController>();
         hud = GetComponentInChildren<DuelHudPrototypeController>(true);
-        hud.ConfigureNetwork(duel, deck.name + "\n\n" +
-            string.Join("\n", deck.cardIds.GroupBy(id => id)
-                .Select(group => cards[group.Key].CardName + " x" + group.Count())));
+        hud.ConfigureNetwork(duel);
+        hud.ConfigureMatchSettings(deck.name, deck.cardIds.Select(id => cards[id].CardName), profile, cards);
         GameObject resultObject = Instantiate(resultPrefab);
         SceneManager.MoveGameObjectToScene(resultObject, gameObject.scene);
         result = resultObject.GetComponent<AppDuelFlow>();

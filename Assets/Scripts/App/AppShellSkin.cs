@@ -193,14 +193,29 @@ internal sealed class AppShellSkin
         FitButtonLabel(label, 24);
     }
 
-    private static void StyleButton(Button button, string page)
+    internal static void StyleDuelButton(Button button, bool primary = false, bool destructive = false)
+    {
+        if (button == null) return;
+        EnsureSprites();
+        StyleButton(button, "", true, primary, destructive);
+    }
+
+    internal static void StyleDuelSurface(Image image)
+    {
+        if (image == null) return;
+        EnsureSprites();
+        StyleSurface(image, DeepSurface);
+    }
+
+    private static void StyleButton(Button button, string page,
+        bool duel = false, bool duelPrimary = false, bool destructive = false)
     {
         Image face = button.GetComponent<Image>();
-        if (face == null || face.sprite != null || button.GetComponent<AppShellButtonAppearance>() != null) return;
-        bool selected = face.color.r > .55f && face.color.b < .55f && face.color.g > .4f;
+        if (face == null || (!duel && face.sprite != null) || button.GetComponent<AppShellButtonAppearance>() != null) return;
+        bool selected = !duel && face.color.r > .55f && face.color.b < .55f && face.color.g > .4f;
         bool deckEntry = page == "MainMenu" && button.name == "DeckBuilding";
-        bool onlineEntry = page == "MainMenu" && button.name == "Pvp";
-        bool primary = IsPrimary(button.name) || deckEntry || onlineEntry;
+        bool onlineEntry = destructive || page == "MainMenu" && button.name == "Pvp";
+        bool primary = duelPrimary || IsPrimary(button.name) || deckEntry || onlineEntry;
         Color accent = deckEntry ? WarmAccent : onlineEntry ? OnlineAccent : Accent;
         Color actionFace = deckEntry ? DeckActionSurface : onlineEntry ? OnlineActionSurface : ActionSurface;
         bool secondary = button.name == "Back" || button.name == "Close" || button.name == "Cancel";
@@ -221,6 +236,7 @@ internal sealed class AppShellSkin
         glow.transform.SetAsFirstSibling();
         borderImage.transform.SetSiblingIndex(1);
         TMP_Text label = button.transform.Find("Label")?.GetComponent<TMP_Text>();
+        if (duel && label == null) label = button.GetComponentInChildren<TMP_Text>(true);
         if (label != null)
         {
             label.color = selected ? new Color32(12, 28, 47, 255) : Foreground;
@@ -310,8 +326,18 @@ internal sealed class AppShellSkin
         text.enableAutoSizing = true;
     }
 
-    private static void StyleSlider(Slider slider)
+    internal static void GrowDuelLabel(TMP_Text text)
     {
+        if (text == null || text.fontSize <= 0f) return;
+        float size = text.enableAutoSizing ? text.fontSizeMax : text.fontSize;
+        if (!text.enableAutoSizing) text.fontSizeMin = size;
+        text.fontSizeMax = size + (size < 27f ? 5f : size < 34f ? 3f : 2f);
+        text.enableAutoSizing = true;
+    }
+
+    internal static void StyleSlider(Slider slider)
+    {
+        EnsureSprites();
         StyleSurface(slider.GetComponent<Image>(), DeepSurface);
         Image handle = slider.handleRect?.GetComponent<Image>();
         if (handle == null) return;

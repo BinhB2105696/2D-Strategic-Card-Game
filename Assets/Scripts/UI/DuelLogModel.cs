@@ -14,6 +14,8 @@ public sealed class DuelLogModel
     private readonly Dictionary<long, Card> cards = new Dictionary<long, Card>();
     private readonly List<string>[] lines = { new List<string>(), new List<string>() };
     private readonly IReadOnlyList<string>[] views;
+    private readonly List<string> publicActions = new List<string>();
+    internal IReadOnlyList<string> PublicActions { get; }
     private readonly int[] lp = new int[2], energy = new int[2];
     private int turn, sequence;
     private TurnPhase phase;
@@ -22,6 +24,8 @@ public sealed class DuelLogModel
     public DuelLogModel(GameState state)
     {
         views = new[] { lines[0].AsReadOnly(), lines[1].AsReadOnly() };
+        PublicActions = publicActions.AsReadOnly();
+        publicActions.Add("Match started Player " + (state.CurrentPlayerIndex + 1) + " goes first");
         Capture(state);
         Add("DUEL START — P" + (state.CurrentPlayerIndex + 1) + " goes first. Opening hands: P1 " +
             state.Players[0].Hand.Count + ", P2 " + state.Players[1].Hand.Count + ".");
@@ -64,6 +68,7 @@ public sealed class DuelLogModel
             if (player.FieldSpell != null && !cards.ContainsKey(player.FieldSpell.InstanceId)) CopyCard(player.FieldSpell);
         }
         sequence++;
+        publicActions.Add(FormatAction(action.PlayerIndex + 1, action.Type));
         string heading = "#" + sequence + " | Turn " + turn + " / " + phase + " | P" + (action.PlayerIndex + 1);
         for (int viewer = 0; viewer < 2; viewer++)
         {
@@ -217,5 +222,30 @@ public sealed class DuelLogModel
             case GameActionType.ResolveEnergyRefreshStep: return "Resolve Energy Refresh";
             default: return type.ToString();
         }
+    }
+
+    internal static string FormatAction(int player, GameActionType type)
+    {
+        string action;
+        switch (type)
+        {
+            case GameActionType.SummonMonster: action = "summons a monster"; break;
+            case GameActionType.SetTrap: action = "sets a trap"; break;
+            case GameActionType.ActivateCard:
+            case GameActionType.ActivateNormalSpell: action = "activates a card or effect"; break;
+            case GameActionType.Attack: action = "declares an attack"; break;
+            case GameActionType.AllocateEnergy: action = "allocates energy"; break;
+            case GameActionType.ChangeBattlePosition: action = "changes battle position"; break;
+            case GameActionType.AdvancePhase: action = "advances the phase"; break;
+            case GameActionType.EnterEndPhase: action = "enters the end phase"; break;
+            case GameActionType.EndTurn: action = "ends the turn"; break;
+            case GameActionType.PassResponse: action = "passes the response"; break;
+            case GameActionType.ResolveTriggeredEffect: action = "resolves a triggered effect"; break;
+            case GameActionType.DeclineTriggeredEffect: action = "declines a triggered effect"; break;
+            case GameActionType.ResolveDrawStep: action = "completes the draw step"; break;
+            case GameActionType.ResolveEnergyRefreshStep: action = "refreshes energy"; break;
+            default: action = "takes an action"; break;
+        }
+        return "Player " + player + " " + action;
     }
 }

@@ -2,12 +2,16 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // Runtime-only bridge from card taps to concrete, validated GameActions.
 // It reuses CardActionPanel and does not edit the saved scene or prefabs.
-public sealed class DuelCardInteractionController : MonoBehaviour
+public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClickHandler
 {
+    private const float CardInfoBodySize = 45f;
+    private const float MinimumCardInfoBodySize = 24f;
+
     private sealed class ActionOption
     {
         public string Label { get; }
@@ -22,14 +26,18 @@ public sealed class DuelCardInteractionController : MonoBehaviour
 
     private DuelBoardReadOnlyDemo board;
     private DuelBoardState state;
-    private GameObject actionPanel;
-    private TMP_Text actionText;
-    private RectTransform buttonArea;
-    private readonly List<GameObject> buttons = new List<GameObject>();
+    private TMP_FontAsset panelFont;
     private GameObject detailPanel;
     private TMP_Text detailText;
     private RectTransform detailCardArea;
     private RectTransform detailButtonArea;
+    private RectTransform cardInfoPanel, cardInfoButtons, regularDetailButtons;
+    private TMP_Text cardInfoTitle, cardInfoBody, cardInfoClassification, cardActionHint;
+    private readonly TMP_Text[] cardInfoStats = new TMP_Text[3];
+    private RectTransform cardInfoBodyViewport;
+    private ScrollRect cardInfoScroll;
+    private GameObject fullCardPreview;
+    private int? inspectedGraveyard;
     private readonly List<GameObject> detailCards = new List<GameObject>();
     private readonly List<GameObject> detailButtons = new List<GameObject>();
     private readonly Dictionary<long, Image> tributeHighlights =
@@ -61,38 +69,39 @@ public sealed class DuelCardInteractionController : MonoBehaviour
     private Button targetConfirmButton;
     private GameAction selectedEnergyAction;
     private Button energyConfirmButton;
-    internal bool HasOpenWindow => (actionPanel != null && actionPanel.activeSelf) ||
+    internal bool HasOpenWindow => (cardInfoPanel != null && cardInfoPanel.gameObject.activeSelf) ||
+        fullCardPreview != null || (cardInfoButtons != null && cardInfoButtons.gameObject.activeSelf) ||
         (detailPanel != null && detailPanel.activeSelf) || (energyPanel != null && energyPanel.activeSelf);
 
     public void Initialize(DuelBoardReadOnlyDemo duelBoard)
     {
         board = duelBoard;
-        Transform panel = transform.Find(
-            "SafeAreaRoot/OverlayLayer/CardActionPanel");
-        if (panel == null)
-        {
-            Debug.LogError("CardActionPanel is missing from OverlayLayer.", this);
-            return;
-        }
-
-        actionPanel = panel.gameObject;
-        Transform placeholder = panel.Find("PlaceholderText");
-        actionText = placeholder != null
-            ? placeholder.GetComponent<TMP_Text>()
-            : null;
-        if (actionText == null)
-        {
-            Debug.LogError(
-                "CardActionPanel/PlaceholderText is missing.",
-                this);
-            return;
-        }
-
-        CreateButtonArea(panel);
-        actionPanel.SetActive(false);
-
+        Transform legacyPanel = transform.Find("SafeAreaRoot/OverlayLayer/CardActionPanel");
+        panelFont = legacyPanel?.Find("PlaceholderText")?.GetComponent<TMP_Text>()?.font ??
+            TMP_Settings.defaultFontAsset;
+        if (legacyPanel != null) legacyPanel.gameObject.SetActive(false);
         InitializeDetailPanel();
         InitializeEnergyPanel();
+
+        Transform safeArea = transform.Find("SafeAreaRoot");
+        RectTransform tapArea = CreateRuntimeArea(safeArea, "EmptyBoardTapArea", Vector2.zero,
+            Vector2.one, new Vector2(.5f, .5f), Vector2.zero, Vector2.zero);
+        tapArea.SetAsFirstSibling();
+        tapArea.gameObject.AddComponent<Image>().color = Color.clear;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left || board.IsPresenting ||
+            cardInfoPanel == null || !cardInfoPanel.gameObject.activeSelf || fullCardPreview != null)
+            return;
+
+        GameObject target = eventData.pointerCurrentRaycast.gameObject;
+        if (target == null || target.transform.IsChildOf(cardInfoPanel) || target.GetComponentInParent<CardView>() != null)
+            return;
+
+        if (inspectedGraveyard.HasValue) ShowGraveyard(inspectedGraveyard.Value);
+        else CloseSelection();
     }
 
     internal void BeginRender(DuelBoardState newState)
@@ -101,9 +110,9 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         selectedCard = null;
         selectedTributes.Clear();
         cardObjects.Clear();
+        CloseFullCardPreview();
         CloseDetailPanel();
         CloseEnergyPanel();
-        SetPanelVisible(false);
     }
 
     public void BindCard(
@@ -115,7 +124,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
             return;
 
         cardObjects[instance.InstanceId] = cardObject;
-        if (!allowTap)
+        if (!allowTap || instance.Definition.CardId == DuelBoardState.HiddenCardId)
             return;
 
         Button button = cardObject.GetComponent<Button>();
@@ -128,7 +137,11 @@ public sealed class DuelCardInteractionController : MonoBehaviour
             cardObject.GetComponentInChildren<Graphic>();
         button.onClick.RemoveAllListeners();
         button.onClick.AddListener(AppGameAudio.WithClick(() => SelectCard(instance)));
+        BindCardHold(cardObject, instance);
     }
+
+    internal void BindCardHold(GameObject cardObject, CardInstance card) =>
+        cardObject.AddComponent<DuelCardHoldGesture>().ShowPreview = () => ShowFullCardPreview(card);
 
     internal void ShowMatchResult(DuelBoardState completedState)
     {
@@ -137,7 +150,6 @@ public sealed class DuelCardInteractionController : MonoBehaviour
 
         selectedCard = null;
         selectedTributes.Clear();
-        SetPanelVisible(false);
         CloseEnergyPanel();
         ClearDetailRuntime();
         detailPanel.SetActive(true);
@@ -156,6 +168,8 @@ public sealed class DuelCardInteractionController : MonoBehaviour
     {
         CloseSelection();
     }
+
+    internal void DismissForPresentation() => ClearSelectionWindows();
 
     public void ShowGraveyard(int playerIndex)
     {
@@ -192,14 +206,9 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         CardInstance card, int playerIndex)
     {
         ClearDetailRuntime();
-        detailPanel.SetActive(true);
-        detailText.text = "Graveyard card details";
         CreateCardInformation(card);
-        AddPanelButton(detailButtonArea, detailButtons,
-            "BACK", () => ShowGraveyard(playerIndex));
-        AddPanelButton(detailButtonArea, detailButtons,
-            "CLOSE", CloseDetailPanel);
-        LayoutPanelButtons(detailButtons);
+        inspectedGraveyard = playerIndex;
+        FitCardInformation();
     }
 
     private void CreateGraveyardScroller(
@@ -274,6 +283,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
             CardInstance selected = card;
             button.onClick.AddListener(() =>
                 ShowGraveyardCardInformation(selected, playerIndex));
+            BindCardHold(choiceObject, selected);
             CreateCardPreview(card, choice, new Vector2(0f, 20f), 0.60f);
             TMP_Text label = CreatePanelLabel(
                 choice, "GraveyardCardName",
@@ -290,7 +300,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
 
     public void ShowResponsePrompt()
     {
-        if (state == null || !state.HasOpenResponseWindow || state.IsFinished)
+        if (!MayChoosePrivateEffect() || !state.HasOpenResponseWindow)
             return;
 
         ClearSelectionWindows();
@@ -300,7 +310,10 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         for (int index = 0; index < legalActions.Count; index++)
         {
             GameAction action = legalActions[index];
-            if (action.Type == GameActionType.ActivateCard)
+            if (action.PlayerIndex != board.ViewingPlayerIndex)
+                continue;
+            if (action.Type == GameActionType.ActivateCard &&
+                state.FindCard(action.SourceInstanceId)?.OwnerPlayerIndex == board.ViewingPlayerIndex)
                 legalResponses.Add(action);
             else if (action.Type == GameActionType.PassResponse)
                 passAction = action;
@@ -365,7 +378,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
 
     public void ShowTriggeredEffectPrompt()
     {
-        if (state == null || !state.HasPendingTriggeredEffect || state.IsFinished)
+        if (!MayChoosePrivateEffect() || !state.HasPendingTriggeredEffect)
             return;
 
         ClearSelectionWindows();
@@ -377,7 +390,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         GameAction decline = FindAction(
             legalActions,
             GameActionType.DeclineTriggeredEffect);
-        if (decline == null)
+        if (decline == null || decline.PlayerIndex != board.ViewingPlayerIndex)
             return;
 
         selectedCard = state.FindCard(state.TriggerSource);
@@ -443,37 +456,37 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         LayoutPanelButtons(detailButtons);
     }
 
+    private bool MayChoosePrivateEffect() =>
+        state != null && !state.IsFinished && state.InteractionPlayerIndex == board.ViewingPlayerIndex &&
+        board.CanUseInput(state.InteractionPlayerIndex);
+
     private void SelectCard(CardInstance card)
     {
-        if (state == null || state.IsFinished || card == null)
+        if (state == null || state.IsFinished || card == null || board.IsPresenting)
             return;
 
-        if (selectedCard != null && selectedCard.InstanceId == card.InstanceId)
-        {
-            CloseSelection();
+        if (cardInfoPanel != null && cardInfoPanel.gameObject.activeSelf &&
+            selectedCard != null && selectedCard.InstanceId == card.InstanceId)
             return;
-        }
 
         DuelHudPrototypeController hudController =
             GetComponentInChildren<DuelHudPrototypeController>(true);
         hudController?.PrepareForCardSelection();
+        selectedTributes.Clear();
         selectedCard = card;
         ShowActions(string.Empty);
     }
 
     private void ShowActions(string resultMessage)
     {
-        ClearButtons();
         if (selectedCard == null || state == null)
         {
             CloseDetailPanel();
             return;
         }
 
-        SetPanelVisible(false);
         CloseEnergyPanel();
         ClearDetailRuntime();
-        detailPanel.SetActive(true);
         CreateCardInformation(selectedCard);
         List<GameAction> cardActions = GetLegalActionsForSource(selectedCard);
         List<ActionOption> options = BuildDisplayOptions(
@@ -561,7 +574,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
                 option.Label,
                 () => Submit(action));
         }
-        if (state.HasOpenResponseWindow)
+        if (state.HasOpenResponseWindow && MayChoosePrivateEffect())
         {
             GameAction pass = FindAction(
                 state.LegalActions,
@@ -575,28 +588,21 @@ public sealed class DuelCardInteractionController : MonoBehaviour
                     () => Submit(pass));
             }
         }
-        AddPanelButton(
-            detailButtonArea,
-            detailButtons,
-            "Close",
-            CloseSelection);
-
         string guidance;
         if (!string.IsNullOrEmpty(resultMessage))
             guidance = resultMessage;
-        else if (options.Count + specialActionCount > 0)
-            guidance = "Choose a legal action.";
-        else
+        else if (options.Count + specialActionCount == 0)
             guidance = GetNoActionReason(selectedCard);
+        else
+            guidance = "";
 
-        detailText.text = guidance;
-        LayoutPanelButtons(detailButtons);
+        FitCardInformation(guidance);
     }
 
     private List<GameAction> GetLegalActionsForSource(CardInstance card)
     {
         List<GameAction> results = new List<GameAction>();
-        if (card == null || state == null)
+        if (card == null || !MayChoosePrivateEffect())
             return results;
 
         IReadOnlyList<GameAction> legalActions = state.LegalActions;
@@ -698,7 +704,6 @@ public sealed class DuelCardInteractionController : MonoBehaviour
 
     private void ShowTargetSelection(List<GameAction> actions)
     {
-        SetPanelVisible(false);
         CloseEnergyPanel();
         ClearDetailRuntime();
         detailPanel.SetActive(true);
@@ -904,7 +909,6 @@ public sealed class DuelCardInteractionController : MonoBehaviour
 
     private void ShowTributeSelection()
     {
-        SetPanelVisible(false);
         CloseEnergyPanel();
         ClearDetailRuntime();
         detailPanel.SetActive(true);
@@ -989,15 +993,16 @@ public sealed class DuelCardInteractionController : MonoBehaviour
     {
         CloseDetailPanel();
         CloseEnergyPanel();
-        ClearButtons();
-        SetPanelVisible(true);
+        if (cardInfoButtons == null) InitializeCardInformation();
+        cardInfoButtons.gameObject.SetActive(true);
+        cardInfoButtons.SetAsLastSibling();
 
         GameAction attackSummon = FindLegalSummon(
             BattlePosition.Attack,
             selectedTributes);
         if (attackSummon != null)
         {
-            AddButton(
+            AddPanelButton(cardInfoButtons, detailButtons,
                 "Attack Position",
                 () => SubmitSummon(BattlePosition.Attack));
         }
@@ -1007,16 +1012,13 @@ public sealed class DuelCardInteractionController : MonoBehaviour
             selectedTributes);
         if (defenseSummon != null)
         {
-            AddButton(
+            AddPanelButton(cardInfoButtons, detailButtons,
                 "Defense Position",
                 () => SubmitSummon(BattlePosition.Defense));
         }
 
-        AddButton("Cancel", CancelCardWorkflow);
-        actionText.text = BuildCardDetails(selectedCard) +
-            "\nChoose the summon position.";
-        actionText.margin = new Vector4(10f, 8f, 10f, 142f);
-        actionText.fontSize = 25f;
+        AddPanelButton(cardInfoButtons, detailButtons, "Cancel", CancelCardWorkflow);
+        LayoutCardActionStrip("");
     }
 
     private void SubmitSummon(BattlePosition position)
@@ -1035,7 +1037,6 @@ public sealed class DuelCardInteractionController : MonoBehaviour
 
     private void ShowEnergyAllocation()
     {
-        SetPanelVisible(false);
         CloseDetailPanel();
         ClearEnergyRuntime();
         energyPanel.SetActive(true);
@@ -1146,19 +1147,6 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         return "No legal action is available for this card now.";
     }
 
-    private static string BuildCardDetails(CardInstance card)
-    {
-        if (!card.Definition.IsMonster)
-            return card.Definition.CardName + " | " + card.Definition.Category;
-
-        return card.Definition.CardName +
-            " | HP " + card.CurrentHealth +
-            " | ATK " + card.CurrentAttack +
-            " | DEF " + card.CurrentDefense +
-            " | Energy " + card.AllocatedEnergy + "/" +
-            card.Definition.AttackEnergyRequirement;
-    }
-
     private static int FindMonsterZoneIndex(
         DuelBoardState.Player player,
         long instanceId)
@@ -1262,8 +1250,6 @@ public sealed class DuelCardInteractionController : MonoBehaviour
 
     private void ShowMonsterEffectConfirmation(GameAction action)
     {
-        ClearButtons();
-        SetPanelVisible(false);
         ClearDetailRuntime();
         detailPanel.SetActive(true);
         detailText.text =
@@ -1284,13 +1270,14 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         bodyRect.offsetMax = Vector2.zero;
 
         TextMeshProUGUI body = bodyObject.GetComponent<TextMeshProUGUI>();
-        body.font = actionText.font;
+        body.font = panelFont;
         body.fontSize = 31f;
         body.color = Color.white;
         body.alignment = TextAlignmentOptions.Center;
         body.enableWordWrapping = true;
         body.text = selectedCard.Definition.EffectText;
         body.raycastTarget = false;
+        AppShellSkin.GrowDuelLabel(body);
         detailCards.Add(bodyObject);
 
         Button noButton = AddPanelButton(
@@ -1310,33 +1297,232 @@ public sealed class DuelCardInteractionController : MonoBehaviour
 
     private void CreateCardInformation(CardInstance card)
     {
-        GameObject contentObject = new GameObject(
-            "RuntimeCardInformation",
-            typeof(RectTransform));
-        contentObject.layer = detailCardArea.gameObject.layer;
-        RectTransform content = contentObject.GetComponent<RectTransform>();
-        content.SetParent(detailCardArea, false);
-        content.anchorMin = Vector2.zero;
-        content.anchorMax = Vector2.one;
-        content.offsetMin = new Vector2(18f, 12f);
-        content.offsetMax = new Vector2(-18f, -12f);
-        detailCards.Add(contentObject);
+        if (cardInfoPanel == null)
+            InitializeCardInformation();
 
-        CreateCardPreview(card, content, new Vector2(-245f, 0f), 0.82f);
+        detailPanel.SetActive(false);
+        cardInfoPanel.gameObject.SetActive(true);
+        cardInfoPanel.SetAsLastSibling();
+        cardInfoButtons.gameObject.SetActive(true);
+        cardInfoButtons.SetAsLastSibling();
+        detailButtonArea = cardInfoButtons;
+        CardDefinition definition = card.Definition;
+        cardInfoTitle.text = definition.CardName;
+        cardInfoBody.text = definition.EffectText;
+        bool monster = definition.Category == CardCategory.Monster;
+        cardInfoStats[0].text = monster ? "HP  " + card.CurrentHealth + "/" + card.MaximumHealth : definition.Category.ToString();
+        cardInfoStats[1].text = monster ? "ATK  " + card.CurrentAttack :
+            definition.Category == CardCategory.Spell ? definition.SpellType.ToString() : definition.TrapType.ToString();
+        cardInfoStats[2].text = monster ? "DEF  " + card.CurrentDefense : "Speed  " + (int)definition.Speed;
+        cardInfoClassification.gameObject.SetActive(monster);
+        if (monster)
+            cardInfoClassification.text = definition.MonsterRank + "  /  " + definition.MonsterType + "  /  " +
+                definition.MonsterAttribute + "     •     Attack Energy  " + card.AllocatedEnergy + "/" +
+                definition.AttackEnergyRequirement;
+    }
 
-        TMP_Text information = CreatePanelLabel(
-            content,
-            "InformationText",
-            BuildFullCardInformation(card),
-            27f);
-        RectTransform informationRect = information.rectTransform;
-        informationRect.anchorMin = informationRect.anchorMax =
-            new Vector2(0.5f, 0.5f);
-        informationRect.pivot = new Vector2(0.5f, 0.5f);
-        informationRect.anchoredPosition = new Vector2(145f, 0f);
-        informationRect.sizeDelta = new Vector2(470f, 390f);
-        information.alignment = TextAlignmentOptions.TopLeft;
-        information.enableWordWrapping = true;
+    private void InitializeCardInformation()
+    {
+        Transform overlay = detailPanel.transform.parent;
+        cardInfoPanel = CreateRuntimeArea(overlay, "CardInformation",
+            new Vector2(.04f, .74f), new Vector2(.96f, .74f),
+            new Vector2(.5f, 1f), new Vector2(0f, 320f), Vector2.zero);
+        Image background = cardInfoPanel.gameObject.AddComponent<Image>();
+        AppShellSkin.StyleDuelSurface(background);
+        background.color = new Color32(6, 16, 31, 245);
+        Image edge = cardInfoPanel.Find("SurfaceEdge")?.GetComponent<Image>();
+        if (edge != null) edge.color = new Color32(85, 204, 229, 235);
+
+        AddCardInfoBand("TitleSurface", 10f, 80f, new Color32(13, 46, 67, 255));
+        AddCardInfoBand("TitleDivider", 90f, 2f, new Color32(80, 186, 211, 235));
+        AddCardInfoBand("StatsDivider", 152f, 2f, new Color32(57, 113, 139, 230));
+        cardInfoTitle = CreateCardInfoLabel("CardName", 0, 1, 10f, 80f, 53f);
+        cardInfoTitle.alignment = TextAlignmentOptions.MidlineLeft;
+        cardInfoTitle.fontStyle = FontStyles.Bold;
+        for (int i = 0; i < cardInfoStats.Length; i++)
+        {
+            cardInfoStats[i] = CreateCardInfoLabel("Stat" + i, i / 3f, (i + 1) / 3f, 92f, 60f, 42f);
+            cardInfoStats[i].fontStyle = FontStyles.Bold;
+        }
+        cardInfoClassification = CreateCardInfoLabel("Classification", 0, 1, 154f, 51f, 39f);
+        cardInfoClassification.alignment = TextAlignmentOptions.MidlineLeft;
+        cardInfoClassification.color = new Color32(154, 224, 233, 255);
+
+        cardInfoBodyViewport = CreateRuntimeArea(cardInfoPanel, "TextViewport", Vector2.zero,
+            Vector2.one, new Vector2(.5f, .5f), Vector2.zero, Vector2.zero);
+        cardInfoBodyViewport.gameObject.AddComponent<Image>().color = Color.clear;
+        cardInfoBodyViewport.gameObject.AddComponent<RectMask2D>();
+        cardInfoScroll = cardInfoBodyViewport.gameObject.AddComponent<ScrollRect>();
+        cardInfoBody = CreatePanelLabel(cardInfoBodyViewport, "CardText", "", CardInfoBodySize);
+        RectTransform body = cardInfoBody.rectTransform;
+        body.anchorMin = new Vector2(0f, 1f);
+        body.anchorMax = Vector2.one;
+        body.pivot = new Vector2(.5f, 1f);
+        body.anchoredPosition = Vector2.zero;
+        cardInfoBody.font = cardInfoTitle.font;
+        cardInfoBody.enableAutoSizing = false;
+        cardInfoBody.richText = false;
+        cardInfoBody.alignment = TextAlignmentOptions.TopLeft;
+        cardInfoScroll.viewport = cardInfoBodyViewport;
+        cardInfoScroll.content = body;
+        cardInfoScroll.horizontal = false;
+        cardInfoScroll.movementType = ScrollRect.MovementType.Clamped;
+        cardInfoScroll.scrollSensitivity = 55f;
+
+        cardInfoButtons = CreateRuntimeArea(overlay, "CardActions", new Vector2(.04f, .5f),
+            new Vector2(.96f, .5f), new Vector2(.5f, .5f),
+            new Vector2(0f, 72f), new Vector2(0f, -600f));
+        RectTransform hint = CreateRuntimeArea(cardInfoButtons, "ActionHint", new Vector2(0f, 1f),
+            Vector2.one, new Vector2(.5f, 0f), new Vector2(-16f, 48f), new Vector2(0f, 4f));
+        Image hintBackground = hint.gameObject.AddComponent<Image>();
+        AppShellSkin.StyleDuelSurface(hintBackground);
+        hintBackground.raycastTarget = false;
+        cardActionHint = CreatePanelLabel(hint, "Message", "", 32f);
+        cardActionHint.fontSizeMax = 36f;
+        cardActionHint.rectTransform.anchorMin = Vector2.zero;
+        cardActionHint.rectTransform.anchorMax = Vector2.one;
+        cardActionHint.rectTransform.offsetMin = new Vector2(12f, 0f);
+        cardActionHint.rectTransform.offsetMax = new Vector2(-12f, 0f);
+        cardActionHint.font = cardInfoTitle.font;
+        cardActionHint.enableWordWrapping = false;
+        cardActionHint.overflowMode = TextOverflowModes.Ellipsis;
+    }
+
+    private void AddCardInfoBand(string name, float top, float height, Color color)
+    {
+        RectTransform band = CreateRuntimeArea(cardInfoPanel, name, new Vector2(0f, 1f),
+            Vector2.one, new Vector2(.5f, 1f), new Vector2(-20f, height), new Vector2(0f, -top));
+        Image image = band.gameObject.AddComponent<Image>();
+        image.color = color;
+        image.raycastTarget = false;
+    }
+
+    private TMP_Text CreateCardInfoLabel(string name, float left, float right, float top, float height, float size)
+    {
+        TMP_Text label = CreatePanelLabel(cardInfoPanel, name, "", size);
+        label.rectTransform.anchorMin = new Vector2(left, 1f);
+        label.rectTransform.anchorMax = new Vector2(right, 1f);
+        label.rectTransform.offsetMin = new Vector2(26f, -top - height);
+        label.rectTransform.offsetMax = new Vector2(-26f, -top);
+        label.font = TMP_Settings.defaultFontAsset ?? panelFont;
+        label.enableWordWrapping = false;
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 24f;
+        label.fontSizeMax = size;
+        label.overflowMode = TextOverflowModes.Ellipsis;
+        label.richText = false;
+        return label;
+    }
+
+    private void FitCardInformation(string guidance = "")
+    {
+        cardInfoBodyViewport.offsetMin = new Vector2(26f, 22f);
+        cardInfoBodyViewport.offsetMax = new Vector2(-26f, cardInfoClassification.gameObject.activeSelf ? -208f : -168f);
+        Rect parentRect = ((RectTransform)cardInfoPanel.parent).rect;
+        float width = Mathf.Max(1f, cardInfoPanel.rect.width - 52f);
+        const float textPadding = 4f;
+        float chromeHeight = cardInfoBodyViewport.offsetMin.y - cardInfoBodyViewport.offsetMax.y;
+        float maxHeight = parentRect.height * .44f;
+        cardInfoBody.fontSize = CardInfoBodySize;
+        float paddingHeight = chromeHeight + textPadding;
+        float preferredHeight = cardInfoBody.GetPreferredValues(cardInfoBody.text, width, Mathf.Infinity).y;
+        float panelHeight = Mathf.Min(Mathf.Max(320f, preferredHeight + paddingHeight), maxHeight);
+        cardInfoPanel.sizeDelta = new Vector2(0f, panelHeight);
+        float availableHeight = Mathf.Max(0f, panelHeight - paddingHeight);
+
+        if (preferredHeight > availableHeight)
+        {
+            // Keep the largest fitting size in quarter-point steps. Very long text stays scrollable.
+            int smallest = Mathf.RoundToInt(MinimumCardInfoBodySize * 4f);
+            int largest = Mathf.RoundToInt(CardInfoBodySize * 4f) - 1;
+            while (smallest < largest)
+            {
+                int candidate = (smallest + largest + 1) / 2;
+                cardInfoBody.fontSize = candidate / 4f;
+                float candidateHeight = cardInfoBody.GetPreferredValues(cardInfoBody.text, width, Mathf.Infinity).y;
+                if (candidateHeight <= availableHeight)
+                    smallest = candidate;
+                else
+                    largest = candidate - 1;
+            }
+            cardInfoBody.fontSize = smallest / 4f;
+            preferredHeight = cardInfoBody.GetPreferredValues(cardInfoBody.text, width, Mathf.Infinity).y;
+        }
+
+        cardInfoBody.rectTransform.sizeDelta = new Vector2(0f, preferredHeight + textPadding);
+        cardInfoScroll.StopMovement();
+        cardInfoBody.rectTransform.anchoredPosition = Vector2.zero;
+        LayoutCardActionStrip(guidance);
+    }
+
+    private void LayoutCardActionStrip(string guidance)
+    {
+        RectTransform energy = transform.Find("SafeAreaRoot/HudLayer/Player_EnergyWidget") as RectTransform;
+        const float buttonWidth = 270f;
+        const float minimumRowWidth = 190f;
+        const float buttonHeight = 112f;
+        const float gap = 14f;
+        float stripWidth = cardInfoButtons.rect.width;
+        int capacity = Mathf.Max(1, Mathf.FloorToInt((stripWidth + gap) / (minimumRowWidth + gap)));
+        int perRow = Mathf.Clamp(detailButtons.Count, 1, capacity);
+        float width = Mathf.Min(buttonWidth, (stripWidth + gap) / perRow - gap);
+        float spacing = width + gap;
+        int rows = Mathf.Max(1, (detailButtons.Count + perRow - 1) / perRow);
+        cardInfoButtons.sizeDelta = new Vector2(0f, rows * buttonHeight + (rows - 1) * gap);
+        if (energy != null)
+            cardInfoButtons.anchoredPosition =
+                (Vector2)cardInfoButtons.parent.InverseTransformPoint(energy.position) -
+                ((RectTransform)cardInfoButtons.parent).rect.center;
+        for (int i = 0; i < detailButtons.Count; i++)
+        {
+            int row = i / perRow;
+            int column = i % perRow;
+            int rowCount = Mathf.Min(perRow, detailButtons.Count - row * perRow);
+            RectTransform rect = (RectTransform)detailButtons[i].transform;
+            rect.anchorMin = rect.anchorMax = new Vector2(.5f, .5f);
+            rect.sizeDelta = new Vector2(width, buttonHeight);
+            rect.anchoredPosition = new Vector2((column - (rowCount - 1) * .5f) * spacing,
+                ((rows - 1) * .5f - row) * (buttonHeight + gap));
+        }
+        cardActionHint.text = guidance;
+        cardActionHint.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(guidance));
+    }
+
+    private bool ShowFullCardPreview(CardInstance card)
+    {
+        if (card.Definition.CardId == DuelBoardState.HiddenCardId || board.IsPresenting ||
+            fullCardPreview != null)
+            return false;
+
+        Transform overlay = detailPanel.transform.parent;
+        RectTransform root = CreateRuntimeArea(overlay, "FullCardPreview", Vector2.zero, Vector2.one,
+            new Vector2(.5f, .5f), Vector2.zero, Vector2.zero);
+        fullCardPreview = root.gameObject;
+        RectTransform backdrop = CreateRuntimeArea(root, "DismissPreview", Vector2.zero, Vector2.one,
+            new Vector2(.5f, .5f), Vector2.zero, Vector2.zero);
+        Image shade = backdrop.gameObject.AddComponent<Image>();
+        shade.color = new Color32(0, 8, 17, 205);
+        Button dismiss = backdrop.gameObject.AddComponent<Button>();
+        dismiss.targetGraphic = shade;
+        dismiss.transition = Selectable.Transition.None;
+        dismiss.onClick.AddListener(CloseFullCardPreview);
+
+        Rect overlayRect = ((RectTransform)overlay).rect;
+        float scale = Mathf.Min(overlayRect.width * .90f / 250f, overlayRect.height * .90f / 350f);
+        RectTransform cardFrame = CreateRuntimeArea(root, "PreviewCard", new Vector2(.5f, .5f),
+            new Vector2(.5f, .5f), new Vector2(.5f, .5f),
+            new Vector2(250f, 350f) * scale, Vector2.zero);
+        cardFrame.gameObject.AddComponent<Image>().color = Color.clear;
+        CreateCardPreview(card, cardFrame, Vector2.zero, scale);
+        return true;
+    }
+
+    private void CloseFullCardPreview()
+    {
+        if (fullCardPreview == null) return;
+        fullCardPreview.SetActive(false);
+        Destroy(fullCardPreview);
+        fullCardPreview = null;
     }
 
     private void CreateResponseCardChoice(
@@ -1387,8 +1573,6 @@ public sealed class DuelCardInteractionController : MonoBehaviour
     {
         selectedCard = card;
         ClearDetailRuntime();
-        detailPanel.SetActive(true);
-        detailText.text = "This card can respond to the current event.";
         CreateCardInformation(card);
 
         List<GameAction> responseActions = actions;
@@ -1400,12 +1584,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         SetButtonColor(
             activateButton,
             new Color32(19, 85, 151, 250));
-        AddPanelButton(
-            detailButtonArea,
-            detailButtons,
-            "BACK",
-            ShowResponsePrompt);
-        LayoutPanelButtons(detailButtons);
+        FitCardInformation();
     }
 
     private void CreateCardPreview(
@@ -1548,30 +1727,6 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         }
     }
 
-    private static string BuildFullCardInformation(CardInstance card)
-    {
-        CardDefinition definition = card.Definition;
-        if (definition.Category == CardCategory.Monster)
-        {
-            return definition.CardName + "\n" +
-                "<" + definition.MonsterRank + "> [" +
-                definition.MonsterType + "]\n" +
-                "Attribute: " + definition.MonsterAttribute + "\n" +
-                "HP " + card.CurrentHealth + "/" + card.MaximumHealth + "   ATK " +
-                card.CurrentAttack + "   DEF " + card.CurrentDefense + "\n" +
-                "Attack Energy: " + card.AllocatedEnergy + "/" +
-                definition.AttackEnergyRequirement + "\n\nEffect\n" +
-                definition.EffectText;
-        }
-
-        string type = definition.Category == CardCategory.Spell
-            ? "[" + definition.SpellType + " Spell]"
-            : "[" + definition.TrapType + " Trap]";
-        return definition.CardName + "\n" + type +
-            "   Speed " + (int)definition.Speed +
-            "\n\nEffect\n" + definition.EffectText;
-    }
-
     private void InitializeDetailPanel()
     {
         Transform panel = transform.Find(
@@ -1613,6 +1768,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         textRect.sizeDelta = new Vector2(-90f, 260f);
         detailText.fontSize = 34f;
         detailText.alignment = TextAlignmentOptions.Center;
+        AppShellSkin.GrowDuelLabel(detailText);
 
         detailCardArea = CreateRuntimeArea(
             panel,
@@ -1630,6 +1786,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour
             new Vector2(0.5f, 0f),
             new Vector2(-80f, 140f),
             new Vector2(0f, 70f));
+        regularDetailButtons = detailButtonArea;
         detailPanel.SetActive(false);
     }
 
@@ -1670,6 +1827,8 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         textRect.sizeDelta = new Vector2(-60f, 145f);
         energyText.fontSize = 30f;
         energyText.alignment = TextAlignmentOptions.Center;
+        AppShellSkin.GrowDuelLabel(energyText);
+        AppShellSkin.StyleDuelSurface(background);
 
         energyAmountButtonArea = CreateRuntimeArea(
             panel,
@@ -1860,12 +2019,23 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         button.targetGraphic = image;
         button.onClick.AddListener(AppGameAudio.WithClick(action));
 
-        TMP_Text text = CreatePanelLabel(rect, "Label", label, 24f);
+        bool energyStrip = parent == cardInfoButtons;
+        TMP_Text text = CreatePanelLabel(rect, "Label", label, energyStrip ? 29f : 24f);
         RectTransform textRect = text.rectTransform;
         textRect.anchorMin = Vector2.zero;
         textRect.anchorMax = Vector2.one;
-        textRect.offsetMin = new Vector2(6f, 5f);
-        textRect.offsetMax = new Vector2(-6f, -5f);
+        Vector2 padding = energyStrip ? new Vector2(12f, 8f) : new Vector2(6f, 5f);
+        textRect.offsetMin = padding;
+        textRect.offsetMax = -padding;
+        if (energyStrip)
+        {
+            text.font = cardInfoTitle.font;
+            text.fontStyle = FontStyles.Bold;
+            text.fontSizeMin = 26f;
+            text.fontSizeMax = 34f;
+            text.overflowMode = TextOverflowModes.Ellipsis;
+        }
+        AppShellSkin.StyleDuelButton(button);
         return buttonObject;
     }
 
@@ -1886,12 +2056,13 @@ public sealed class DuelCardInteractionController : MonoBehaviour
 
         TextMeshProUGUI text = labelObject.GetComponent<TextMeshProUGUI>();
         text.text = value;
-        text.font = actionText.font;
+        text.font = panelFont;
         text.fontSize = fontSize;
         text.color = Color.white;
         text.alignment = TextAlignmentOptions.Center;
         text.enableWordWrapping = true;
         text.raycastTarget = false;
+        AppShellSkin.GrowDuelLabel(text);
         return text;
     }
 
@@ -1943,6 +2114,10 @@ public sealed class DuelCardInteractionController : MonoBehaviour
 
     private void ClearDetailRuntime()
     {
+        inspectedGraveyard = null;
+        if (cardInfoPanel != null) cardInfoPanel.gameObject.SetActive(false);
+        if (cardInfoButtons != null) cardInfoButtons.gameObject.SetActive(false);
+        detailButtonArea = regularDetailButtons;
         ClearRuntimeObjects(detailCards);
         ClearRuntimeObjects(detailButtons);
         tributeHighlights.Clear();
@@ -1991,96 +2166,6 @@ public sealed class DuelCardInteractionController : MonoBehaviour
         energyConfirmButton = null;
     }
 
-    private void CreateButtonArea(Transform parent)
-    {
-        GameObject area = new GameObject(
-            "RuntimeActionButtons",
-            typeof(RectTransform));
-        area.layer = parent.gameObject.layer;
-        buttonArea = area.GetComponent<RectTransform>();
-        buttonArea.SetParent(parent, false);
-        buttonArea.anchorMin = new Vector2(0f, 0f);
-        buttonArea.anchorMax = new Vector2(1f, 0f);
-        buttonArea.pivot = new Vector2(0.5f, 0f);
-        buttonArea.anchoredPosition = new Vector2(0f, 16f);
-        buttonArea.sizeDelta = new Vector2(-48f, 126f);
-    }
-
-    private void AddButton(string label, UnityEngine.Events.UnityAction action)
-    {
-        GameObject buttonObject = new GameObject(
-            "Action_" + label.Replace(" ", string.Empty),
-            typeof(RectTransform),
-            typeof(CanvasRenderer),
-            typeof(Image),
-            typeof(Button));
-        buttonObject.layer = buttonArea.gameObject.layer;
-        RectTransform rect = buttonObject.GetComponent<RectTransform>();
-        rect.SetParent(buttonArea, false);
-
-        Image image = buttonObject.GetComponent<Image>();
-        image.color = new Color32(22, 77, 139, 245);
-        Button button = buttonObject.GetComponent<Button>();
-        button.targetGraphic = image;
-        button.onClick.AddListener(AppGameAudio.WithClick(action));
-
-        GameObject labelObject = new GameObject(
-            "Label",
-            typeof(RectTransform),
-            typeof(CanvasRenderer),
-            typeof(TextMeshProUGUI));
-        labelObject.layer = buttonObject.layer;
-        RectTransform labelRect = labelObject.GetComponent<RectTransform>();
-        labelRect.SetParent(rect, false);
-        labelRect.anchorMin = Vector2.zero;
-        labelRect.anchorMax = Vector2.one;
-        labelRect.offsetMin = new Vector2(5f, 4f);
-        labelRect.offsetMax = new Vector2(-5f, -4f);
-
-        TextMeshProUGUI text = labelObject.GetComponent<TextMeshProUGUI>();
-        text.text = label;
-        text.font = actionText.font;
-        text.fontSize = 21f;
-        text.color = Color.white;
-        text.alignment = TextAlignmentOptions.Center;
-        text.enableWordWrapping = true;
-        text.raycastTarget = false;
-
-        buttons.Add(buttonObject);
-        LayoutButtons();
-    }
-
-    private void LayoutButtons()
-    {
-        int count = buttons.Count;
-        int columns = Math.Min(3, count);
-        int rows = (count + columns - 1) / columns;
-        for (int index = 0; index < count; index++)
-        {
-            int column = index % columns;
-            int row = index / columns;
-            RectTransform rect = buttons[index].GetComponent<RectTransform>();
-            rect.anchorMin = new Vector2(
-                (float)column / columns,
-                1f - (float)(row + 1) / rows);
-            rect.anchorMax = new Vector2(
-                (float)(column + 1) / columns,
-                1f - (float)row / rows);
-            rect.offsetMin = new Vector2(4f, 4f);
-            rect.offsetMax = new Vector2(-4f, -4f);
-        }
-    }
-
-    private void ClearButtons()
-    {
-        foreach (GameObject button in buttons)
-        {
-            if (button != null)
-                Destroy(button);
-        }
-        buttons.Clear();
-    }
-
     private void CloseSelection()
     {
         bool returnToResponse = state != null && state.HasOpenResponseWindow;
@@ -2091,18 +2176,66 @@ public sealed class DuelCardInteractionController : MonoBehaviour
 
     private void ClearSelectionWindows()
     {
+        CloseFullCardPreview();
         selectedTributes.Clear();
         CloseDetailPanel();
         CloseEnergyPanel();
         selectedCard = null;
-        SetPanelVisible(false);
+    }
+}
+
+internal sealed class DuelCardHoldGesture : MonoBehaviour,
+    IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
+{
+    private const float HoldSeconds = .3f;
+
+    internal Func<bool> ShowPreview;
+    private PointerEventData pressed;
+    private float pressedAt;
+    private bool tracking, held;
+
+    public void OnPointerDown(PointerEventData data)
+    {
+        if (data.button != PointerEventData.InputButton.Left || pressed != null) return;
+        pressed = data;
+        pressedAt = Time.unscaledTime;
+        tracking = true;
+        held = false;
     }
 
-    private void SetPanelVisible(bool visible)
+    public void OnPointerUp(PointerEventData data)
     {
-        if (!visible)
-            ClearButtons();
-        if (actionPanel != null)
-            actionPanel.SetActive(visible);
+        if (pressed != data) return;
+        Update();
+        if (held) data.eligibleForClick = false;
+        pressed = null;
+        tracking = false;
+    }
+
+    public void OnPointerExit(PointerEventData data)
+    {
+        if (pressed == data) tracking = false;
+    }
+
+    private void Update()
+    {
+        if (!tracking || pressed == null) return;
+        int threshold = EventSystem.current != null ? EventSystem.current.pixelDragThreshold : 10;
+        if (pressed.dragging || (pressed.position - pressed.pressPosition).sqrMagnitude > threshold * threshold)
+        {
+            tracking = false;
+            return;
+        }
+        if (Time.unscaledTime - pressedAt < HoldSeconds) return;
+        tracking = false;
+        held = ShowPreview?.Invoke() == true;
+        if (held) pressed.eligibleForClick = false;
+    }
+
+    private void OnDisable()
+    {
+        pressed = null;
+        tracking = false;
+        held = false;
     }
 }
