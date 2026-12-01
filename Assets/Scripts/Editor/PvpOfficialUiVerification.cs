@@ -74,8 +74,10 @@ public static class PvpOfficialUiVerification
             if (blocker != null && blocker.gameObject.activeSelf)
                 throw new InvalidOperationException("The shared presentation blocker hides all network input.");
             firstCard.onClick.Invoke();
-            if (!clone.transform.Find("SafeAreaRoot/OverlayLayer/CardDetailPanel").gameObject.activeSelf)
-                throw new InvalidOperationException("The original card-information panel did not open.");
+            Transform cardInformation = clone.transform.Find("SafeAreaRoot/OverlayLayer/CardInformation");
+            if (cardInformation == null || !cardInformation.gameObject.activeInHierarchy ||
+                string.IsNullOrWhiteSpace(cardInformation.Find("CardName")?.GetComponent<TMPro.TMP_Text>()?.text))
+                throw new InvalidOperationException("The shared card-information panel did not show the selected card.");
             Debug.Log("Official PvP UI PASS: authored board/cards/panels, clock replacing Auto, no local session, card information. Device/visual acceptance pending.");
         }
         finally

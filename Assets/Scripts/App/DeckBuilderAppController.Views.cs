@@ -173,7 +173,7 @@ public sealed partial class DeckBuilderAppController
         Button pvpButton = buttonReferences.Find(item => item.key == "MainMenu/Pvp")?.button;
         if (pvpButton != null)
         {
-            pvpButton.GetComponentInChildren<TMP_Text>(true).text = "PVP - ONLINE";
+            pvpButton.GetComponentInChildren<TMP_Text>(true).text = PvpRoomTitle;
             pvpButton.GetComponent<Image>().color = Blue;
             pvpButton.interactable = true;
         }
@@ -239,6 +239,12 @@ public sealed partial class DeckBuilderAppController
         Bind("Profile/NextAvatar", () => CycleAvatar(1));
         Bind("Settings/Back", SaveSettings);
         Bind("Settings/SaveSettings", SaveSettings);
+        masterSlider.onValueChanged.RemoveListener(PreviewAudioSettings);
+        musicSlider.onValueChanged.RemoveListener(PreviewAudioSettings);
+        effectsSlider.onValueChanged.RemoveListener(PreviewAudioSettings);
+        masterSlider.onValueChanged.AddListener(PreviewAudioSettings);
+        musicSlider.onValueChanged.AddListener(PreviewAudioSettings);
+        effectsSlider.onValueChanged.AddListener(PreviewAudioSettings);
         ConfigureKeyboardText(nameInput);
         ConfigureKeyboardText(profileNameInput);
         homePlayerName.richText = guestNameText.richText = false;
@@ -650,18 +656,29 @@ public sealed partial class DeckBuilderAppController
 
     private void OpenSettings()
     {
-        masterSlider.SetValueWithoutNotify(profile.settings.masterVolume);
-        musicSlider.SetValueWithoutNotify(profile.settings.musicVolume);
-        effectsSlider.SetValueWithoutNotify(profile.settings.effectsVolume);
+        masterSlider.SetValueWithoutNotify(AudioListener.volume);
+        musicSlider.SetValueWithoutNotify(AppAudioSettings.MusicVolume);
+        effectsSlider.SetValueWithoutNotify(AppAudioSettings.EffectsVolume);
         ShowPage(settingsPage);
     }
 
+    private void PreviewAudioSettings(float value) =>
+        AppAudioSettings.Apply(masterSlider.value, musicSlider.value, effectsSlider.value);
+
     private void SaveSettings()
     {
-        profile.settings.masterVolume = masterSlider.value;
-        profile.settings.musicVolume = musicSlider.value;
-        profile.settings.effectsVolume = effectsSlider.value;
-        if (!PersistProfile()) return;
+        PlayerAudioPreferences previous = profile.settings;
+        profile.settings = new PlayerAudioPreferences
+        {
+            masterVolume = masterSlider.value,
+            musicVolume = musicSlider.value,
+            effectsVolume = effectsSlider.value
+        };
+        if (!PersistProfile())
+        {
+            profile.settings = previous;
+            return;
+        }
         AppAudioSettings.Apply(profile.settings);
         ShowPage(homePage);
     }

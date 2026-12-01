@@ -29,6 +29,7 @@ public static class HardBotVerification
         checks = searches = fallbacks = applications = 0;
         var watch = Stopwatch.StartNew();
         Privacy(catalog);
+        ExposureCases(catalog);
         WinningAttack(catalog);
         Trajectory(921, catalog);
         Trajectory(922, catalog);
@@ -128,6 +129,82 @@ public static class HardBotVerification
         while (!state.IsFinished && state.HasOpenResponseWindow)
             Check(GameRules.ApplyAction(state, GameAction.PassResponse(state.InteractionPlayerIndex)).Succeeded, "winning attack resolves through legal response passes");
         Check(state.IsFinished && state.WinnerPlayerIndex == actor, "terminal outcome follows real rules");
+    }
+    private static CardDefinition ExposureUnit(string id, int hp, int attack, int defense, int energy) =>
+        new CardDefinition(id, id, CardCategory.Monster, "", MonsterAttribute.Wood, MonsterRank.Basic,
+            MonsterType.Warrior, hp, attack, defense, energy, SpellType.Normal, TrapType.Normal, 0, CardSpeed.Speed1);
+    private static CardInstance PlaceExposure(GameState state, int owner, CardDefinition definition, long id, int zone, int energy)
+    {
+        var card = new CardInstance(id, owner, definition);
+        Call(state.Players[owner], "PlaceMonsterFromHand", card, zone, BattlePosition.Defense);
+        card.ResetTurnFlags();
+        if (energy > 0) card.AllocateEnergy(energy);
+        return card;
+    }
+    private static GameState ExposureState(CardDefinition[] catalog, out int actor)
+    {
+        var deck = Deck();
+        GameState state = GameState.CreateNewMatch(GameConfig.CreateDefault(), 924, deck, deck);
+        Call(state, "StartNextTurn"); Call(state, "SetCurrentPhase", TurnPhase.Main);
+        actor = state.CurrentPlayerIndex;
+        ((List<CardInstance>)Field(state.Players[actor], "hand")).Clear();
+        return state;
+    }
+    private static void ExposureCases(CardDefinition[] publicCatalog)
+    {
+        CardDefinition anchor = ExposureUnit("fixture.exposure.anchor", 1800, 1600, 600, 2);
+        CardDefinition fodder = ExposureUnit("fixture.exposure.fodder", 700, 200, 0, 1);
+        CardDefinition threat = ExposureUnit("fixture.exposure.threat", 2500, 1600, 0, 2);
+        CardDefinition support = ExposureUnit("fixture.exposure.support", 1000, 300, 0, 1);
+        CardDefinition aegis = ExposureUnit("fixture.exposure.aegis", 2100, 650, 700, 2);
+        CardDefinition ally = ExposureUnit("fixture.exposure.ally", 1000, 650, 0, 1);
+        CardDefinition safe = ExposureUnit("fixture.exposure.safe", 3000, 1000, 0, 1);
+        CardDefinition screen = ExposureUnit("fixture.exposure.screen", 900, 650, 0, 1);
+        CardDefinition finisher = ExposureUnit("fixture.exposure.finisher", 900, 1600, 0, 2);
+        CardDefinition wave = ExposureUnit("fixture.exposure.wave", 2000, 600, 0, 1);
+        CardDefinition waveTarget = ExposureUnit("fixture.exposure.wave-target", 1100, 500, 0, 1);
+        CardDefinition[] catalog = publicCatalog.Concat(new[] { anchor, fodder, threat, support, aegis, ally, safe, screen, finisher, wave, waveTarget }).ToArray();
+
+        int actor; GameState state = ExposureState(publicCatalog, out actor);
+        CardInstance own = PlaceExposure(state, actor, anchor, 920001, 0, 2);
+        PlaceExposure(state, 1 - actor, fodder, 920002, 0, 1);
+        PlaceExposure(state, 1 - actor, threat, 920003, 1, 2);
+        PlaceExposure(state, 1 - actor, support, 920004, 2, 1);
+        var tactics = new HardTacticalPolicy(catalog); tactics.Observe(state, actor);
+        Check(tactics.ShouldDefend(own, 5), "combined visible counter-wave remains dangerous after a cheap target is removed");
+
+        state = ExposureState(publicCatalog, out actor);
+        own = PlaceExposure(state, actor, anchor, 920011, 0, 2);
+        PlaceExposure(state, 1 - actor, finisher, 920012, 0, 2);
+        tactics = new HardTacticalPolicy(catalog); tactics.Observe(state, actor);
+        Check(!tactics.ShouldDefend(own, 5), "removing the only visible threat permits a favorable attack");
+
+        state = ExposureState(publicCatalog, out actor);
+        own = PlaceExposure(state, actor, aegis, 920021, 0, 2);
+        CardInstance safeAttacker = PlaceExposure(state, actor, safe, 920022, 1, 1);
+        PlaceExposure(state, 1 - actor, screen, 920024, 0, 1);
+        PlaceExposure(state, 1 - actor, threat, 920025, 1, 2);
+        PlaceExposure(state, 1 - actor, support, 920026, 2, 1);
+        tactics = new HardTacticalPolicy(catalog); tactics.Observe(state, actor);
+        Check(tactics.ShouldDefend(own, 5), "large avoidable Attack-position damage preserves a defensive anchor");
+        var normal = new NormalBot(); normal.Observe(state, actor);
+        BotGameStateView view = BotGameStateView.Create(state, actor);
+        GameAction chosen = tactics.Choose(view, GameRules.GetLegalActions(state, actor), normal);
+        Check(chosen.Type == GameActionType.ChangeBattlePosition && chosen.SourceInstanceId == safeAttacker.InstanceId
+            && chosen.BattlePosition == BattlePosition.Attack,
+            "unsafe anchor stays in Defense while a safe teammate continues attack preparation");
+
+        state = ExposureState(publicCatalog, out actor);
+        CardInstance waveOne = PlaceExposure(state, actor, wave, 920031, 0, 1);
+        CardInstance waveTwo = PlaceExposure(state, actor, wave, 920032, 1, 1);
+        PlaceExposure(state, 1 - actor, waveTarget, 920033, 0, 1);
+        tactics = new HardTacticalPolicy(catalog); tactics.Observe(state, actor);
+        normal = new NormalBot(); normal.Observe(state, actor); view = BotGameStateView.Create(state, actor);
+        chosen = tactics.Choose(view, GameRules.GetLegalActions(state, actor), normal);
+        Check(chosen.Type == GameActionType.ChangeBattlePosition
+            && (chosen.SourceInstanceId == waveOne.InstanceId || chosen.SourceInstanceId == waveTwo.InstanceId)
+            && tactics.LastPlannedAttackers == 2,
+            "joint plan prepares both attackers when their combined wave creates the KO");
     }
     private static void Trajectory(uint seed, CardDefinition[] catalog)
     {

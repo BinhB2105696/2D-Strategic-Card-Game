@@ -26,6 +26,7 @@ public sealed class PvpRoomConnection : MonoBehaviour
     public bool LeftLocally { get; private set; }
 
     private NetworkManager network;
+    private byte[] connectionData;
     private Task servicesTask;
     private bool opening, closing, hosting, peerReady;
     private int generation, sequence, pendingPing;
@@ -39,9 +40,14 @@ public sealed class PvpRoomConnection : MonoBehaviour
     public Task CreateAsync() => OpenAsync(null);
     public Task JoinAsync(string code) => OpenAsync(code ?? "");
 
+    internal void ConfigureCompatibility(string catalogFingerprint) =>
+        connectionData = PvpRoomProtocol.CreateConnectionData(Application.version, catalogFingerprint);
+
     private async Task OpenAsync(string requestedCode)
     {
         if (!CanOpen) return;
+        if (connectionData == null)
+        { SetMessage("Duel Room compatibility data is unavailable."); return; }
         string normalized = "";
         if (requestedCode != null && !PvpRoomProtocol.TryCode(requestedCode, out normalized))
         { SetMessage("Enter the 6-12 letter/digit room code from the host."); return; }
@@ -120,7 +126,7 @@ public sealed class PvpRoomConnection : MonoBehaviour
             EnableSceneManagement = false,
             ConnectionApproval = true,
             ProtocolVersion = PvpRoomProtocol.Version,
-            ConnectionData = PvpRoomProtocol.ConnectionData
+            ConnectionData = connectionData
         };
         network.ConnectionApprovalCallback += Approve;
         network.OnClientConnectedCallback += OnConnected;
@@ -133,12 +139,12 @@ public sealed class PvpRoomConnection : MonoBehaviour
         NetworkManager.ConnectionApprovalResponse response)
     {
         bool localHost = request.ClientNetworkId == NetworkManager.ServerClientId;
-        bool available = peer == ulong.MaxValue;
-        response.Approved = localHost || (available && PvpRoomProtocol.Accepts(request.Payload));
+        string reason = localHost ? "" :
+            PvpRoomProtocol.CheckJoin(request.Payload, connectionData, peer == ulong.MaxValue);
+        response.Approved = reason.Length == 0;
         response.CreatePlayerObject = false;
         response.Pending = false;
-        response.Reason = response.Approved ? "" :
-            (available ? "Room-test versions differ." : "This room already has two players.");
+        response.Reason = reason;
         if (!localHost && response.Approved) peer = request.ClientNetworkId;
     }
 
@@ -249,7 +255,11 @@ public sealed class PvpRoomConnection : MonoBehaviour
         if (deferredClose != null)
         { string reason = deferredClose; deferredClose = null; Leave(reason, false); return; }
         if (connectionDeadline > 0 && Time.realtimeSinceStartup >= connectionDeadline)
-        { Leave("Connection timed out. Ask the host for a new room code and retry.", false); return; }
+        {
+            Leave(hosting ? "Connection timed out. Ask the other player to join again." :
+                PvpRoomProtocol.JoinFailureMessage(network?.DisconnectReason), false);
+            return;
+        }
         if (hosting && !peerReady && connectionDeadline > 0 && network != null &&
             network.IsListening && Time.realtimeSinceStartup >= nextHandshake)
         {
@@ -264,7 +274,9 @@ public sealed class PvpRoomConnection : MonoBehaviour
     {
         if (closing) return;
         if (hosting && client != peer) return;
-        deferredClose = "Room connection ended. Create or join a new room to retry.";
+        deferredClose = !hosting && !peerReady
+            ? PvpRoomProtocol.JoinFailureMessage(network?.DisconnectReason)
+            : "Room connection ended. Create or join a new room to retry.";
     }
 
     private void OnTransportFailure() => deferredClose = "Network transport failed. Leave and retry.";

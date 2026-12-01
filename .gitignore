@@ -20,6 +20,7 @@ MemoryCaptures/
 .idea/
 .vscode/
 *.csproj
+!Tools/Training/LearnedPolicyParity/LearnedPolicyParity.csproj
 *.sln
 *.suo
 *.user

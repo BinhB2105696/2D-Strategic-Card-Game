@@ -12,7 +12,13 @@
 - **Student:** Nguyễn Thanh Bình
 - **Student ID:** B2105696
 - **Institution:** Can Tho University (CTU)
-- **Project status:** Core rules established; playable duel integration in progress
+- **Project status:** Frozen for thesis writing and defense preparation
+
+During the thesis period, the game project is read-only. Prepare thesis drafts,
+figures, and temporary outputs outside the project folder. If a bug is found,
+report the evidence and impact to the project owner and propose a fix and
+verification plan. Make a project change only after the owner explicitly
+approves that plan. See [the thesis freeze instructions](AGENTS.md#thesis-freeze).
 
 ## Overview
 

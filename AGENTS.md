@@ -16,6 +16,18 @@
 
 ---
 
+## Thesis freeze
+
+The game project is frozen while the thesis and defense materials are prepared.
+Treat the entire project as read-only during this period, including source code,
+Unity settings and assets, project documentation, builds, and simulation data.
+Do not create, edit, delete, move, or regenerate files inside the project. For
+approved thesis work, write drafts, figures, and temporary outputs outside it.
+
+If you find a bug, report the evidence and impact to the user and propose a
+scoped fix and verification plan. Leave project files unchanged until the user
+explicitly approves that plan. Apply any approved exception only to that fix.
+
 ## 1. Starting or Resuming a Session
 
 - **DO NOT** re-read design documents, notes, or history just because it is a new day or the previous run was interrupted.

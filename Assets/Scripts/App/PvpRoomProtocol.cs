@@ -11,11 +11,30 @@ public static class PvpRoomProtocol
     public const int PacketBytes = sizeof(byte) + sizeof(int);
     public const int MaxCodeLength = 12;
     private const string Handshake = "card-room/6";
+    internal const string VersionMismatch =
+        "Game versions differ. Both players must update to the same version before joining.";
+    internal const string RoomFull = "This room already has two players.";
 
-    public static byte[] ConnectionData => Encoding.ASCII.GetBytes(Handshake);
+    internal static byte[] CreateConnectionData(string gameVersion, string catalogFingerprint) =>
+        Encoding.UTF8.GetBytes(Handshake + "|" + gameVersion + "|" + catalogFingerprint);
 
-    public static bool Accepts(byte[] payload) => payload != null &&
-        payload.Length == Handshake.Length && Encoding.ASCII.GetString(payload) == Handshake;
+    internal static string CheckJoin(byte[] payload, byte[] expected, bool roomAvailable)
+    {
+        if (!roomAvailable) return RoomFull;
+        if (payload == null || expected == null || payload.Length != expected.Length)
+            return VersionMismatch;
+        for (int i = 0; i < expected.Length; i++)
+            if (payload[i] != expected[i]) return VersionMismatch;
+        return "";
+    }
+
+    internal static string JoinFailureMessage(string reason)
+    {
+        if (reason == VersionMismatch || reason == "Room-test versions differ.")
+            return VersionMismatch;
+        if (reason == RoomFull) return RoomFull;
+        return "Could not join the room. Check the room code, your connection, and that both players use the same game version.";
+    }
 
     public static bool TryCode(string input, out string code)
     {

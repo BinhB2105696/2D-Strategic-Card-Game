@@ -1,43 +1,30 @@
-# HANDOFF - Finish the playable game
+# HANDOFF – Thesis and defense
 
-Updated 2026-11-24. Workspace `D:\Unity\Projects\2D-Strategic-Card-Game`, branch `main`.
-Read root `AGENTS.md` first. This handoff supersedes the older DMC continuation plan.
+Project: `D:\Unity\Projects\2D-Strategic-Card-Game`. Branch: `main`. Updated 1 December 2026 (Bangkok).
+Read root `AGENTS.md`. The game is frozen while the thesis and defense are prepared. Read project files only.
+If a defect is found, report evidence and impact and propose a fix and verification plan. Wait for explicit approval before changing the game.
 
-## Current goal
+## Start here
+- Continue the English thesis from `C:\Users\Moderator\Downloads\Development-of-a-2D-Strategic-Card-Game-Thesis.docx`. Use Downloads for final Word files and an external temporary folder for QA. If the file is open in Word, preserve any user edits.
+- Inputs in Downloads: `ThesisTemplate_HQP.docx` (English cover and structure), `MauLuanVan-NienLuan.docx` (presentation rules), `Bao_Cao_Luan_Van_Tot_Nghiep.docx` and `Thesis_Incident_Management_AI.docx` (structure examples only, no content reuse).
+- Keep the two template covers, A4, Times New Roman 13 for body, 1.2 spacing, margins top/bottom 3 cm, left 3.5 cm, right 2 cm, and 80-page body limit excluding appendices. Front matter uses lower-case Roman numerals. Include English Abstract (100–150 words) and Vietnamese Tóm lược as the template rules require.
+- Confirm class/cohort, advisor full name and academic title, submission month/year, and acknowledgments with the author. Student and registered title are in `README.md`.
+- Existing draft has six chapters, references and two appendices, data-backed tables/plots, diagrams, editable equations, and Vietnamese insertion notes. Word showed 33 pages. Refresh fields with Ctrl+A, F9 after edits, then inspect pagination and fields in Word.
 
-Freeze bot work on 24 November and finish the playable Unity game by the end of 30 November. The delivery schedule is in `README.md`.
+## Content and evidence
+- App: 6,000 LP, 4 starting cards, 5 default maximum Energy, 30–40 cards per deck. Distinguish LP and persistent monster HP, allocated Energy and available Energy, posture, tributes and rank KO penalties. Verify special-case damage in `GameRules.cs` before editing equations.
+- Explain Unity authoring with `CardEffectData.cs`, `Assets/Scripts/Effects/`, `Assets/Scripts/Core/Effects/` and `Docs/CARD_EFFECT_RULES.md`. Walk through timing, condition, cost, targets, validation, resolution and events. Explain why rules, presentation and reusable components are separate.
+- PvP uses Relay, anonymous Unity Authentication, Netcode for GameObjects and host authority. See `PvpRoomConnection.cs`, `PvpRoomProtocol.cs`, `PvpCatalogFingerprint.cs`, `PvpDuelAuthority.cs`. Verify compatibility claims at the connection approval boundary and distinguish host authority from a dedicated server.
+- The playable lineup is Easy, Normal and original Hard (96 iterations). LearnedBot, Reward v1 and DMC are simulation research. Explain Easy priorities, Normal tactical scoring/forecast, Hard information-set search and fallback, imitation, full-game reward and DMC as distinct methods.
+- `Docs/AI_EXPERIMENT_LOG.md:100`: rules/catalog/AI schema 6/4/3, 280 replay-verified matches, 42,298 decisions, 8,493 forced choices excluded. Mixed train/validation/test 23,898/4,806/5,101, disjoint seed groups 20/4/4. Rows were counted against the manifest in `SimulationResults/Datasets/hard_normal_main_v2/mixed_hard_normal/`.
+- `SimulationResults/TrainingRuns/rules-v6-imitation_20261119_083127/test_evaluation.json`: mixed 63.32% Top-1 and 87.14% Top-3 on 5,101 choices. Top-k is teacher agreement. Match win rate is a separate measure. The draft cites an actual reserved row at seed 630001, sequence 4.
+- `SimulationResults/LearnedCheckpointComparison/reward-v1-development/` and `reward-v1-hard-probe/`: CSV-verified mixed to Reward v1 wins Easy 52/96 to 58/96, Normal 37/96 to 39/96, separate Hard probe 12/32 to 13/32. Hard interval includes zero.
+- `SimulationResults/LearnedDmc/fresh-256-r001/comparison.json` and `fresh-256-r002/comparison.json`: Reward v1 70/180, R1 31/180, R2 27/180. R2 is backed by its retained comparison; candidate CSV was absent at the recorded path. Do not infer improvement or decline between rounds beyond the reported uncertainty.
+- `SimulationResults/LearnedDmc/cross-attacker-confirm-v1/comparison.json` and its CSVs: 3,072 finished games / 1,536 pairs, one net extra win against Normal, unchanged Easy/Hard totals. Evaluation only, with training and detailed trace collection disabled.
+- Frozen Reward v1 checkpoint is `SimulationResults/LearnedReward/v1/candidate/learned-policy-v1.bin` (SHA-256 in sibling `export.json`). Preserve `best.pt` and experiment artifacts. No new dataset or training needed to finish the thesis. Request approval if a specific additional comparison is needed.
 
-- **25–26 November:** Build a first Windows player. Finish essential duel UI, input locking and readable draw, summon, attack, KO and effect-chain animations. Play one full PvE match from menu to results.
-- **27–28 November:** Finish room-code online PvP. On two clients, create and join a room, play a full match, verify turn/state/result synchronization, and test leaving or disconnecting.
-- **29–30 November:** Fix demo-blocking issues and test the complete Windows player folder outside Unity. Save screenshots, video and bot results for the thesis.
-- **1–3 December:** Write the thesis. **4–6 December:** Review the game and bots, rehearse the demo and practice thesis defense answers in English.
-
-## Start the game work here
-
-1. In Unity, use **Card Game > App Shell > Build Development Windows**. Launch `Build/AppShellWindows/CardGame.exe` outside the Editor with its supporting files alongside it.
-2. Run one full PvE match and record flow, input-lock and presentation failures. Use the observed failures to choose the first UI or animation fix.
-3. Use the existing room-code flow for the two-client PvP check. Full Windows and PvP acceptance are pending at this checkpoint.
-
-## LearnedBot checkpoint
-
-- Keep frozen Reward v1 (128/64) as the simulation baseline. Its policy is in `SimulationResults/LearnedReward/v1/candidate/learned-policy-v1.bin`, SHA-256 `c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30`. Keep the sibling `best.pt` and `export.json` for future work. These local artifacts live outside Git.
-- `LearnedBot.ChooseSummonPosture` picks the matching legal Defense summon when Battle is unavailable or the summoned monster cannot attack that turn due to energy, attack count or its card effect. The v3 check verified all 10 remaining switches and found Defense on all 124 eligible choices. The two arms won 17/48 games apiece.
-- Keep `learnedBattlePlan` off by default. On 192 games across 96 fresh pairs, baseline and planner each won 40/96 (Easy 17/32, Normal 11/32, Hard 12/32). The planner changed 24 choices across 14 already-won games and flipped zero results.
-- The board-rebuild scorecard pilots and early-defense trainer remain research tools. DMC R1/R2 won 31/180 and 27/180 on the evaluation where Reward v1 won 70/180. Historical DMC data was offloaded by the user. Leave DMC paused.
-- The shipped PvE menu uses Easy, Normal and original Hard (96 iterations). LearnedBot work here is simulation-only. The rules/catalog/AI schema remain `6/4/3`.
-
-## Resume LearnedBot when time permits
-
-Start with early- and mid-game losses in retained traces. Compare legal attack order, energy retention and defense through the opponent's next reply. Use only actor-visible information. Label recurring choices with a clear downside, compare a small pilot to frozen Reward v1 with the posture rule, and use paired fresh seeds with swapped sides against original Easy, Normal and Hard. Promote a candidate only after a gameplay gain.
-
-Retained receipts under `SimulationResults/LearnedReward/`: `battle-plan-v1/comparison.json`, `summon-posture-rule-v3/comparison.json` and `board-rebuild-scorecard-v1/targeted-pilot-seed-2026126101/report.json`. See `Docs/AI_EXPERIMENT_LOG.md` for historical DMC evidence.
-
-For future verification from Windows CMD, after agreeing on the run with the user:
-
-```cmd
-cd /d "D:\Unity\Projects\2D-Strategic-Card-Game"
-powershell.exe -NoProfile -File ".\Tools\Simulation\Build-TrainingRunner.ps1"
-".\SimulationResults\TrainingEnvironment\python312_cpu\Scripts\python.exe" -B ".\Tools\Simulation\run_reward_summon_posture_check.py" --all-blockers
-```
-
-Build only if the simulation runner is absent or stale. The completed reports can be inspected directly. Get explicit approval before any new long simulation or training run, with the exact commands, game counts, expected time, disk use and artifact locations.
+## Remaining work
+- Fill screenshots using the Vietnamese notes in Word: representative cards, effect components in Unity Inspector, home/deck builder, live duel/results, and PvP on two devices. Remove each insertion note after adding its image. Record incompatible-version refusal only if observed.
+- Obtain final device/build-specific EXE and APK results. Android APK 0.3.0 from 29 Nov passed build, signature verification and Editor preflight. The local Windows EXE found on disk was from 25 Nov. The user reported no obvious problem in exploratory play. Use observed evidence for each case and mark unverified cases pending.
+- Prepare English defense notes and rehearse 4–6 Dec. For each feature or method, explain the problem, concrete steps, reason for the design, alternatives and trade-offs, edge cases and evidence. Lead a short demo from deck setup to a real duel action, then explain a verified replay and paired bot result.
+- The release checkpoint leaves local drafts, generated runner scene/catalog changes, and generated build/cache files in place. Continue the thesis from the Downloads copy. Do not clean or stage leftover files as part of thesis work.

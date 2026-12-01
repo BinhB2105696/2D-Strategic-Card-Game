@@ -6,9 +6,10 @@ using UnityEngine;
 [Serializable]
 public sealed class PlayerAudioPreferences
 {
-    public float masterVolume = 1;
-    public float musicVolume = .7f;
-    public float effectsVolume = 1;
+    internal const float DefaultVolume = .5f;
+    public float masterVolume = DefaultVolume;
+    public float musicVolume = DefaultVolume;
+    public float effectsVolume = DefaultVolume;
 }
 
 [Serializable]
@@ -82,14 +83,17 @@ internal static class AppTextInput
 public static class AppAudioSettings
 {
     public static event Action Changed;
-    public static float MusicVolume { get; private set; } = .7f;
-    public static float EffectsVolume { get; private set; } = 1;
+    public static float MusicVolume { get; private set; } = PlayerAudioPreferences.DefaultVolume;
+    public static float EffectsVolume { get; private set; } = PlayerAudioPreferences.DefaultVolume;
 
-    public static void Apply(PlayerAudioPreferences settings)
+    public static void Apply(PlayerAudioPreferences settings) =>
+        Apply(settings.masterVolume, settings.musicVolume, settings.effectsVolume);
+
+    internal static void Apply(float master, float music, float effects)
     {
-        AudioListener.volume = Mathf.Clamp01(settings.masterVolume);
-        MusicVolume = Mathf.Clamp01(settings.musicVolume);
-        EffectsVolume = Mathf.Clamp01(settings.effectsVolume);
+        AudioListener.volume = Mathf.Clamp01(master);
+        MusicVolume = Mathf.Clamp01(music);
+        EffectsVolume = Mathf.Clamp01(effects);
         Changed?.Invoke();
     }
 
@@ -97,8 +101,6 @@ public static class AppAudioSettings
     private static void Reset()
     {
         Changed = null;
-        MusicVolume = .7f;
-        EffectsVolume = 1;
-        AudioListener.volume = 1;
+        Apply(new PlayerAudioPreferences());
     }
 }

@@ -40,7 +40,7 @@ public sealed partial class DeckBuilderAppController
             RectTransform panel = Panel(modalLayer.transform, "PvpRoomPanel", Navy,
                 70, 330, 940, 1270).rectTransform;
             pvpPanel = panel.gameObject;
-            Label(panel, "Title", "PVP ROOM", 48, Gold, 35, 35, 870, 85);
+            Label(panel, "Title", PvpRoomTitle, 48, Gold, 35, 35, 870, 85);
             Label(panel, "Scope", "CHOOSE DECKS, THEN PLAY FOR FIRST TURN", 26,
                 Cyan, 35, 125, 870, 65);
             pvpCode = Label(panel, "RoomCode", "ROOM CODE: ------", 43, Gold, 35, 210, 870, 80);

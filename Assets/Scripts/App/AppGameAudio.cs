@@ -13,7 +13,8 @@ internal static class AppGameAudio
     private const string ResourceFolder = "GameAudio/";
     private static readonly Dictionary<Cue, AudioClip> clips = new Dictionary<Cue, AudioClip>();
     private static AudioSource effects;
-    private static AudioSource music;
+    private static AudioSource menuMusic;
+    private static AudioSource duelMusic;
     private static double lastDraw = double.NegativeInfinity;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -21,7 +22,8 @@ internal static class AppGameAudio
     {
         clips.Clear();
         effects = null;
-        music = null;
+        menuMusic = null;
+        duelMusic = null;
         lastDraw = double.NegativeInfinity;
     }
 
@@ -59,28 +61,43 @@ internal static class AppGameAudio
         effects.PlayOneShot(clip, gain);
     }
 
+    internal static void StartMenuMusic(Transform shell)
+    {
+        if (!Application.isPlaying) return;
+        if (duelMusic != null && duelMusic.isPlaying) duelMusic.Stop();
+        if (menuMusic != null)
+        {
+            if (!menuMusic.isPlaying) menuMusic.UnPause();
+            return;
+        }
+        menuMusic = CreateLoop(shell, "MenuMusic", "Menu Music", .32f);
+        if (menuMusic != null) menuMusic.Play();
+    }
+
     internal static void StartDuelMusic(Transform duel)
     {
-        if (!Application.isPlaying || (music != null && music.isPlaying))
-            return;
-        if (music == null)
-        {
-            AudioClip clip = Resources.Load<AudioClip>(ResourceFolder + "DuelMusic");
-            if (clip == null)
-                return;
-            var root = new GameObject("Duel Music");
-            root.transform.SetParent(duel, false);
-            music = AddSource(root, AppAudioChannel.Channel.Music, .24f);
-            music.clip = clip;
-            music.loop = true;
-        }
-        music.Play();
+        if (!Application.isPlaying || (duelMusic != null && duelMusic.isPlaying)) return;
+        if (menuMusic != null) menuMusic.Pause();
+        if (duelMusic == null) duelMusic = CreateLoop(duel, "DuelMusic", "Duel Music", .24f);
+        if (duelMusic != null) duelMusic.Play();
+    }
+
+    private static AudioSource CreateLoop(Transform owner, string resource, string objectName, float gain)
+    {
+        AudioClip clip = Resources.Load<AudioClip>(ResourceFolder + resource);
+        if (clip == null) return null;
+        var root = new GameObject(objectName);
+        root.transform.SetParent(owner, false);
+        AudioSource source = AddSource(root, AppAudioChannel.Channel.Music, gain);
+        source.clip = clip;
+        source.loop = true;
+        return source;
     }
 
     internal static void PlayResult(int winner, int viewingPlayer)
     {
-        if (music != null)
-            music.Stop();
+        if (duelMusic != null)
+            duelMusic.Stop();
         if (winner < 0)
             return;
         if (winner == viewingPlayer)

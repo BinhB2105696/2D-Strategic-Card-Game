@@ -10,6 +10,8 @@ using UnityEngine.UI;
 // A separate, touch-first app shell. The existing duel scene is unchanged.
 public sealed partial class DeckBuilderAppController : MonoBehaviour
 {
+    private const string PvpRoomTitle = "PVP DUEL ROOM";
+
     [SerializeField] private CardData[] catalogCards;
     [SerializeField] private long[] catalogUpdatedTicks;
     [SerializeField] private GameObject monsterCardPrefab;
@@ -92,6 +94,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
         AppAudioSettings.Apply(profile.settings);
         nameInput.SetTextWithoutNotify(profile.guestName);
         ShowPage(AppMatchLaunch.ReturningHome ? homePage : entryPage);
+        AppGameAudio.StartMenuMusic(transform);
         AppMatchLaunch.ReturningHome = false;
         if (!string.IsNullOrEmpty(warning)) SetMessage(warning);
     }
@@ -203,7 +206,7 @@ public sealed partial class DeckBuilderAppController : MonoBehaviour
             90, 610, 900, 135, Blue, OpenBuilder);
         ButtonAt(parent, "Pve", "DUEL MODE", 42,
             90, 795, 900, 135, Blue, OpenDuelModes);
-        ButtonAt(parent, "Pvp", "PVP - ONLINE", 42,
+        ButtonAt(parent, "Pvp", PvpRoomTitle, 42,
             90, 980, 900, 135, Blue, OpenPvpRoom);
         ButtonAt(parent, "Profile", "CHANGE GUEST NAME", 34,
             200, 1210, 680, 95, Navy, () => ShowPage(entryPage));

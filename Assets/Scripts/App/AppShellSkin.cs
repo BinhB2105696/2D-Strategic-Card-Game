@@ -327,7 +327,7 @@ internal sealed class AppShellSkin
         switch (button.name)
         {
             case "Pve": icon = duel; label.text = "PVE DUEL MODE"; break;
-            case "Pvp": icon = link; label.text = "PVP ONLINE"; break;
+            case "Pvp": icon = link; break;
             case "DeckBuilding": icon = cards; label.text = "DECK CONSTRUCTION"; break;
             case "SettingsShortcut": icon = gear; break;
             default: return;

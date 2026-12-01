@@ -57,6 +57,7 @@ public sealed partial class DeckBuilderAppController
             pvpDuel.Surrender(); pvpRoom.Leave();
             if (scene.IsValid()) SceneManager.UnloadSceneAsync(scene);
             officialPvp = null;
+            AppGameAudio.StartMenuMusic(transform);
             SetMessage("Could not prepare the official PvP board: " + exception.Message);
         }
     }
@@ -72,6 +73,7 @@ public sealed partial class DeckBuilderAppController
         canvas.enabled = true;
         GraphicRaycaster raycaster = canvas.GetComponent<GraphicRaycaster>();
         if (raycaster != null) raycaster.enabled = true;
+        AppGameAudio.StartMenuMusic(transform);
         OpenModalPanel(pvpPanel);
     }
 }

@@ -236,9 +236,12 @@ public class DuelHudPrototypeController : MonoBehaviour
             .FirstOrDefault(item => item.GetComponentInParent<Button>() == null);
         TMP_FontAsset font = original?.font;
         if (original != null) original.gameObject.SetActive(false);
-        masterVolume = VolumeSlider(panel, "Master volume", font, 18);
-        musicVolume = VolumeSlider(panel, "Music", font, 156);
-        effectsVolume = VolumeSlider(panel, "Sound effects", font, 294);
+        masterVolume = VolumeSlider(panel, "Master volume", font, 18,
+            value => AppAudioSettings.Apply(value, AppAudioSettings.MusicVolume, AppAudioSettings.EffectsVolume));
+        musicVolume = VolumeSlider(panel, "Music", font, 156,
+            value => AppAudioSettings.Apply(AudioListener.volume, value, AppAudioSettings.EffectsVolume));
+        effectsVolume = VolumeSlider(panel, "Sound effects", font, 294,
+            value => AppAudioSettings.Apply(AudioListener.volume, AppAudioSettings.MusicVolume, value));
 
         RectTransform okRect = PlaceTop(panel, "ApplyVolume", 285, 430, 78);
         Button ok = okRect.gameObject.AddComponent<Button>();
@@ -278,7 +281,8 @@ public class DuelHudPrototypeController : MonoBehaviour
         }));
     }
 
-    private static Slider VolumeSlider(Transform parent, string title, TMP_FontAsset font, float top)
+    private static Slider VolumeSlider(Transform parent, string title, TMP_FontAsset font, float top,
+        UnityEngine.Events.UnityAction<float> preview)
     {
         RectTransform row = PlaceTop(parent, title, 26, top, 118);
         TMP_Text label = SettingsLabel(row, "Caption", title + "   0%", font, 32);
@@ -294,6 +298,7 @@ public class DuelHudPrototypeController : MonoBehaviour
         slider.handleRect = handle;
         slider.targetGraphic = handle.GetComponent<Image>();
         slider.onValueChanged.AddListener(value => label.text = title + "   " + Mathf.RoundToInt(100 * value) + "%");
+        slider.onValueChanged.AddListener(preview);
         AppShellSkin.StyleSlider(slider);
         rail.raycastTarget = true;
         return slider;

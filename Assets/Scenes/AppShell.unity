@@ -69709,7 +69709,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: PvP - COMING SOON
+  m_text: PVP DUEL ROOM
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: cb0b3f911c417274fb50f06ca23ad0d7, type: 2}
   m_sharedMaterial: {fileID: -7615366240013093389, guid: cb0b3f911c417274fb50f06ca23ad0d7, type: 2}

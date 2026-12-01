@@ -2,6 +2,8 @@ using System;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Android;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEditor.Callbacks;
 using UnityEngine;
@@ -14,6 +16,7 @@ public static class PvpDemoBuildTool
     private const string Stage = "CardGame.PvpDemo.BuildStage";
     private const string RequestFile = "build-0.3.0.request";
     private const string Output = "Build/PvpDemo/0.3.0/CardGame-PvpDemo-0.3.0.apk";
+    private const string IconPath = "Assets/Art/UI/AppIcon.png";
     private static readonly string Control = Path.GetFullPath("Tools/Simulation/Control/PvpBuild");
     private static readonly string[] Scenes = { "Assets/Scenes/AppShell.unity", "Assets/Scenes/SampleScene.unity" };
     private static double stableSince, nextPoll;
@@ -136,6 +139,7 @@ public static class PvpDemoBuildTool
 
     private static void Build()
     {
+        ApplyLauncherIcon();
         Directory.CreateDirectory(Path.GetDirectoryName(Output));
         Write("building", "Building PvP APK. The Unity Editor remains open.");
         BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
@@ -150,6 +154,25 @@ public static class PvpDemoBuildTool
             throw new InvalidOperationException(summary + "\n" + string.Join("\n", issues));
         Write("succeeded", summary, (int)report.summary.totalErrors, (int)report.summary.totalWarnings, (long)report.summary.totalSize);
         Debug.Log("PvP demo APK ready: " + Path.GetFullPath(Output));
+    }
+
+    private static void ApplyLauncherIcon()
+    {
+        var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(IconPath);
+        if (icon == null)
+            throw new InvalidOperationException("Missing Android app icon: " + IconPath);
+
+        SetLauncherIcons(AndroidPlatformIconKind.Legacy, icon);
+        SetLauncherIcons(AndroidPlatformIconKind.Round, icon);
+        SetLauncherIcons(AndroidPlatformIconKind.Adaptive, icon, icon);
+    }
+
+    private static void SetLauncherIcons(PlatformIconKind kind, params Texture2D[] layers)
+    {
+        PlatformIcon[] slots = PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android, kind);
+        foreach (PlatformIcon slot in slots)
+            slot.SetTextures(layers);
+        PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, kind, slots);
     }
 
     private static void Write(string state, string message, int errors = 0, int warnings = 0, long bytes = 0)

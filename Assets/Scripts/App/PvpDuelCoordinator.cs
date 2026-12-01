@@ -46,6 +46,7 @@ public sealed class PvpDuelCoordinator : MonoBehaviour
         cards = catalog.ToDictionary(item => item.Key, item => item.Value, StringComparer.Ordinal);
         definitions = cards.Values.Select(CardDataConverter.ToDefinition).ToArray();
         fingerprint = PvpCatalogFingerprint.Compute(definitions);
+        room.ConfigureCompatibility(fingerprint);
         SetLocalPlayer(displayName, avatarIndex);
         room.Changed += ConnectionChanged;
         room.PayloadReceived += Receive;

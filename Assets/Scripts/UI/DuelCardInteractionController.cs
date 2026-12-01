@@ -12,6 +12,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
     private const float CardListTop = .34f;
     private static readonly Color CardListIdleBorder = new Color32(53, 106, 140, 255);
     private static readonly Color CardListSelectedBorder = new Color32(255, 218, 90, 255);
+    private static readonly Color BoardTargetBorder = new Color32(100, 223, 248, 255);
     private const float CardInfoBodySize = 45f;
     private const float MinimumCardInfoBodySize = 24f;
 
@@ -45,14 +46,10 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
     private string cardListHeading;
     private readonly List<GameObject> detailCards = new List<GameObject>();
     private readonly List<GameObject> detailButtons = new List<GameObject>();
-    private readonly Dictionary<long, Image> tributeHighlights =
-        new Dictionary<long, Image>();
     private readonly Dictionary<long, Image> targetHighlights =
         new Dictionary<long, Image>();
     private readonly Dictionary<long, TMP_Text> targetSelectionLabels =
         new Dictionary<long, TMP_Text>();
-    private readonly Dictionary<long, string> targetSelectionBaseLabels =
-        new Dictionary<long, string>();
     private readonly List<GameAction> pendingTargetActions =
         new List<GameAction>();
     private GameObject energyPanel;
@@ -74,6 +71,8 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
     private Button targetConfirmButton;
     private GameAction selectedEnergyAction;
     private Button energyConfirmButton;
+    private bool IsSelectingOnBoard => cardListPanel == null &&
+        (targetConfirmButton != null || tributeConfirmButton != null);
     internal bool HasOpenWindow => (cardInfoPanel != null && cardInfoPanel.gameObject.activeSelf) ||
         cardListPanel != null ||
         fullCardPreview != null || (cardInfoButtons != null && cardInfoButtons.gameObject.activeSelf) ||
@@ -182,7 +181,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
     {
         if (state == null || board.IsPresenting ||
             playerIndex < 0 || playerIndex >= state.Players.Count ||
-            (cardListPanel != null && pendingTargetActions.Count > 0))
+            IsSelectingOnBoard || (cardListPanel != null && pendingTargetActions.Count > 0))
             return;
 
         GetComponentInChildren<DuelHudPrototypeController>(true)?.PrepareForCardSelection();
@@ -344,7 +343,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
     {
         if (state == null || state.IsFinished || card == null || board.IsPresenting)
             return;
-        if (cardListPanel != null && pendingTargetActions.Count > 0)
+        if (IsSelectingOnBoard || (cardListPanel != null && pendingTargetActions.Count > 0))
             return;
 
         if (cardInfoPanel != null && cardInfoPanel.gameObject.activeSelf &&
@@ -595,61 +594,10 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
             return;
         }
 
-        detailPanel.SetActive(true);
-        List<long> targetIds = new List<long>();
-        for (int index = 0; index < actions.Count; index++)
-        {
-            for (int targetIndex = 0;
-                 targetIndex < actions[index].TargetInstanceIds.Count;
-                 targetIndex++)
-            {
-                long targetId = actions[index].TargetInstanceIds[targetIndex];
-                if (targetId != 0 && !targetIds.Contains(targetId))
-                    targetIds.Add(targetId);
-            }
-        }
+        foreach (CardInstance target in CollectTargets(actions))
+            AddBoardTarget(target.InstanceId, ToggleTarget);
 
-        targetIds.Sort(CompareTargetScreenOrder);
-
-        for (int index = 0; index < targetIds.Count; index++)
-        {
-            CardInstance target = state.FindCard(targetIds[index]);
-            if (target == null)
-                continue;
-
-            Image highlight = CreateTargetCard(
-                target,
-                index,
-                targetIds.Count);
-            targetHighlights[target.InstanceId] = highlight;
-        }
-
-        targetConfirmButton = AddPanelButton(
-            detailButtonArea,
-            detailButtons,
-            "OK",
-            ConfirmTargetActivation);
-        AddPanelButton(
-            detailButtonArea,
-            detailButtons,
-            "Cancel",
-            CancelCardWorkflow);
-        LayoutPanelButtons(detailButtons);
-        UpdateTargetSelectionVisuals();
-    }
-
-    private void ToggleTarget(long instanceId)
-    {
-        if (selectedTargetInstanceIds.Contains(instanceId))
-        {
-            selectedTargetInstanceIds.Remove(instanceId);
-        }
-        else
-        {
-            int required = GetRequiredTargetCount();
-            if (selectedTargetInstanceIds.Count < required)
-                selectedTargetInstanceIds.Add(instanceId);
-        }
+        targetConfirmButton = ShowBoardSelectionControls(ConfirmTargetActivation);
         UpdateTargetSelectionVisuals();
     }
 
@@ -673,30 +621,8 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
             targetConfirmButton.interactable = FindSelectedTargetAction() != null;
             return;
         }
-        detailText.text = BuildTargetSelectionPrompt(required);
-
-        foreach (KeyValuePair<long, Image> pair in targetHighlights)
-        {
-            pair.Value.color = selectedTargetInstanceIds.Contains(pair.Key)
-                ? new Color32(224, 174, 48, 245)
-                : new Color32(22, 77, 139, 235);
-            if (targetSelectionLabels.TryGetValue(
-                    pair.Key,
-                    out TMP_Text label) &&
-                targetSelectionBaseLabels.TryGetValue(
-                    pair.Key,
-                    out string baseLabel))
-            {
-                int order = selectedTargetInstanceIds.IndexOf(pair.Key);
-                label.text = required > 1 && order >= 0
-                    ? baseLabel + "  [" + (order + 1) + "]"
-                    : baseLabel;
-            }
-        }
-
-        if (targetConfirmButton != null)
-            targetConfirmButton.interactable =
-                selectedTargetInstanceIds.Count == required;
+        UpdateBoardSelection("Choose a monster to attack", selectedTargetInstanceIds, required);
+        targetConfirmButton.interactable = FindSelectedTargetAction() != null;
     }
 
     private void ConfirmTargetActivation()
@@ -731,47 +657,6 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
         return pendingTargetActions.Count == 0
             ? 1
             : pendingTargetActions[0].TargetInstanceIds.Count;
-    }
-
-    private string BuildTargetSelectionPrompt(int required)
-    {
-        GameActionType actionType = pendingTargetActions.Count > 0
-            ? pendingTargetActions[0].Type
-            : GameActionType.ActivateCard;
-        string heading = actionType == GameActionType.Attack
-            ? "Choose a Monster to attack with " +
-              selectedCard.Definition.CardName + "."
-            : "Select " + required +
-              (required == 1 ? " target for " : " targets for ") +
-              selectedCard.Definition.CardName + ".";
-        return heading +
-            (required > 1 ? "\nSelection order matters." : string.Empty) +
-            "\nSelected " + selectedTargetInstanceIds.Count + "/" + required;
-    }
-
-    private int CompareTargetScreenOrder(long leftId, long rightId)
-    {
-        CardInstance left = state.FindCard(leftId);
-        CardInstance right = state.FindCard(rightId);
-        return GetScreenZoneIndex(left).CompareTo(
-            GetScreenZoneIndex(right));
-    }
-
-    private int GetScreenZoneIndex(CardInstance card)
-    {
-        if (card == null)
-            return int.MaxValue;
-
-        DuelBoardState.Player owner = state.Players[card.OwnerPlayerIndex];
-        int zoneIndex = FindMonsterZoneIndex(owner, card.InstanceId);
-        if (zoneIndex < 0)
-            return int.MaxValue;
-
-        bool isOpponentFromCurrentView =
-            card.OwnerPlayerIndex != board.ViewingPlayerIndex;
-        return isOpponentFromCurrentView
-            ? owner.MonsterZones.Count - 1 - zoneIndex
-            : zoneIndex;
     }
 
     private static bool HaveSameOrderedIds(
@@ -820,33 +705,14 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
     {
         CloseEnergyPanel();
         ClearDetailRuntime();
-        detailPanel.SetActive(true);
-        tributeHighlights.Clear();
-
         DuelBoardState.Player player = state.Players[state.CurrentPlayerIndex];
-        for (int zoneIndex = 0;
-             zoneIndex < player.MonsterZones.Count;
-             zoneIndex++)
+        foreach (CardInstance monster in player.MonsterZones)
         {
-            CardInstance monster = player.MonsterZones[zoneIndex];
-            if (monster == null || !IsLegalTributeCandidate(monster.InstanceId))
-                continue;
-
-            Image highlight = CreateTributeCard(monster, zoneIndex);
-            tributeHighlights[monster.InstanceId] = highlight;
+            if (monster != null && IsLegalTributeCandidate(monster.InstanceId))
+                AddBoardTarget(monster.InstanceId, ToggleTribute);
         }
 
-        tributeConfirmButton = AddPanelButton(
-            detailButtonArea,
-            detailButtons,
-            "OK",
-            ShowSummonPositionChoices);
-        AddPanelButton(
-            detailButtonArea,
-            detailButtons,
-            "Cancel",
-            CancelCardWorkflow);
-        LayoutPanelButtons(detailButtons);
+        tributeConfirmButton = ShowBoardSelectionControls(ShowSummonPositionChoices);
         UpdateTributeSelectionVisuals();
     }
 
@@ -874,28 +740,11 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
     private void UpdateTributeSelectionVisuals()
     {
         int required = selectedCard.Definition.TributeCount;
-        detailText.text = "Select " + required + " tribute(s) for " +
-            selectedCard.Definition.CardName + "\nSelected " +
-            selectedTributes.Count + "/" + required;
-
-        foreach (KeyValuePair<long, Image> pair in tributeHighlights)
-        {
-            pair.Value.color = selectedTributes.Contains(pair.Key)
-                ? new Color32(224, 174, 48, 245)
-                : new Color32(22, 77, 139, 235);
-        }
-
-        if (tributeConfirmButton != null)
-        {
-            tributeConfirmButton.interactable =
-                selectedTributes.Count == required &&
-                (FindLegalSummon(
-                     BattlePosition.Attack,
-                     selectedTributes) != null ||
-                 FindLegalSummon(
-                     BattlePosition.Defense,
-                     selectedTributes) != null);
-        }
+        UpdateBoardSelection(required == 1 ? "Choose a tribute" : "Choose tributes", selectedTributes, required);
+        tributeConfirmButton.interactable =
+            selectedTributes.Count == required &&
+            (FindLegalSummon(BattlePosition.Attack, selectedTributes) != null ||
+             FindLegalSummon(BattlePosition.Defense, selectedTributes) != null);
     }
 
     private void ShowSummonPositionChoices()
@@ -1403,7 +1252,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
     private bool ShowFullCardPreview(CardInstance card)
     {
         if (card.Definition.CardId == DuelBoardState.HiddenCardId || board.IsPresenting ||
-            fullCardPreview != null)
+            IsSelectingOnBoard || fullCardPreview != null)
             return false;
 
         Transform overlay = detailPanel.transform.parent;
@@ -1687,11 +1536,11 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
             {
                 cardInfoPanel.gameObject.SetActive(false);
             }
-            if (selectsTargets) ToggleListTarget(card.InstanceId);
+            if (selectsTargets) ToggleTarget(card.InstanceId);
         }));
     }
 
-    private void ToggleListTarget(long instanceId)
+    private void ToggleTarget(long instanceId)
     {
         int index = selectedTargetInstanceIds.IndexOf(instanceId);
         if (index >= 0)
@@ -1839,133 +1688,43 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
         energyPanel.SetActive(false);
     }
 
-    private Image CreateTributeCard(CardInstance monster, int zoneIndex)
+    private void AddBoardTarget(long instanceId, Action<long> select)
     {
-        GameObject slotObject = new GameObject(
-            "TributeZone_" + zoneIndex,
-            typeof(RectTransform),
-            typeof(CanvasRenderer),
-            typeof(Image),
-            typeof(Button));
-        slotObject.layer = detailCardArea.gameObject.layer;
-        RectTransform slot = slotObject.GetComponent<RectTransform>();
-        slot.SetParent(detailCardArea, false);
-        slot.anchorMin = new Vector2(zoneIndex / 3f, 0f);
-        slot.anchorMax = new Vector2((zoneIndex + 1) / 3f, 1f);
-        slot.offsetMin = new Vector2(14f, 10f);
-        slot.offsetMax = new Vector2(-14f, -10f);
+        RectTransform card = board.FindRenderedCard(instanceId);
+        if (card == null) return;
 
-        Image background = slotObject.GetComponent<Image>();
-        background.color = new Color32(22, 77, 139, 235);
-        Button button = slotObject.GetComponent<Button>();
-        button.targetGraphic = background;
-        long instanceId = monster.InstanceId;
-        button.onClick.AddListener(AppGameAudio.WithClick(() => ToggleTribute(instanceId)));
-
-        if (cardObjects.TryGetValue(instanceId, out GameObject sourceCard))
-        {
-            GameObject preview = Instantiate(sourceCard, slot);
-            preview.name = "Preview_" + instanceId;
-            Button previewButton = preview.GetComponent<Button>();
-            if (previewButton != null)
-            {
-                previewButton.onClick.RemoveAllListeners();
-                previewButton.enabled = false;
-            }
-            foreach (Graphic graphic in
-                     preview.GetComponentsInChildren<Graphic>(true))
-            {
-                graphic.raycastTarget = false;
-            }
-
-            RectTransform previewRect = preview.GetComponent<RectTransform>();
-            previewRect.anchorMin = previewRect.anchorMax =
-                previewRect.pivot = new Vector2(0.5f, 0.5f);
-            previewRect.anchoredPosition = new Vector2(0f, 10f);
-            previewRect.sizeDelta = new Vector2(250f, 350f);
-            previewRect.localScale = Vector3.one * 0.62f;
-            previewRect.localRotation = Quaternion.identity;
-        }
-
-        TMP_Text zoneLabel = CreatePanelLabel(
-            slot,
-            "ZoneLabel",
-            "Your " + GetZonePositionName(zoneIndex),
-            24f);
-        RectTransform labelRect = zoneLabel.rectTransform;
-        labelRect.anchorMin = new Vector2(0f, 0f);
-        labelRect.anchorMax = new Vector2(1f, 0f);
-        labelRect.pivot = new Vector2(0.5f, 0f);
-        labelRect.anchoredPosition = new Vector2(0f, 4f);
-        labelRect.sizeDelta = new Vector2(-10f, 42f);
-
-        detailCards.Add(slotObject);
-        return background;
+        // Follow the live card's position and rotation, including face-down defenders.
+        RectTransform frame = CreateRuntimeArea(card, "BoardTarget", Vector2.zero, Vector2.one,
+            new Vector2(.5f, .5f), new Vector2(20f, 20f), Vector2.zero);
+        Image hitArea = frame.gameObject.AddComponent<Image>();
+        AppShellSkin.StyleDuelSurface(hitArea);
+        hitArea.color = Color.clear;
+        targetHighlights[instanceId] = frame.Find("SurfaceEdge").GetComponent<Image>();
+        Button button = frame.gameObject.AddComponent<Button>();
+        button.targetGraphic = hitArea;
+        button.navigation = new Navigation { mode = Navigation.Mode.None };
+        button.transition = Selectable.Transition.None;
+        button.onClick.AddListener(AppGameAudio.WithClick(() => select(instanceId)));
+        detailCards.Add(frame.gameObject);
     }
 
-    private Image CreateTargetCard(
-        CardInstance target,
-        int index,
-        int count)
+    private Button ShowBoardSelectionControls(UnityEngine.Events.UnityAction confirm)
     {
-        GameObject slotObject = new GameObject(
-            "TargetChoice_" + target.InstanceId,
-            typeof(RectTransform),
-            typeof(CanvasRenderer),
-            typeof(Image),
-            typeof(Button));
-        slotObject.layer = detailCardArea.gameObject.layer;
-        RectTransform slot = slotObject.GetComponent<RectTransform>();
-        slot.SetParent(detailCardArea, false);
-        slot.anchorMin = new Vector2((float)index / count, 0f);
-        slot.anchorMax = new Vector2((float)(index + 1) / count, 1f);
-        slot.offsetMin = new Vector2(12f, 10f);
-        slot.offsetMax = new Vector2(-12f, -10f);
-
-        Image background = slotObject.GetComponent<Image>();
-        background.color = new Color32(22, 77, 139, 235);
-        Button button = slotObject.GetComponent<Button>();
-        button.targetGraphic = background;
-        long instanceId = target.InstanceId;
-        button.onClick.AddListener(AppGameAudio.WithClick(() => ToggleTarget(instanceId)));
-
-        CreateCardPreview(target, slot, new Vector2(0f, 22f), 0.68f);
-
-        string ownerLabel = target.OwnerPlayerIndex ==
-            board.ViewingPlayerIndex
-            ? "Your"
-            : "Opponent";
-        TMP_Text label = CreatePanelLabel(
-            slot,
-            "TargetLabel",
-            ownerLabel + " " + GetZonePositionName(GetScreenZoneIndex(target)),
-            24f);
-        RectTransform labelRect = label.rectTransform;
-        labelRect.anchorMin = new Vector2(0f, 0f);
-        labelRect.anchorMax = new Vector2(1f, 0f);
-        labelRect.pivot = new Vector2(0.5f, 0f);
-        labelRect.anchoredPosition = new Vector2(0f, 4f);
-        labelRect.sizeDelta = new Vector2(-10f, 42f);
-        targetSelectionLabels[target.InstanceId] = label;
-        targetSelectionBaseLabels[target.InstanceId] = label.text;
-
-        detailCards.Add(slotObject);
-        return background;
+        detailPanel.SetActive(false);
+        if (cardInfoButtons == null) InitializeCardInformation();
+        cardInfoButtons.gameObject.SetActive(true);
+        cardInfoButtons.SetAsLastSibling();
+        Button ok = AddPanelButton(cardInfoButtons, detailButtons, "OK", confirm);
+        AddPanelButton(cardInfoButtons, detailButtons, "Cancel", CancelCardWorkflow);
+        return ok;
     }
 
-    private static string GetZonePositionName(int screenZoneIndex)
+    private void UpdateBoardSelection(string message, List<long> selection, int required)
     {
-        switch (screenZoneIndex)
-        {
-            case 0:
-                return "Left";
-            case 1:
-                return "Middle";
-            case 2:
-                return "Right";
-            default:
-                return "Zone";
-        }
+        foreach (KeyValuePair<long, Image> pair in targetHighlights)
+            pair.Value.color = selection.Contains(pair.Key) ? CardListSelectedBorder : BoardTargetBorder;
+
+        LayoutCardActionStrip(message + " on the field  ·  " + selection.Count + "/" + required);
     }
 
     private Button AddPanelButton(
@@ -2112,10 +1871,8 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
         detailButtonArea = regularDetailButtons;
         ClearRuntimeObjects(detailCards);
         ClearRuntimeObjects(detailButtons);
-        tributeHighlights.Clear();
         targetHighlights.Clear();
         targetSelectionLabels.Clear();
-        targetSelectionBaseLabels.Clear();
         pendingTargetActions.Clear();
         selectedTargetInstanceIds.Clear();
         tributeConfirmButton = null;
