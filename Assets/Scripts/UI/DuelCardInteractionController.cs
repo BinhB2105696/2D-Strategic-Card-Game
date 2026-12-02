@@ -1166,11 +1166,8 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
         label.rectTransform.offsetMin = new Vector2(26f, -top - height);
         label.rectTransform.offsetMax = new Vector2(-26f, -top);
         label.font = TMP_Settings.defaultFontAsset ?? panelFont;
-        label.enableWordWrapping = false;
-        label.enableAutoSizing = true;
-        label.fontSizeMin = 24f;
         label.fontSizeMax = size;
-        label.overflowMode = TextOverflowModes.Ellipsis;
+        CardView.FitTextToBounds(label);
         label.richText = false;
         return label;
     }
@@ -1325,6 +1322,8 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
         labelRect.pivot = new Vector2(0.5f, 0f);
         labelRect.anchoredPosition = new Vector2(0f, 4f);
         labelRect.sizeDelta = new Vector2(-10f, 42f);
+        label.richText = false;
+        CardView.FitTextToBounds(label);
         detailCards.Add(choiceObject);
     }
 
@@ -1428,8 +1427,7 @@ public sealed class DuelCardInteractionController : MonoBehaviour, IPointerClick
         title.offsetMax = new Vector2(-24f, -8f);
         cardListTitle.font = TMP_Settings.defaultFontAsset ?? panelFont;
         cardListTitle.fontStyle = FontStyles.Bold;
-        cardListTitle.fontSizeMin = 28f;
-        cardListTitle.overflowMode = TextOverflowModes.Ellipsis;
+        CardView.FitTextToBounds(cardListTitle);
         cardListTitle.richText = false;
 
         RectTransform viewport = CreateRuntimeArea(cardListPanel, "Viewport", Vector2.zero,

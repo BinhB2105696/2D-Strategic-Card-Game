@@ -32,7 +32,7 @@ public static class ExistingCardBalanceTool
             effect => Growth(effect, defense));
         Edit("Monsters/Fire_Dragon.asset", "Once per turn: Pay 1 Energy; this card gains 300 ATK until the end of this turn.", effect => { });
         Edit("Monsters/Sample_Sky_Sage.asset", "Once per turn: Pay 2 Energy; draw 2 cards.", effect => { });
-        Edit("Monsters/Legendary_Fighter.asset", "When summoned, gains ATK equal to the original ATK of its 3 tributes. When this card KOs a monster by battle: You can remove all Energy from this card; recover 500 HP for each Energy removed, up to its current maximum HP.", effect => { });
+        Edit("Monsters/Legendary_Fighter.asset", "When this card is summoned: It gains ATK equal to the original ATK of its 3 tributes. When this card KOs a monster by battle: You can remove all Energy from this card; heal this card for 500 HP for each Energy removed.", effect => { });
         Edit("Spells/Sample_Arcane_Insight.asset", "Pay 1 Energy; draw 2 cards. " + Limit("Arcane Insight"), effect =>
         {
             LimitByName(effect);

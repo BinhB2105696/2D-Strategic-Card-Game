@@ -41,6 +41,13 @@ public static class CardExpansion
     public static int PassiveAmount(CardInstance card, EffectOperationType type)
         => Passive(card, type)?.Amount ?? 0;
 
+    public static int ReflectedBattleDamage(EffectOperationDefinition reflection, int healthLost)
+    {
+        if (reflection == null) return 0;
+        // Zero means the effect reflects all HP actually lost.
+        return reflection.Amount > 0 ? Math.Min(healthLost, reflection.Amount) : healthLost;
+    }
+
     public static List<CardInstance> Targets(EffectDefinition effect, EffectContext context)
     {
         PlayerState own = context.ActivatingPlayer, other = context.Opponent;

@@ -108,6 +108,12 @@ public class CardView : MonoBehaviour
     {
         if (cardNameText != null)
         {
+            // Keep the end of the title clear of the badge on the right.
+            Vector4 margin = cardNameText.margin;
+            margin.z = Mathf.Max(margin.z, 26f);
+            cardNameText.margin = margin;
+            cardNameText.richText = false;
+            FitTextToBounds(cardNameText);
             cardNameText.text = cardData.CardName;
         }
 
@@ -119,6 +125,7 @@ public class CardView : MonoBehaviour
 
         if (effectText != null)
         {
+            FitTextToBounds(effectText, wrap: true);
             effectText.text = cardData.EffectText;
         }
     }
@@ -132,13 +139,15 @@ public class CardView : MonoBehaviour
 
         if (rankText != null && isMonster)
         {
-            rankText.enableWordWrapping = false;
+            rankText.richText = false;
+            FitTextToBounds(rankText);
             rankText.text = $"<{cardData.MonsterRank}>";
         }
 
         if (cardTypeText != null)
         {
-            cardTypeText.enableWordWrapping = false;
+            cardTypeText.richText = false;
+            FitTextToBounds(cardTypeText);
             cardTypeText.text = GetCardTypeName();
         }
 
@@ -159,6 +168,17 @@ public class CardView : MonoBehaviour
         healthText.text = cardData.BaseHealth.ToString();
         attackText.text = cardData.BaseAttack.ToString();
         defenseText.text = cardData.BaseDefense.ToString();
+    }
+
+    internal static void FitTextToBounds(TMP_Text label, bool wrap = false)
+    {
+        // Preserve the authored maximum even if the previous text was scaled down.
+        float defaultSize = label.enableAutoSizing ? label.fontSizeMax : label.fontSize;
+        label.fontSizeMax = defaultSize;
+        label.fontSizeMin = Mathf.Min(defaultSize, 0.5f);
+        label.enableWordWrapping = wrap;
+        label.overflowMode = TextOverflowModes.Truncate;
+        label.enableAutoSizing = true;
     }
 
     private void SetMonsterStatsVisibility(bool isVisible)

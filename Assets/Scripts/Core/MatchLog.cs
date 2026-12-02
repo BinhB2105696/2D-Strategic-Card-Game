@@ -6,7 +6,7 @@ public sealed class MatchHeader
 {
     public const int CurrentSchemaVersion = 1;
     public const int CurrentRulesVersion = 6;
-    public const int CurrentCardCatalogVersion = 4;
+    public const int CurrentCardCatalogVersion = 5;
 
     public int SchemaVersion { get; }
     public int RulesVersion { get; }

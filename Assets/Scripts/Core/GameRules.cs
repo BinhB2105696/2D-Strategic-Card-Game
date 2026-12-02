@@ -1162,7 +1162,7 @@ public static class GameRules
         if (reflect != null && actualDamage > 0)
         {
             int attackerBefore = attacker.CurrentHealth;
-            attacker.ReceiveDamage(System.Math.Min(actualDamage, reflect.Amount));
+            attacker.ReceiveDamage(CardExpansion.ReflectedBattleDamage(reflect, actualDamage));
             events.Add(GameEvent.MonsterHealthModified(attacker.OwnerPlayerIndex, attacker.InstanceId,
                 attacker.CurrentHealth - attackerBefore, state.CurrentPhase));
             events.Add(GameEvent.EffectResolved(defender.OwnerPlayerIndex, defender.InstanceId, state.CurrentPhase));

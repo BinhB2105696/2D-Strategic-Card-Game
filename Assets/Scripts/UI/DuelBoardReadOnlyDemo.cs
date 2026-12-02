@@ -470,6 +470,7 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
             if (label != null)
             {
                 label.richText = false;
+                CardView.FitTextToBounds(label);
                 label.text = IsNetworkDuel ? networkDuel.PlayerName(player.PlayerIndex) :
                     player.PlayerIndex == 0 ? appMatch.profile.guestName : appMatch.OpponentName;
             }

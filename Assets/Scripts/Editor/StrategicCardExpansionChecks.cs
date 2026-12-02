@@ -11,9 +11,11 @@ public static class StrategicCardExpansionChecks
     public static int Run()
     {
         checks = 0; cards = StrategicCardExpansionCatalog.Create().ToDictionary(card => card.CardId);
-        Check(cards.Count == 24 && cards.Values.All(card => card.Effects.All(effect => effect.MaxUses == 0)), "24 cards without usage caps");
+        Check(cards.Count == 24, "24 expansion cards");
+        EffectDefinition archivistSearch = cards["arcane_archivist"].Effects.Single();
+        Check(archivistSearch.MaxUses == 1 && archivistSearch.CountBy == EffectUsageScope.PerCardId &&
+            archivistSearch.Reset == EffectUsageReset.PerTurn, "Archivist has a shared per-turn usage cap");
         Check(cards.Values.Count(card => card.CopyLimitOverride == 2) == 2, "only two extra support cards have a copy override");
-        Check(cards.Values.All(card => !card.EffectText.Contains("once per turn")), "new English text has no added per-turn caps");
         Energy(); TargetCosts(); Searches(); AuraAndPriority(); Combat(); EndEffects(); CopyLimits(); BotSmoke();
         return checks;
     }
@@ -137,6 +139,7 @@ public static class StrategicCardExpansionChecks
 
         state = State(); actor = state.CurrentPlayerIndex;
         CardInstance archivist = Place(state, actor, 0, 1001, cards["arcane_archivist"]);
+        CardInstance secondArchivist = Place(state, actor, 1, 1002, cards["arcane_archivist"]);
         CardInstance spell = DeckCard(state, actor, 1101, cards["stop_defense"]);
         CardInstance other = DeckCard(state, actor, 1102, cards["energy_reserve"]);
         BotGameStateView view = BotGameStateView.Create(state, actor);
@@ -144,9 +147,17 @@ public static class StrategicCardExpansionChecks
             "only legal owned search choices reveal definitions to policy");
         Check(view.Players[1 - actor].Hand.All(card => !card.IsKnown), "opponent private hand remains masked");
         Apply(state, Activation(state, archivist.InstanceId, spell.InstanceId));
-        Apply(state, Activation(state, archivist.InstanceId, other.InstanceId));
+        Check(!GameRules.GetLegalActions(state, actor).Any(action => action.Type == GameActionType.ActivateCard &&
+            (action.SourceInstanceId == archivist.InstanceId || action.SourceInstanceId == secondArchivist.InstanceId)),
+            "both Archivists are blocked after one activation in the same turn");
+        Check(other.Zone == CardZone.Deck && state.Players[actor].AvailableEnergy == 4,
+            "the accepted search consumes exactly one Energy");
+        Call(state, "StartNextTurn");
+        Call(state, "StartNextTurn");
+        Call(state, "SetCurrentPhase", TurnPhase.Main);
+        Apply(state, Activation(state, secondArchivist.InstanceId, other.InstanceId));
         Check(spell.Zone == CardZone.Hand && other.Zone == CardZone.Hand && state.Players[actor].AvailableEnergy == 3,
-            "Archivist can search repeatedly for one Energy each");
+            "another copy can search again on the next turn");
 
         state = State(cards["recover_the_fallen"]); actor = state.CurrentPlayerIndex;
         CardInstance fallen = Place(state, actor, 0, 1001, Unit("fallen"));
@@ -223,6 +234,15 @@ public static class StrategicCardExpansionChecks
         Call(state, "SetCurrentPhase", TurnPhase.Battle);
         Apply(state, GameAction.Attack(actor, attacker.InstanceId, victim.InstanceId));
         Check(attacker.Zone == CardZone.Graveyard, "lethal reflected damage cannot be undone by lifesteal");
+
+        state = State(); actor = state.CurrentPlayerIndex;
+        attacker = Place(state, actor, 0, 1001, Unit("strong_attacker", attack: 1200), energy: 1);
+        victim = Place(state, 1 - actor, 0, 2001, cards["thorn_bastion"], BattlePosition.Defense);
+        victim.ReceiveDamage(1200);
+        Call(state, "SetCurrentPhase", TurnPhase.Battle);
+        Apply(state, GameAction.Attack(actor, attacker.InstanceId, victim.InstanceId));
+        Check(victim.Zone == CardZone.Graveyard && attacker.CurrentHealth == 1600,
+            "KO'd Thorn Bastion reflects all 400 remaining HP instead of the old cap or the 600 raw damage");
 
         state = State(); actor = state.CurrentPlayerIndex;
         attacker = Place(state, actor, 0, 1001, cards["siegebreaker"], energy: 2);

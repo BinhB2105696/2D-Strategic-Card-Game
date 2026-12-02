@@ -142,7 +142,7 @@ internal sealed class HardTacticalPolicy
         int amount = Math.Min(target.CurrentHealth, Damage(c, target, target.BattlePosition));
         if (amount <= 0) return false;
         int reflected = target.BattlePosition == BattlePosition.Defense
-            ? Math.Min(amount, CardExpansion.PassiveAmount(target, EffectOperationType.ReflectBattleDamage)) : 0;
+            ? CardExpansion.ReflectedBattleDamage(CardExpansion.Passive(target, EffectOperationType.ReflectBattleDamage), amount) : 0;
         // Reflection precedes lifesteal in the real rules; a KO cannot be healed.
         if (reflected >= c.CurrentHealth) return false;
         EffectOperationDefinition lifesteal = HardStrategicEvaluation.ProspectivePassive(c, EffectOperationType.Lifesteal);

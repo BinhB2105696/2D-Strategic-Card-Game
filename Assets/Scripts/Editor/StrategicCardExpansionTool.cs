@@ -97,8 +97,12 @@ public static class StrategicCardExpansionTool
             CardData card = AssetDatabase.LoadAssetAtPath<CardData>(CardPath(expected.CardId));
             if (card == null) throw new InvalidOperationException("Missing new card: " + expected.CardName);
             CardDefinition actual = CardDataConverter.ToDefinition(card);
-            if (actual.CardId != expected.CardId || actual.Effects.Any(effect => effect.MaxUses != 0) ||
-                actual.CopyLimitOverride != expected.CopyLimitOverride)
+            if (actual.CardId != expected.CardId || actual.EffectText != expected.EffectText ||
+                actual.CopyLimitOverride != expected.CopyLimitOverride || actual.Effects.Count != expected.Effects.Count ||
+                !actual.Effects.Zip(expected.Effects, (a, e) =>
+                    a.MaxUses == e.MaxUses && a.CountBy == e.CountBy && a.Reset == e.Reset &&
+                    a.Operations.Select(op => (op.Type, op.Amount)).SequenceEqual(
+                        e.Operations.Select(op => (op.Type, op.Amount)))).All(matches => matches))
                 throw new InvalidOperationException("Expansion identity/usage/copy limit mismatch: " + expected.CardName);
         }
     }
@@ -116,9 +120,9 @@ public static class StrategicCardExpansionTool
             value.FindPropertyRelative("allowedTurn").enumValueIndex = (int)effect.AllowedTurn;
             value.FindPropertyRelative("activationWindow").enumValueIndex = (int)effect.ActivationWindow;
             value.FindPropertyRelative("activationSource").enumValueIndex = (int)effect.ActivationSource;
-            value.FindPropertyRelative("maxUses").intValue = 0;
-            value.FindPropertyRelative("countBy").enumValueIndex = (int)EffectUsageScope.PerInstance;
-            value.FindPropertyRelative("reset").enumValueIndex = (int)EffectUsageReset.PerTurn;
+            value.FindPropertyRelative("maxUses").intValue = effect.MaxUses;
+            value.FindPropertyRelative("countBy").enumValueIndex = (int)effect.CountBy;
+            value.FindPropertyRelative("reset").enumValueIndex = (int)effect.Reset;
             var conditions = effect.Conditions.Select(item => (Asset: (UnityEngine.Object)Condition(item), Amount: item.Amount)).ToArray();
             Slots(value.FindPropertyRelative("conditions"), conditions);
             Slots(value.FindPropertyRelative("costs"), effect.Costs.Select(item =>

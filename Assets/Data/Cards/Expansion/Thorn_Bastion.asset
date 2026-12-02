@@ -16,10 +16,7 @@ MonoBehaviour:
   cardName: Thorn Bastion
   category: 0
   artwork: {fileID: 21300000, guid: ff1f7f7a62c67b048b393de24e3f9c13, type: 3}
-  effectText: If this Defense Position card loses HP from battle, inflict effect
-    damage to the attacking monster equal to the HP this card actually lost, up to
-    250, even if this card is KO'd. This reflected damage does not trigger further
-    reflection or lifesteal.
+  effectText: 'When this Defense Position card loses HP in battle, deal that much effect damage to the attacker, even if this card is KO''d. This damage cannot trigger further reflection or lifesteal.'
   copyLimitOverride: 0
   monsterAttribute: 1
   monsterRank: 1
@@ -43,7 +40,7 @@ MonoBehaviour:
     targets: []
     resolution:
     - component: {fileID: 11400000, guid: 7e33902bde6972d468d3708b6e259e5d, type: 2}
-      amount: 250
+      amount: 0
     continuousModifiers: []
     maxUses: 0
     countBy: 0

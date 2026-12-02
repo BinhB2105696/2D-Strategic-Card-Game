@@ -361,6 +361,14 @@ The first audio pass uses CC0 recordings. Duel music uses *Fairy Battles* by Min
 
 ## Current Status
 
+### Card text and catalog v5 checkpoint
+
+- The in-duel card face keeps names on one line and scales long text to fit. The same sizing treatment covers card type and rank, effect text, target-selection labels, and player names on the duel HUD. The player confirmed the original card-name overflow was fixed in Unity Play.
+- Reviewed all 41 cards and revised 18 effect descriptions. Card names, categories, attack Energy requirements, and deck copy limits are unchanged. Arcane Archivist and Energy Wisp still allow two copies per deck.
+- Arcane Archivist's search can be used once per player per turn across all copies. Thorn Bastion reflects the HP it actually lost in battle from Defense Position, including when it is knocked out, with the old 250 HP cap removed. Hard Bot's reflection prediction follows this change. Ambush Lancer, Scar Duelist, and Siegebreaker received wording changes only.
+- Standalone C# verification passed 44 existing balance checks and 396 strategic expansion checks, including both mechanic changes. The previously exported APK and EXE predate catalog v5.
+- The implementation uses rules version 6 and catalog version 5. The recorded thesis AI experiments remain evidence for **rules/catalog/AI schema 6/4/3**. Keep their original version labels and report the catalog v5 changes separately.
+
 Updated 22 November 2026. The 41-card artwork and Normal PvE display were accepted in the Editor. Easy, Normal and Hard are available in the PvE flow. **Reward v1 is the frozen LearnedBot benchmark** and currently runs in simulation. Room-code PvP, duel presentation and the playable Windows package still need final acceptance. See the [final delivery schedule](#final-delivery-schedule-22-november-2026).
 Previous pushed checkpoints: `663228a` (existing-card balance, 24 new cards and three deck presets), `da6e788` (accepted offline animation improvements), `be08740` (PvP prototype and offline-first priorities), `f51a4e6` (replay/AI contract and verified SDKs), and `bd5d71d` (Normal evaluation).
 

@@ -16,9 +16,7 @@ MonoBehaviour:
   cardName: Legendary Fighter
   category: 0
   artwork: {fileID: 21300000, guid: ba84fbbbee6d4ec44803855026bfe177, type: 3}
-  effectText: 'When summoned, gains ATK equal to the original ATK of its 3 tributes.
-    When this card KOs a monster by battle: You can remove all Energy from this card;
-    recover 500 HP for each Energy removed, up to its current maximum HP.'
+  effectText: 'When this card is summoned: It gains ATK equal to the original ATK of its 3 tributes. When this card KOs a monster by battle: You can remove all Energy from this card; heal this card for 500 HP for each Energy removed.'
   monsterAttribute: 0
   monsterRank: 3
   monsterType: 1
