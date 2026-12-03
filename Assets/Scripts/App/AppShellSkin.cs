@@ -235,6 +235,30 @@ internal sealed class AppShellSkin
         bool primary = duelPrimary || IsPrimary(button.name) || deckEntry || onlineEntry;
         Color accent = deckEntry ? WarmAccent : onlineEntry ? OnlineAccent : Accent;
         Color actionFace = deckEntry ? DeckActionSurface : onlineEntry ? OnlineActionSurface : ActionSurface;
+        bool difficultyEntry = false;
+        if (page == "DuelModePanel")
+        {
+            switch (button.name)
+            {
+                case "Easy":
+                    (actionFace, accent) = (new Color32(103, 79, 24, 255), new Color32(255, 219, 111, 255));
+                    difficultyEntry = true;
+                    break;
+                case "Normal":
+                    (actionFace, accent) = (new Color32(126, 57, 25, 255), new Color32(255, 164, 97, 255));
+                    difficultyEntry = true;
+                    break;
+                case "Hard":
+                    (actionFace, accent) = (OnlineActionSurface, OnlineAccent);
+                    difficultyEntry = true;
+                    break;
+                case "Learned":
+                    (actionFace, accent) = (new Color32(26, 79, 53, 255), new Color32(125, 228, 161, 255));
+                    difficultyEntry = true;
+                    break;
+            }
+        }
+        primary |= difficultyEntry;
         bool secondary = button.name == "Back" || button.name == "Close" || button.name == "Cancel";
         face.color = selected ? face.color : primary ? actionFace : secondary ? DeepSurface : ButtonSurface;
         Slice(face, circular ? roundFace : rounded);
@@ -246,7 +270,7 @@ internal sealed class AppShellSkin
             selectedColor = new Color32(229, 239, 249, 255), pressedColor = new Color32(194, 221, 247, 255),
             disabledColor = new Color32(130, 153, 174, 140), colorMultiplier = 1f, fadeDuration = .1f
         };
-        Color border = deckEntry || onlineEntry ? new Color(accent.r, accent.g, accent.b, ActionEdge.a) :
+        Color border = deckEntry || onlineEntry || difficultyEntry ? new Color(accent.r, accent.g, accent.b, ActionEdge.a) :
             primary ? ActionEdge : QuietEdge;
         Image glow = Overlay(button.transform, "ButtonGlow", circular ? roundHalo : halo, Color.clear, -6f);
         Image borderImage = Overlay(button.transform, "ButtonBorder", circular ? roundEdge : edge, border, 0);

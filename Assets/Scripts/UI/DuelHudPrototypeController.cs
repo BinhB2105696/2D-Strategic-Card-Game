@@ -150,7 +150,19 @@ public class DuelHudPrototypeController : MonoBehaviour
         Transform board = hud.parent?.Find("BoardLayer");
         if (board != null)
             foreach (TMP_Text label in board.GetComponentsInChildren<TMP_Text>(true))
-                if (label.name == "CountText") AppShellSkin.GrowDuelLabel(label);
+                if (label.name == "CountText")
+                {
+                    label.rectTransform.sizeDelta = new Vector2(96f, 65f);
+                    label.fontSize = 51f;
+                    label.fontSizeMax = 51f;
+                    CardView.FitTextToBounds(label);
+                    const float outlineWidth = .24f;
+                    // Offset the inward half of the TMP outline so the digit keeps its full stroke.
+                    label.fontMaterial.SetFloat(ShaderUtilities.ID_FaceDilate, outlineWidth);
+                    label.outlineWidth = outlineWidth;
+                    label.outlineColor = Color.white;
+                    label.extraPadding = true;
+                }
         if (settingsOverlay != null && !settingsOverlay.transform.IsChildOf(hud))
             foreach (TMP_Text label in settingsOverlay.GetComponentsInChildren<TMP_Text>(true))
                 AppShellSkin.GrowDuelLabel(label);
@@ -801,7 +813,7 @@ public class DuelHudPrototypeController : MonoBehaviour
 
         RectTransform rect = buttonObject.GetComponent<RectTransform>();
         rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 1f);
-        rect.sizeDelta = new Vector2(96f, 96f);
+        rect.sizeDelta = new Vector2(128f, 96f);
         rect.anchoredPosition = turnPhase.anchoredPosition +
             new Vector2(0f, -turnPhase.rect.height - 12f);
 
@@ -826,8 +838,8 @@ public class DuelHudPrototypeController : MonoBehaviour
         RectTransform textRect = textObject.GetComponent<RectTransform>();
         textRect.anchorMin = Vector2.zero;
         textRect.anchorMax = Vector2.one;
-        textRect.offsetMin = Vector2.zero;
-        textRect.offsetMax = Vector2.zero;
+        textRect.offsetMin = new Vector2(10f, 4f);
+        textRect.offsetMax = new Vector2(-10f, -4f);
 
         autoPlayText = textObject.GetComponent<TextMeshProUGUI>();
         TMP_Text phaseLabel = phaseMenuButton != null

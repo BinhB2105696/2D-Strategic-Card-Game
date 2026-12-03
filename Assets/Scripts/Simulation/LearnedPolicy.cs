@@ -21,11 +21,19 @@ public sealed class LearnedPolicy
     public static LearnedPolicy Load(string path, int rulesVersion, int catalogVersion, int aiSchema)
     {
         using (var stream = File.OpenRead(path))
-        using (var reader = new BinaryReader(stream, Encoding.UTF8))
+            return Load(stream, rulesVersion, catalogVersion, aiSchema);
+    }
+
+    internal static LearnedPolicy Load(Stream stream, int rulesVersion, int catalogVersion, int aiSchema,
+        string expectedSha256 = null)
+    {
+        using (var reader = new BinaryReader(stream, Encoding.UTF8, leaveOpen: true))
         using (var sha = SHA256.Create())
         {
             if (stream.Length > 16 * 1024 * 1024) throw new InvalidDataException("Learned policy is too large.");
             string hash = BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "").ToLowerInvariant();
+            if (expectedSha256 != null && hash != expectedSha256)
+                throw new InvalidDataException("Learned Bot model failed its integrity check.");
             stream.Position = 0;
             if (Encoding.ASCII.GetString(reader.ReadBytes(4)) != "LCBP" || reader.ReadInt32() != 1 ||
                 reader.ReadInt32() != rulesVersion || reader.ReadInt32() != catalogVersion ||
@@ -60,6 +68,8 @@ public sealed class LearnedPolicy
             return new LearnedPolicy(encoder, layers, hash);
         }
     }
+
+    internal bool MatchesCardIds(IEnumerable<string> cardIds) => encoder.MatchesCardIds(cardIds);
 
     public float[] Score(Dictionary<string, object> policy)
     {

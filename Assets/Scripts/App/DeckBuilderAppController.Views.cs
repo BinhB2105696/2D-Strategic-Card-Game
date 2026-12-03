@@ -687,7 +687,7 @@ public sealed partial class DeckBuilderAppController
     {
         if (duelModePanel == null)
         {
-            RectTransform panel = Panel(modalLayer.transform, "DuelModePanel", Navy, 70, 520, 940, 850).rectTransform;
+            RectTransform panel = Panel(modalLayer.transform, "DuelModePanel", Navy, 70, 440, 940, 1010).rectTransform;
             duelModePanel = panel.gameObject;
             Label(panel, "Title", "DUEL MODE", 48, Gold, 35, 45, 870, 90);
             ButtonAt(panel, "Easy", "EASY BOT", 40, 70, 175, 800, 130, Blue,
@@ -696,7 +696,9 @@ public sealed partial class DeckBuilderAppController
                 () => OpenPveDeckSelection(DuelBotDifficulty.Normal));
             ButtonAt(panel, "Hard", "HARD BOT", 40, 70, 495, 800, 130, Blue,
                 () => OpenPveDeckSelection(DuelBotDifficulty.Hard));
-            ButtonAt(panel, "Back", "BACK", 34, 190, 680, 560, 100, Navy, CloseModal);
+            ButtonAt(panel, "Learned", "LEARNED BOT", 40, 70, 655, 800, 130, Blue,
+                () => OpenPveDeckSelection(DuelBotDifficulty.Learned));
+            ButtonAt(panel, "Back", "BACK", 34, 190, 840, 560, 100, Navy, CloseModal);
         }
         OpenModalPanel(duelModePanel);
     }
@@ -707,7 +709,21 @@ public sealed partial class DeckBuilderAppController
         { SetMessage(error); return; }
         if (!PersistProfile()) return;
         if (duelOverlayPrefab == null) { SetMessage("PvE view is missing. Prepare the editable app UI in Edit Mode."); return; }
-        AppMatchLaunch.Prepare(profile, deck, byId, CurrentAvatar(), duelOverlayPrefab, difficulty, firstPlayer);
+        try
+        {
+            AppMatchLaunch.Prepare(profile, deck, byId, CurrentAvatar(), duelOverlayPrefab, difficulty, firstPlayer);
+        }
+        catch (System.IO.InvalidDataException exception) when (difficulty == DuelBotDifficulty.Learned)
+        {
+            SetMessage(exception.Message);
+            return;
+        }
+        catch (System.IO.IOException exception) when (difficulty == DuelBotDifficulty.Learned)
+        {
+            Debug.LogException(exception);
+            SetMessage("Could not load the Learned Bot model.");
+            return;
+        }
         SceneManager.LoadScene("SampleScene");
     }
 

@@ -19,6 +19,9 @@ internal sealed class LearnedPolicyEncoder
         + (fundamentals ? BoardContextSize : 0);
     internal int ActionSize => 4 + actionTypes.Length + 3 * entityWidth + 4 + (fundamentals ? FundamentalsActionSize : 0);
 
+    internal bool MatchesCardIds(IEnumerable<string> cardIds)
+        => new HashSet<string>(cardIds, StringComparer.Ordinal).SetEquals(vocabulary.Keys);
+
     internal LearnedPolicyEncoder(int schema, int globalCount, string[] cardIds, int[] zones, int[] actionTypes, int version)
     {
         this.schema = schema;

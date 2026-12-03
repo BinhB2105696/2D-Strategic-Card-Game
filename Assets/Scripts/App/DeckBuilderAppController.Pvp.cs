@@ -9,7 +9,7 @@ public sealed partial class DeckBuilderAppController
     private GameObject pvpPanel;
     private TMP_Text pvpCode, pvpStatus;
     private TMP_InputField pvpInput;
-    private Button pvpCreate, pvpJoin, pvpPing, pvpCopy, pvpLeave;
+    private Button pvpCreate, pvpJoin, pvpCopy;
 
     private void OpenPvpRoom()
     {
@@ -38,7 +38,7 @@ public sealed partial class DeckBuilderAppController
         if (pvpPanel == null)
         {
             RectTransform panel = Panel(modalLayer.transform, "PvpRoomPanel", Navy,
-                70, 330, 940, 1270).rectTransform;
+                70, 385, 940, 1155).rectTransform;
             pvpPanel = panel.gameObject;
             Label(panel, "Title", PvpRoomTitle, 48, Gold, 35, 35, 870, 85);
             Label(panel, "Scope", "CHOOSE DECKS, THEN PLAY FOR FIRST TURN", 26,
@@ -65,19 +65,16 @@ public sealed partial class DeckBuilderAppController
             pvpStatus = Label(panel, "Status", "", 29, White, 45, 790, 850, 150);
             pvpStatus.enableWordWrapping = true;
             pvpStatus.overflowMode = TextOverflowModes.Overflow;
-            pvpPing = ButtonAt(panel, "Ping", "SEND TEST SIGNAL", 31,
-                70, 960, 390, 90, Blue, () => pvpRoom.Ping());
             ButtonAt(panel, "History", "PVP HISTORY", 29,
-                480, 960, 390, 90, Blue, () => OpenPvpHistory(pvpPanel));
-            pvpLeave = ButtonAt(panel, "Leave", "LEAVE / CANCEL", 30,
-                70, 1075, 390, 90, Blue, () => pvpRoom.Leave());
-            ButtonAt(panel, "Back", "BACK", 30, 480, 1075, 390, 90, Blue, () =>
+                70, 960, 390, 90, Blue, () => OpenPvpHistory(pvpPanel));
+            Button back = ButtonAt(panel, "Back", "BACK", 30, 480, 960, 390, 90, Blue, () =>
             {
                 pvpRoom.Leave();
                 CloseModal();
             });
+            AppShellSkin.StyleDuelButton(back, destructive: true);
             Label(panel, "Hint", "Keep the host app open. Closing it ends the room.",
-                25, Cyan, 35, 1190, 870, 55);
+                25, Cyan, 35, 1075, 870, 55);
         }
         RefreshPvpRoom();
         OpenModalPanel(pvpPanel);
@@ -96,9 +93,7 @@ public sealed partial class DeckBuilderAppController
             ? (view != null && view.myReady ? "READY - WAITING" : "CHOOSE DECK") : "CREATE ROOM";
         pvpCreate.interactable = pvpRoom.CanOpen || (pvpDuel != null && pvpDuel.CanReady);
         pvpJoin.interactable = pvpInput.interactable = pvpRoom.CanOpen;
-        pvpPing.interactable = pvpRoom.CanPing;
         pvpCopy.interactable = !string.IsNullOrEmpty(pvpRoom.Code);
-        pvpLeave.interactable = !pvpRoom.CanOpen;
         if (pvpRoom.Connected && view != null && !view.started && view.opening?.round > 0)
         {
             RefreshOnlineOpening(view);

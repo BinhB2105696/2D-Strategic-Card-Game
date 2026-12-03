@@ -170,6 +170,10 @@ public sealed class DuelBoardReadOnlyDemo : MonoBehaviour
                 case DuelBotDifficulty.Normal:
                     selectedBot = new NormalBot();
                     break;
+                case DuelBotDifficulty.Learned:
+                    selectedBot = new LearnedBot(appMatch.learnedPolicy);
+                    autoPlayerBot = new LearnedBot(appMatch.learnedPolicy);
+                    break;
                 default:
                     selectedBot = new EasyBot();
                     break;
