@@ -1,0 +1,13 @@
+﻿{
+    "runDirectory":  "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_043651_04855992",
+    "sourceFingerprint":  "1fe796136f68b6da2b560057b3ce273a6789aba64e68ed148366e21ca8c02eaf",
+    "policySha256":  "2d652f4099d8e68e638e77e1558bcd18bb305ef194c3d9e5fef39f9c62c4acdc",
+    "configSha256":  "1384C78C11B7CD6D599B50AAC044324F4FAC1C178A2383FCF9732A1D6279C326",
+    "opponentSourceHashes":  {
+                                 "Assets/Scripts/Core/EasyBot.cs":  "3A694A194AA8538B27B121ED1F39F5F697EC8C1E629B9D010E29A2D65173D572",
+                                 "Assets/Scripts/Bots/NormalBot.cs":  "4D5C3468FAAF0CE5603505261987AB0E3034A43CFACF285CC066236F3037BA01",
+                                 "Assets/Scripts/Bots/HardBot.cs":  "760E1C1BEB4F104576512B89AE647557D1C730643F9047DCB1A7ABCFAC424FA1",
+                                 "Assets/Scripts/Bots/HardTacticalPolicy.cs":  "3E4C986895202399F2C6240BCD8F6B6145778EF343C7414E848FE0A6832C898D",
+                                 "Assets/Scripts/Bots/HardStrategicEvaluation.cs":  "4B313132FB0D5115CADA3DC789A533493F0238766C0F3CC34DF5EE2DBBC5736D"
+                             }
+}

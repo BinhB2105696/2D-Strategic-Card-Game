@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "completed",
+  "rulesVersion": 6,
+  "catalogVersion": 4,
+  "aiSchema": 3,
+  "evaluatedOnce": true,
+  "selectionCriterion": "minimum validation loss only; seed breaks exact ties",
+  "results": [
+    {
+      "dataset": "hard_only",
+      "seed": 20261119,
+      "checkpoint": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingRuns\\rules-v6-imitation_20261119_083127\\hard_only\\seed_20261119\\best.pt",
+      "datasetManifestSha256": "fb9518a0ef84f35fab774c3a1759ed6f072cf830f1835c2e477e8ad5e19ba9a7",
+      "metrics": {
+        "split": "test",
+        "checkpoint_epoch": 15,
+        "loss": 1.3492407139784062,
+        "top1": 0.5372670807453416,
+        "top3": 0.812888198757764,
+        "samples": 2576
+      }
+    },
+    {
+      "dataset": "mixed_hard_normal",
+      "seed": 20261119,
+      "checkpoint": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingRuns\\rules-v6-imitation_20261119_083127\\mixed_hard_normal\\seed_20261119\\best.pt",
+      "datasetManifestSha256": "90946424640b6930d136b8f2cd86db02a620c9d991bafe867c2a987240f7cc76",
+      "metrics": {
+        "split": "test",
+        "checkpoint_epoch": 13,
+        "loss": 1.1103528540079746,
+        "top1": 0.6332091746716331,
+        "top3": 0.8713977651440894,
+        "samples": 5101
+      }
+    },
+    {
+      "dataset": "normal_only",
+      "seed": 20261119,
+      "checkpoint": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingRuns\\rules-v6-imitation_20261119_083127\\normal_only\\seed_20261119\\best.pt",
+      "datasetManifestSha256": "1b41ae50680251b54f53be6ea884b4d5b936374d68a483b2c51b2fcb9af8cf1e",
+      "metrics": {
+        "split": "test",
+        "checkpoint_epoch": 14,
+        "loss": 0.8060948248192815,
+        "top1": 0.7267326732673267,
+        "top3": 0.9433663366336633,
+        "samples": 2525
+      }
+    }
+  ]
+}

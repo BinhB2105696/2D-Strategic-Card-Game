@@ -1,0 +1,55 @@
+{
+  "policy_sha256": "c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30",
+  "first_seed": 2026126301,
+  "seeds": 8,
+  "opponents": {
+    "Easy": {
+      "completed_pairs": 32,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 17,
+      "paired_seed_block_95": [
+        0.0,
+        0.0
+      ],
+      "battle_plan_wins": 17,
+      "changed_decisions": 15,
+      "games_with_changes": 8,
+      "wins_gained": 0,
+      "wins_lost": 0
+    },
+    "Normal": {
+      "completed_pairs": 32,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 11,
+      "paired_seed_block_95": [
+        0.0,
+        0.0
+      ],
+      "battle_plan_wins": 11,
+      "changed_decisions": 4,
+      "games_with_changes": 2,
+      "wins_gained": 0,
+      "wins_lost": 0
+    },
+    "Hard": {
+      "completed_pairs": 32,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 12,
+      "paired_seed_block_95": [
+        0.0,
+        0.0
+      ],
+      "battle_plan_wins": 12,
+      "changed_decisions": 5,
+      "games_with_changes": 4,
+      "wins_gained": 0,
+      "wins_lost": 0
+    }
+  },
+  "runs": {
+    "reference-01": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\battle-plan-v1\\reference-01\\raw\\attempt-01",
+    "plan-01": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\battle-plan-v1\\plan-01\\raw\\attempt-01",
+    "reference-02": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\battle-plan-v1\\reference-02\\raw\\attempt-01",
+    "plan-02": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\battle-plan-v1\\plan-02\\raw\\attempt-01"
+  }
+}

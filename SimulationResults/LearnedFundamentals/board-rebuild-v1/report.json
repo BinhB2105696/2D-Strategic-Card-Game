@@ -1,0 +1,108 @@
+{
+  "train_turns": 41,
+  "train_decisions": 305,
+  "held_out_seeds": [
+    2026112345,
+    2026112348,
+    2026112351,
+    2026112354,
+    2026112357,
+    2026112360
+  ],
+  "before": {
+    "rebuild": {
+      "turns": 22,
+      "decisions": 177,
+      "turn_average_top1": 0.45106459197368287,
+      "by_action": {
+        "SummonMonster": {
+          "samples": 50,
+          "hits": 17
+        },
+        "ResolveTriggeredEffect": {
+          "samples": 10,
+          "hits": 10
+        },
+        "AllocateEnergy": {
+          "samples": 25,
+          "hits": 10
+        },
+        "ActivateCard": {
+          "samples": 28,
+          "hits": 5
+        },
+        "ChangeBattlePosition": {
+          "samples": 7,
+          "hits": 5
+        },
+        "SetTrap": {
+          "samples": 12,
+          "hits": 8
+        },
+        "AdvancePhase": {
+          "samples": 22,
+          "hits": 15
+        },
+        "Attack": {
+          "samples": 23,
+          "hits": 11
+        }
+      }
+    },
+    "anchor": {
+      "loss": 0.9466292634606361,
+      "top1": 0.6591796875,
+      "top3": 0.8974609375,
+      "samples": 1024
+    }
+  },
+  "after": {
+    "rebuild": {
+      "turns": 22,
+      "decisions": 177,
+      "turn_average_top1": 0.42938185551821917,
+      "by_action": {
+        "SummonMonster": {
+          "samples": 50,
+          "hits": 16
+        },
+        "ResolveTriggeredEffect": {
+          "samples": 10,
+          "hits": 10
+        },
+        "AllocateEnergy": {
+          "samples": 25,
+          "hits": 7
+        },
+        "ActivateCard": {
+          "samples": 28,
+          "hits": 5
+        },
+        "ChangeBattlePosition": {
+          "samples": 7,
+          "hits": 5
+        },
+        "SetTrap": {
+          "samples": 12,
+          "hits": 7
+        },
+        "AdvancePhase": {
+          "samples": 22,
+          "hits": 15
+        },
+        "Attack": {
+          "samples": 23,
+          "hits": 11
+        }
+      }
+    },
+    "anchor": {
+      "loss": 0.9620440602302551,
+      "top1": 0.6484375,
+      "top3": 0.884765625,
+      "samples": 1024
+    }
+  },
+  "gain": -0.021682736455463703,
+  "passed": false
+}

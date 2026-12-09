@@ -1,0 +1,31 @@
+{
+    "stage":  "Smoke",
+    "matches":  8,
+    "runDirectory":  "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_110636_fa01f4c6",
+    "summary":  {
+                    "wins":  4,
+                    "losses":  4,
+                    "draws":  0,
+                    "winRate":  0.5,
+                    "winsByDeck":  [
+                                       2,
+                                       2
+                                   ],
+                    "gamesPerDeck":  4,
+                    "seedBlock95":  {
+
+                                    },
+                    "passesGate":  {
+
+                                   },
+                    "teacherSearches":  249,
+                    "hardSearches":  265,
+                    "teacherIterationsPerSearch":  191.07228915662651,
+                    "hardIterationsPerSearch":  94.773584905660371,
+                    "meanMatchSeconds":  45.448191262499996,
+                    "p95MatchSeconds":  98.2637001
+                },
+    "configSha256":  "86E31D4A058567EB9E3DC77753444EB5EBE4A8F26E4661949AACE77BEE1B0746",
+    "sourceFingerprint":  "8296e69c64a901e3ee71624cc052599584a9057cd17f19cdf02214d10908efca",
+    "catalogFingerprint":  "c0267e994f56220bd5a320da48c3b1afd4ae20804f4c82ac1a116185cb25c7b4"
+}

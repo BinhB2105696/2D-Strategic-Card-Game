@@ -1,0 +1,209 @@
+{
+  "coverage": {
+    "train": {
+      "one_hit_survival": 15,
+      "funded_offense": 10
+    },
+    "held_out": {
+      "one_hit_survival": 6,
+      "funded_offense": 9
+    },
+    "independent": {
+      "one_hit_survival": 18,
+      "funded_offense": 14
+    }
+  },
+  "trained": true,
+  "held_out_seeds": [
+    2026112345,
+    2026112350,
+    2026112353,
+    2026112357,
+    2026112360
+  ],
+  "passed": false,
+  "metrics": {
+    "train": {
+      "one_hit_survival": {
+        "All": {
+          "cases": 15,
+          "before": 7,
+          "after": 14,
+          "preferred_in_full_list_before": 2,
+          "preferred_in_full_list_after": 4,
+          "newly_selects_this_pair": 0
+        },
+        "Easy": {
+          "cases": 8,
+          "before": 2,
+          "after": 7,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 2,
+          "newly_selects_this_pair": 0
+        },
+        "Normal": {
+          "cases": 4,
+          "before": 3,
+          "after": 4,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 0,
+          "newly_selects_this_pair": 0
+        },
+        "Hard": {
+          "cases": 3,
+          "before": 2,
+          "after": 3,
+          "preferred_in_full_list_before": 2,
+          "preferred_in_full_list_after": 2,
+          "newly_selects_this_pair": 0
+        }
+      },
+      "funded_offense": {
+        "All": {
+          "cases": 10,
+          "before": 10,
+          "after": 10,
+          "preferred_in_full_list_before": 7,
+          "preferred_in_full_list_after": 7,
+          "newly_selects_this_pair": 0
+        },
+        "Easy": {
+          "cases": 5,
+          "before": 5,
+          "after": 5,
+          "preferred_in_full_list_before": 2,
+          "preferred_in_full_list_after": 2,
+          "newly_selects_this_pair": 0
+        },
+        "Normal": {
+          "cases": 3,
+          "before": 3,
+          "after": 3,
+          "preferred_in_full_list_before": 3,
+          "preferred_in_full_list_after": 3,
+          "newly_selects_this_pair": 0
+        },
+        "Hard": {
+          "cases": 2,
+          "before": 2,
+          "after": 2,
+          "preferred_in_full_list_before": 2,
+          "preferred_in_full_list_after": 2,
+          "newly_selects_this_pair": 0
+        }
+      }
+    },
+    "held_out": {
+      "one_hit_survival": {
+        "All": {
+          "cases": 6,
+          "before": 1,
+          "after": 4,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 1,
+          "newly_selects_this_pair": 1
+        },
+        "Easy": {
+          "cases": 3,
+          "before": 0,
+          "after": 2,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 1,
+          "newly_selects_this_pair": 1
+        },
+        "Normal": {
+          "cases": 2,
+          "before": 0,
+          "after": 1,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 0,
+          "newly_selects_this_pair": 0
+        },
+        "Hard": {
+          "cases": 1,
+          "before": 1,
+          "after": 1,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 0,
+          "newly_selects_this_pair": 0
+        }
+      },
+      "funded_offense": {
+        "All": {
+          "cases": 9,
+          "before": 6,
+          "after": 6,
+          "preferred_in_full_list_before": 1,
+          "preferred_in_full_list_after": 1,
+          "newly_selects_this_pair": 0
+        },
+        "Easy": {
+          "cases": 3,
+          "before": 2,
+          "after": 2,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 0,
+          "newly_selects_this_pair": 0
+        },
+        "Normal": {
+          "cases": 4,
+          "before": 3,
+          "after": 3,
+          "preferred_in_full_list_before": 1,
+          "preferred_in_full_list_after": 1,
+          "newly_selects_this_pair": 0
+        },
+        "Hard": {
+          "cases": 2,
+          "before": 1,
+          "after": 1,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 0,
+          "newly_selects_this_pair": 0
+        }
+      }
+    },
+    "independent": {
+      "one_hit_survival": {
+        "All": {
+          "cases": 18,
+          "before": 8,
+          "after": 15,
+          "preferred_in_full_list_before": 2,
+          "preferred_in_full_list_after": 3,
+          "newly_selects_this_pair": 1
+        },
+        "Normal": {
+          "cases": 18,
+          "before": 8,
+          "after": 15,
+          "preferred_in_full_list_before": 2,
+          "preferred_in_full_list_after": 3,
+          "newly_selects_this_pair": 1
+        }
+      },
+      "funded_offense": {
+        "All": {
+          "cases": 14,
+          "before": 14,
+          "after": 14,
+          "preferred_in_full_list_before": 7,
+          "preferred_in_full_list_after": 7,
+          "newly_selects_this_pair": 0
+        },
+        "Normal": {
+          "cases": 14,
+          "before": 14,
+          "after": 14,
+          "preferred_in_full_list_before": 7,
+          "preferred_in_full_list_after": 7,
+          "newly_selects_this_pair": 0
+        }
+      }
+    }
+  },
+  "anchor_top1": [
+    0.6591796875,
+    0.6435546875
+  ]
+}

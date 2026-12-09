@@ -1,0 +1,60 @@
+{
+  "scope": "12 H0-win/H1-loss matched trace pairs; no bot edits or new matches",
+  "mainFindings": [
+    {
+      "issue": "Main-to-Battle plan incomplete",
+      "evidenceSeeds": [
+        420002,
+        420021,
+        420047,
+        420057
+      ],
+      "code": "HardTacticalPolicy.Filter blocks ending only when a defensive posture must be corrected or a legal Attack already exists; legal Attacks are normally absent in Main."
+    },
+    {
+      "issue": "Local summon posture hard-filter misses joint plans",
+      "evidenceSeeds": [
+        420038,
+        420059
+      ],
+      "code": "ShouldDefend builds team from current board plus the one candidate, before additional summons/allocations this Main."
+    },
+    {
+      "issue": "Normal activation valuation and H1 action restrictions disagree",
+      "evidenceSeeds": [
+        420008
+      ],
+      "code": "Score starts from Normal.ScoreForSearch, with new adjustments only to summons/Defense changes; a temporary ATK buff can be valued while its intended attack is prohibited."
+    },
+    {
+      "issue": "Attack order changes response exposure",
+      "evidenceSeeds": [
+        420048
+      ],
+      "facts": "Guardian Shift blocks a different attack; H0 gets a KO/500 LP, H1 does not."
+    }
+  ],
+  "readyAttackersButSkipMain": {
+    "H0affectedGamesAmong12": 0,
+    "H1affectedGamesAmong12": 3,
+    "H1seeds": [
+      420002,
+      420008,
+      420021
+    ],
+    "caution": "Readiness flag alone does not establish a profitable attack against every board."
+  },
+  "recommendationOrder": [
+    "Correct Main/Battle preparation and temporary buff follow-through before tuning generic defense weights.",
+    "Evaluate a turn-level shared Energy budget and summon/tribute plan, rather than irreversible posture choices for each monster separately.",
+    "Preserve/verify attack-order tie behavior and then isolate heuristic groups with controlled tests."
+  ],
+  "unresolvedSeeds": [
+    420007,
+    420030,
+    420032,
+    420042,
+    420057
+  ],
+  "fullMatchCounterfactualsRun": false
+}

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "projectRoot": "D:\\Unity\\Projects\\2D-Strategic-Card-Game",
+  "learnedPolicyPath": "SimulationResults/TrainingRuns/rules-v6-imitation_20261119_083127/learned-policy-v1/learned-policy-v1.bin",
+  "firstSeed": 1011000000,
+  "seedCount": 10,
+  "warmupMatches": 0,
+  "maxTurns": 200,
+  "maxActions": 10000,
+  "maxMatchSeconds": 180,
+  "decisionWarningMs": 1000,
+  "detailedMatches": 360,
+  "matchups": [
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Easy",
+      "deck0": 0,
+      "deck1": 0,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Easy",
+      "deck0": 1,
+      "deck1": 1,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Easy",
+      "deck0": 2,
+      "deck1": 2,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Easy",
+      "deck0": 0,
+      "deck1": 1,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Easy",
+      "deck0": 1,
+      "deck1": 2,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Easy",
+      "deck0": 2,
+      "deck1": 0,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Normal",
+      "deck0": 0,
+      "deck1": 0,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Normal",
+      "deck0": 1,
+      "deck1": 1,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Normal",
+      "deck0": 2,
+      "deck1": 2,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Normal",
+      "deck0": 0,
+      "deck1": 1,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Normal",
+      "deck0": 1,
+      "deck1": 2,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Normal",
+      "deck0": 2,
+      "deck1": 0,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Learned",
+      "deck0": 0,
+      "deck1": 0,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Learned",
+      "deck0": 1,
+      "deck1": 1,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Learned",
+      "deck0": 2,
+      "deck1": 2,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Learned",
+      "deck0": 0,
+      "deck1": 1,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Learned",
+      "deck0": 1,
+      "deck1": 2,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Learned",
+      "deck0": 2,
+      "deck1": 0,
+      "swapBots": true
+    }
+  ],
+  "learnerExplorationSeed": 7500110
+}

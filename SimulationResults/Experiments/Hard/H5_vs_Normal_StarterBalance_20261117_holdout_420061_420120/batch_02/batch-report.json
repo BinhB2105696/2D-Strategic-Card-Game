@@ -1,0 +1,16 @@
+{
+    "label":  "H5-vs-Normal-Holdout",
+    "completed":  40,
+    "planned":  40,
+    "finished":  40,
+    "hardWins":  23,
+    "opponentWins":  17,
+    "easyWins":  0,
+    "normalWins":  17,
+    "draws":  0,
+    "truncated":  0,
+    "errors":  0,
+    "hardWinRateAllAttempts":  0.575,
+    "replayVerified":  false,
+    "trainingEligible":  false
+}

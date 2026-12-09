@@ -1,0 +1,32 @@
+{
+    "totals":  {
+                   "label":  "H3",
+                   "completed":  5,
+                   "planned":  5,
+                   "finished":  5,
+                   "hardWins":  3,
+                   "easyWins":  2,
+                   "draws":  0,
+                   "truncated":  0,
+                   "errors":  0,
+                   "hardWinRateAllAttempts":  0.6,
+                   "replayVerified":  false,
+                   "trainingEligible":  false
+               },
+    "batches":  [
+                    {
+                        "label":  "H3",
+                        "completed":  5,
+                        "planned":  5,
+                        "finished":  5,
+                        "hardWins":  3,
+                        "easyWins":  2,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "hardWinRateAllAttempts":  0.6,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    }
+                ]
+}

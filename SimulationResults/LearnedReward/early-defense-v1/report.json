@@ -1,0 +1,134 @@
+{
+  "baseline_sha256": "c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30",
+  "coverage": {
+    "train": {
+      "funded_offense": {
+        "pairs": 56,
+        "seeds": 18,
+        "decks": [
+          0,
+          1
+        ]
+      },
+      "opening_defense": {
+        "pairs": 9,
+        "seeds": 7,
+        "decks": [
+          0,
+          1
+        ]
+      },
+      "unfunded_defense": {
+        "pairs": 2,
+        "seeds": 2,
+        "decks": [
+          0,
+          1
+        ]
+      }
+    },
+    "held_out": {
+      "funded_offense": {
+        "pairs": 7,
+        "seeds": 4,
+        "decks": [
+          1
+        ]
+      },
+      "opening_defense": {
+        "pairs": 1,
+        "seeds": 1,
+        "decks": [
+          1
+        ]
+      },
+      "unfunded_defense": {
+        "pairs": 1,
+        "seeds": 1,
+        "decks": [
+          1
+        ]
+      }
+    }
+  },
+  "trained": false,
+  "passed": false,
+  "held_out": {
+    "funded_offense": {
+      "All": {
+        "cases": 7,
+        "before": 7,
+        "after": 7,
+        "preferred_in_full_list_before": 4,
+        "preferred_in_full_list_after": 4,
+        "newly_selects_this_pair": 0
+      },
+      "Normal": {
+        "cases": 2,
+        "before": 2,
+        "after": 2,
+        "preferred_in_full_list_before": 1,
+        "preferred_in_full_list_after": 1,
+        "newly_selects_this_pair": 0
+      },
+      "Easy": {
+        "cases": 4,
+        "before": 4,
+        "after": 4,
+        "preferred_in_full_list_before": 2,
+        "preferred_in_full_list_after": 2,
+        "newly_selects_this_pair": 0
+      },
+      "Hard": {
+        "cases": 1,
+        "before": 1,
+        "after": 1,
+        "preferred_in_full_list_before": 1,
+        "preferred_in_full_list_after": 1,
+        "newly_selects_this_pair": 0
+      }
+    },
+    "unfunded_defense": {
+      "All": {
+        "cases": 1,
+        "before": 0,
+        "after": 0,
+        "preferred_in_full_list_before": 0,
+        "preferred_in_full_list_after": 0,
+        "newly_selects_this_pair": 0
+      },
+      "Normal": {
+        "cases": 1,
+        "before": 0,
+        "after": 0,
+        "preferred_in_full_list_before": 0,
+        "preferred_in_full_list_after": 0,
+        "newly_selects_this_pair": 0
+      }
+    },
+    "opening_defense": {
+      "All": {
+        "cases": 1,
+        "before": 1,
+        "after": 1,
+        "preferred_in_full_list_before": 1,
+        "preferred_in_full_list_after": 1,
+        "newly_selects_this_pair": 0
+      },
+      "Easy": {
+        "cases": 1,
+        "before": 1,
+        "after": 1,
+        "preferred_in_full_list_before": 1,
+        "preferred_in_full_list_after": 1,
+        "newly_selects_this_pair": 0
+      }
+    }
+  },
+  "anchor": {
+    "cases": 1024,
+    "baseline_correct": 685,
+    "candidate_correct": 685,
+    "unchanged": 1024
+  }
+}

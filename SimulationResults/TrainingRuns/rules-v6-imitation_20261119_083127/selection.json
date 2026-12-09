@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "selected",
+  "rulesVersion": 6,
+  "catalogVersion": 4,
+  "aiSchema": 3,
+  "criterion": "minimum validation loss only; seed breaks exact ties",
+  "testEvaluated": false,
+  "metadataCorrection": "Training inherited a stale rules-v4 status label from baseline_train_config.json. Dataset hashes, feature specs, summary versions and checkpoints are rules-v6; weights were not changed.",
+  "selected": [
+    {
+      "dataset": "hard_only",
+      "seed": 20261119,
+      "bestEpoch": 15,
+      "validationLoss": 1.2096505653439051,
+      "validationTop1": 0.5715453802125919,
+      "validationTop3": 0.8438266557645135,
+      "run": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingRuns\\rules-v6-imitation_20261119_083127\\hard_only\\seed_20261119",
+      "checkpoint": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingRuns\\rules-v6-imitation_20261119_083127\\hard_only\\seed_20261119\\best.pt",
+      "datasetPath": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Datasets\\hard_normal_main_v2\\hard_only",
+      "datasetManifestSha256": "fb9518a0ef84f35fab774c3a1759ed6f072cf830f1835c2e477e8ad5e19ba9a7"
+    },
+    {
+      "dataset": "mixed_hard_normal",
+      "seed": 20261119,
+      "bestEpoch": 13,
+      "validationLoss": 1.0103583438566115,
+      "validationTop1": 0.6402413649604661,
+      "validationTop3": 0.8905534748231377,
+      "run": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingRuns\\rules-v6-imitation_20261119_083127\\mixed_hard_normal\\seed_20261119",
+      "checkpoint": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingRuns\\rules-v6-imitation_20261119_083127\\mixed_hard_normal\\seed_20261119\\best.pt",
+      "datasetPath": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Datasets\\hard_normal_main_v2\\mixed_hard_normal",
+      "datasetManifestSha256": "90946424640b6930d136b8f2cd86db02a620c9d991bafe867c2a987240f7cc76"
+    },
+    {
+      "dataset": "normal_only",
+      "seed": 20261119,
+      "bestEpoch": 14,
+      "validationLoss": 0.7569197038472709,
+      "validationTop1": 0.7245762711864406,
+      "validationTop3": 0.9483050847457627,
+      "run": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingRuns\\rules-v6-imitation_20261119_083127\\normal_only\\seed_20261119",
+      "checkpoint": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingRuns\\rules-v6-imitation_20261119_083127\\normal_only\\seed_20261119\\best.pt",
+      "datasetPath": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Datasets\\hard_normal_main_v2\\normal_only",
+      "datasetManifestSha256": "1b41ae50680251b54f53be6ea884b4d5b936374d68a483b2c51b2fcb9af8cf1e"
+    }
+  ]
+}

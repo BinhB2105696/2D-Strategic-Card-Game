@@ -1,0 +1,48 @@
+{
+  "algorithm": "ismcts-prototype-v5",
+  "purpose": "fresh development evaluation, not final thesis held-out test",
+  "seed": 410004,
+  "totalGames": 21,
+  "finished": 21,
+  "comparisons": {
+    "Hard-Normal": {
+      "wins": 1,
+      "games": 6,
+      "draws": 0,
+      "byDeck": {
+        "0": 1,
+        "1": 0,
+        "2": 0
+      }
+    },
+    "Hard-Easy": {
+      "wins": 4,
+      "games": 6,
+      "draws": 0,
+      "byDeck": {
+        "0": 1,
+        "1": 2,
+        "2": 1
+      }
+    },
+    "Normal-Easy": {
+      "wins": 6,
+      "games": 6,
+      "draws": 0,
+      "byDeck": {
+        "0": 2,
+        "1": 2,
+        "2": 2
+      }
+    }
+  },
+  "decisionP95Ms": 157.8553,
+  "decisionMaxMs": 275.6074,
+  "hardDecisions": 791,
+  "searched": 576,
+  "fallbacks": 48,
+  "changedBaseline": 159,
+  "totalSeconds": 89.2182745,
+  "traceMiB": 57.84524440765381,
+  "exeSha256": "814e641a88743a4adc5c3823c45f8bc168040ac97c8bc5ce6d270db6dfd42d51"
+}

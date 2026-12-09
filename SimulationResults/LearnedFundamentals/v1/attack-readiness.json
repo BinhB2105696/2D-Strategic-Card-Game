@@ -1,0 +1,678 @@
+{
+  "reward_v3": [
+    {
+      "model": "fundamentals",
+      "scenario": "equal_cost",
+      "opponent": "All",
+      "states": 35,
+      "prefers_readiness": 13,
+      "tie": 0,
+      "greedy_other": 8,
+      "played_other": 4,
+      "turn_had_attack": 19,
+      "matches": 16,
+      "seeds": 8,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "equal_cost",
+      "opponent": "Easy",
+      "states": 15,
+      "prefers_readiness": 5,
+      "tie": 0,
+      "greedy_other": 4,
+      "played_other": 1,
+      "turn_had_attack": 4,
+      "matches": 4,
+      "seeds": 4,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "equal_cost",
+      "opponent": "Hard",
+      "states": 14,
+      "prefers_readiness": 6,
+      "tie": 0,
+      "greedy_other": 3,
+      "played_other": 2,
+      "turn_had_attack": 10,
+      "matches": 7,
+      "seeds": 5,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "equal_cost",
+      "opponent": "Normal",
+      "states": 6,
+      "prefers_readiness": 2,
+      "tie": 0,
+      "greedy_other": 1,
+      "played_other": 1,
+      "turn_had_attack": 5,
+      "matches": 5,
+      "seeds": 4,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "observed_early_battle",
+      "opponent": "All",
+      "states": 15,
+      "prefers_readiness": 11,
+      "tie": 0,
+      "greedy_other": 4,
+      "played_other": 15,
+      "turn_had_attack": 0,
+      "matches": 14,
+      "seeds": 9,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "observed_early_battle",
+      "opponent": "Easy",
+      "states": 2,
+      "prefers_readiness": 1,
+      "tie": 0,
+      "greedy_other": 1,
+      "played_other": 2,
+      "turn_had_attack": 0,
+      "matches": 2,
+      "seeds": 2,
+      "decks": [
+        0
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "observed_early_battle",
+      "opponent": "Hard",
+      "states": 9,
+      "prefers_readiness": 7,
+      "tie": 0,
+      "greedy_other": 2,
+      "played_other": 9,
+      "turn_had_attack": 0,
+      "matches": 8,
+      "seeds": 8,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "observed_early_battle",
+      "opponent": "Normal",
+      "states": 4,
+      "prefers_readiness": 3,
+      "tie": 0,
+      "greedy_other": 1,
+      "played_other": 4,
+      "turn_had_attack": 0,
+      "matches": 4,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "equal_cost",
+      "opponent": "All",
+      "states": 35,
+      "prefers_readiness": 14,
+      "tie": 0,
+      "greedy_other": 6,
+      "played_other": 4,
+      "turn_had_attack": 19,
+      "matches": 16,
+      "seeds": 8,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "equal_cost",
+      "opponent": "Easy",
+      "states": 15,
+      "prefers_readiness": 5,
+      "tie": 0,
+      "greedy_other": 3,
+      "played_other": 1,
+      "turn_had_attack": 4,
+      "matches": 4,
+      "seeds": 4,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "equal_cost",
+      "opponent": "Hard",
+      "states": 14,
+      "prefers_readiness": 6,
+      "tie": 0,
+      "greedy_other": 3,
+      "played_other": 2,
+      "turn_had_attack": 10,
+      "matches": 7,
+      "seeds": 5,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "equal_cost",
+      "opponent": "Normal",
+      "states": 6,
+      "prefers_readiness": 3,
+      "tie": 0,
+      "greedy_other": 0,
+      "played_other": 1,
+      "turn_had_attack": 5,
+      "matches": 5,
+      "seeds": 4,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "observed_early_battle",
+      "opponent": "All",
+      "states": 15,
+      "prefers_readiness": 6,
+      "tie": 0,
+      "greedy_other": 9,
+      "played_other": 15,
+      "turn_had_attack": 0,
+      "matches": 14,
+      "seeds": 9,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "observed_early_battle",
+      "opponent": "Easy",
+      "states": 2,
+      "prefers_readiness": 0,
+      "tie": 0,
+      "greedy_other": 2,
+      "played_other": 2,
+      "turn_had_attack": 0,
+      "matches": 2,
+      "seeds": 2,
+      "decks": [
+        0
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "observed_early_battle",
+      "opponent": "Hard",
+      "states": 9,
+      "prefers_readiness": 4,
+      "tie": 0,
+      "greedy_other": 5,
+      "played_other": 9,
+      "turn_had_attack": 0,
+      "matches": 8,
+      "seeds": 8,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "observed_early_battle",
+      "opponent": "Normal",
+      "states": 4,
+      "prefers_readiness": 2,
+      "tie": 0,
+      "greedy_other": 2,
+      "played_other": 4,
+      "turn_had_attack": 0,
+      "matches": 4,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    }
+  ],
+  "fundamentals_validation_seeds": [
+    {
+      "model": "fundamentals",
+      "scenario": "equal_cost",
+      "opponent": "All",
+      "states": 13,
+      "prefers_readiness": 3,
+      "tie": 0,
+      "greedy_other": 4,
+      "played_other": 1,
+      "turn_had_attack": 7,
+      "matches": 5,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "equal_cost",
+      "opponent": "Easy",
+      "states": 8,
+      "prefers_readiness": 1,
+      "tie": 0,
+      "greedy_other": 2,
+      "played_other": 0,
+      "turn_had_attack": 4,
+      "matches": 3,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "equal_cost",
+      "opponent": "Hard",
+      "states": 3,
+      "prefers_readiness": 1,
+      "tie": 0,
+      "greedy_other": 2,
+      "played_other": 1,
+      "turn_had_attack": 1,
+      "matches": 1,
+      "seeds": 1,
+      "decks": [
+        0
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "equal_cost",
+      "opponent": "Normal",
+      "states": 2,
+      "prefers_readiness": 1,
+      "tie": 0,
+      "greedy_other": 0,
+      "played_other": 0,
+      "turn_had_attack": 2,
+      "matches": 1,
+      "seeds": 1,
+      "decks": [
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "observed_early_battle",
+      "opponent": "All",
+      "states": 5,
+      "prefers_readiness": 3,
+      "tie": 0,
+      "greedy_other": 2,
+      "played_other": 5,
+      "turn_had_attack": 0,
+      "matches": 5,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "observed_early_battle",
+      "opponent": "Easy",
+      "states": 1,
+      "prefers_readiness": 1,
+      "tie": 0,
+      "greedy_other": 0,
+      "played_other": 1,
+      "turn_had_attack": 0,
+      "matches": 1,
+      "seeds": 1,
+      "decks": [
+        0
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "observed_early_battle",
+      "opponent": "Hard",
+      "states": 3,
+      "prefers_readiness": 2,
+      "tie": 0,
+      "greedy_other": 1,
+      "played_other": 3,
+      "turn_had_attack": 0,
+      "matches": 3,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "observed_early_battle",
+      "opponent": "Normal",
+      "states": 1,
+      "prefers_readiness": 0,
+      "tie": 0,
+      "greedy_other": 1,
+      "played_other": 1,
+      "turn_had_attack": 0,
+      "matches": 1,
+      "seeds": 1,
+      "decks": [
+        0
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "equal_cost",
+      "opponent": "All",
+      "states": 13,
+      "prefers_readiness": 3,
+      "tie": 0,
+      "greedy_other": 4,
+      "played_other": 1,
+      "turn_had_attack": 7,
+      "matches": 5,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "equal_cost",
+      "opponent": "Easy",
+      "states": 8,
+      "prefers_readiness": 1,
+      "tie": 0,
+      "greedy_other": 2,
+      "played_other": 0,
+      "turn_had_attack": 4,
+      "matches": 3,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "equal_cost",
+      "opponent": "Hard",
+      "states": 3,
+      "prefers_readiness": 1,
+      "tie": 0,
+      "greedy_other": 2,
+      "played_other": 1,
+      "turn_had_attack": 1,
+      "matches": 1,
+      "seeds": 1,
+      "decks": [
+        0
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "equal_cost",
+      "opponent": "Normal",
+      "states": 2,
+      "prefers_readiness": 1,
+      "tie": 0,
+      "greedy_other": 0,
+      "played_other": 0,
+      "turn_had_attack": 2,
+      "matches": 1,
+      "seeds": 1,
+      "decks": [
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "observed_early_battle",
+      "opponent": "All",
+      "states": 5,
+      "prefers_readiness": 2,
+      "tie": 0,
+      "greedy_other": 3,
+      "played_other": 5,
+      "turn_had_attack": 0,
+      "matches": 5,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "observed_early_battle",
+      "opponent": "Easy",
+      "states": 1,
+      "prefers_readiness": 0,
+      "tie": 0,
+      "greedy_other": 1,
+      "played_other": 1,
+      "turn_had_attack": 0,
+      "matches": 1,
+      "seeds": 1,
+      "decks": [
+        0
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "observed_early_battle",
+      "opponent": "Hard",
+      "states": 3,
+      "prefers_readiness": 2,
+      "tie": 0,
+      "greedy_other": 1,
+      "played_other": 3,
+      "turn_had_attack": 0,
+      "matches": 3,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "observed_early_battle",
+      "opponent": "Normal",
+      "states": 1,
+      "prefers_readiness": 0,
+      "tie": 0,
+      "greedy_other": 1,
+      "played_other": 1,
+      "turn_had_attack": 0,
+      "matches": 1,
+      "seeds": 1,
+      "decks": [
+        0
+      ]
+    }
+  ],
+  "independent_rollouts": [
+    {
+      "model": "fundamentals",
+      "scenario": "equal_cost",
+      "opponent": "All",
+      "states": 31,
+      "prefers_readiness": 16,
+      "tie": 0,
+      "greedy_other": 6,
+      "played_other": 3,
+      "turn_had_attack": 19,
+      "matches": 21,
+      "seeds": 14,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "equal_cost",
+      "opponent": "Normal",
+      "states": 31,
+      "prefers_readiness": 16,
+      "tie": 0,
+      "greedy_other": 6,
+      "played_other": 3,
+      "turn_had_attack": 19,
+      "matches": 21,
+      "seeds": 14,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "observed_early_battle",
+      "opponent": "All",
+      "states": 3,
+      "prefers_readiness": 2,
+      "tie": 0,
+      "greedy_other": 1,
+      "played_other": 3,
+      "turn_had_attack": 0,
+      "matches": 3,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "fundamentals",
+      "scenario": "observed_early_battle",
+      "opponent": "Normal",
+      "states": 3,
+      "prefers_readiness": 2,
+      "tie": 0,
+      "greedy_other": 1,
+      "played_other": 3,
+      "turn_had_attack": 0,
+      "matches": 3,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "equal_cost",
+      "opponent": "All",
+      "states": 31,
+      "prefers_readiness": 16,
+      "tie": 0,
+      "greedy_other": 3,
+      "played_other": 3,
+      "turn_had_attack": 19,
+      "matches": 21,
+      "seeds": 14,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "equal_cost",
+      "opponent": "Normal",
+      "states": 31,
+      "prefers_readiness": 16,
+      "tie": 0,
+      "greedy_other": 3,
+      "played_other": 3,
+      "turn_had_attack": 19,
+      "matches": 21,
+      "seeds": 14,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "observed_early_battle",
+      "opponent": "All",
+      "states": 3,
+      "prefers_readiness": 0,
+      "tie": 0,
+      "greedy_other": 2,
+      "played_other": 3,
+      "turn_had_attack": 0,
+      "matches": 3,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    },
+    {
+      "model": "reward_v1",
+      "scenario": "observed_early_battle",
+      "opponent": "Normal",
+      "states": 3,
+      "prefers_readiness": 0,
+      "tie": 0,
+      "greedy_other": 2,
+      "played_other": 3,
+      "turn_had_attack": 0,
+      "matches": 3,
+      "seeds": 3,
+      "decks": [
+        0,
+        1
+      ]
+    }
+  ]
+}

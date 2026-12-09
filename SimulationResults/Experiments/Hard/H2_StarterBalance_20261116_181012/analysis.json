@@ -1,0 +1,488 @@
+{
+  "label": "H2",
+  "purpose": "reused-development-seed comparison; not final held-out evaluation",
+  "totals": {
+    "matches": 120,
+    "wins": 101,
+    "losses": 19,
+    "draws": 0,
+    "truncated": 0,
+    "errors": 0,
+    "winRate": 0.8416666666666667,
+    "meanTurns": 12.275,
+    "matchSeconds": 712.4081706000001
+  },
+  "byBatch": {
+    "1": {
+      "matches": 40,
+      "wins": 35,
+      "losses": 5,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "winRate": 0.875,
+      "meanTurns": 12.425,
+      "matchSeconds": 252.6178713
+    },
+    "2": {
+      "matches": 40,
+      "wins": 32,
+      "losses": 8,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "winRate": 0.8,
+      "meanTurns": 11.7,
+      "matchSeconds": 221.02634270000001
+    },
+    "3": {
+      "matches": 40,
+      "wins": 34,
+      "losses": 6,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "winRate": 0.85,
+      "meanTurns": 12.7,
+      "matchSeconds": 238.7639566
+    }
+  },
+  "byHardSeat": {
+    "0": {
+      "matches": 60,
+      "wins": 50,
+      "losses": 10,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "winRate": 0.8333333333333334,
+      "meanTurns": 13.066666666666666,
+      "matchSeconds": 373.065627
+    },
+    "1": {
+      "matches": 60,
+      "wins": 51,
+      "losses": 9,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "winRate": 0.85,
+      "meanTurns": 11.483333333333333,
+      "matchSeconds": 339.3425436
+    }
+  },
+  "byHardStarts": {
+    "0": {
+      "matches": 60,
+      "wins": 51,
+      "losses": 9,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "winRate": 0.85,
+      "meanTurns": 12.083333333333334,
+      "matchSeconds": 347.6936268
+    },
+    "1": {
+      "matches": 60,
+      "wins": 50,
+      "losses": 10,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "winRate": 0.8333333333333334,
+      "meanTurns": 12.466666666666667,
+      "matchSeconds": 364.7145438
+    }
+  },
+  "timingMs": {
+    "decisions": 6343,
+    "mean": 84.64779150244364,
+    "median": 83.1805,
+    "p95": 214.7559,
+    "max": 600.0322
+  },
+  "depth": {
+    "allDecisionHistogram": {
+      "3": 749,
+      "4": 781,
+      "5": 940,
+      "0": 1597,
+      "6": 1987,
+      "1": 84,
+      "2": 205
+    },
+    "searchedDecisionHistogram": {
+      "3": 749,
+      "4": 781,
+      "5": 940,
+      "6": 1987,
+      "1": 84,
+      "2": 205
+    },
+    "searchedDecisions": 4746,
+    "meanPeakTreeDepthSearched": 4.738095238095238,
+    "rolloutActionsPerSearchedDecisionMean": 1008.2077538980194,
+    "semantics": "Peak interactive tree depth per decision. Rollout actions are summed over trials, not a single depth; not comparable directly with Normal attack-forecast depth.",
+    "fractionSearchedDecisionsReachingCap": 0.4186683522966709
+  },
+  "fallbackReasons": {
+    "response-or-trigger-root": 349
+  },
+  "behaviorFlags": {
+    "endBattleWithLegalAttack": 10,
+    "temporaryBuffWithoutFollowingAttack": 5,
+    "temporaryBuffThenTributeWithoutAttack": 1,
+    "allocationAboveRequirement": 0,
+    "allocateThenTributeWithoutAttack": 0,
+    "skipMainWithReadyAttacker": 0
+  },
+  "postures": {
+    "summonedDefense": 365,
+    "turn1Summons": 182,
+    "turn1AttackSummons": 0,
+    "insufficientEnergySummons": 102,
+    "insufficientEnergyAttackSummons": 0,
+    "changedToAttack": 229,
+    "summonedAttack": 472,
+    "changedToDefense": 44
+  },
+  "H0vsH2": {
+    "counts": {
+      "bothWin": 94,
+      "neitherWin": 14,
+      "lossToWin": 7,
+      "winToLoss": 5
+    },
+    "changedMatches": [
+      {
+        "seed": 420005,
+        "leg": 0,
+        "change": "lossToWin",
+        "previousTurns": 11,
+        "H2turns": 12
+      },
+      {
+        "seed": 420011,
+        "leg": 1,
+        "change": "lossToWin",
+        "previousTurns": 13,
+        "H2turns": 20
+      },
+      {
+        "seed": 420026,
+        "leg": 0,
+        "change": "lossToWin",
+        "previousTurns": 22,
+        "H2turns": 21
+      },
+      {
+        "seed": 420033,
+        "leg": 1,
+        "change": "winToLoss",
+        "previousTurns": 11,
+        "H2turns": 18
+      },
+      {
+        "seed": 420037,
+        "leg": 0,
+        "change": "lossToWin",
+        "previousTurns": 22,
+        "H2turns": 21
+      },
+      {
+        "seed": 420038,
+        "leg": 1,
+        "change": "winToLoss",
+        "previousTurns": 26,
+        "H2turns": 17
+      },
+      {
+        "seed": 420045,
+        "leg": 1,
+        "change": "lossToWin",
+        "previousTurns": 18,
+        "H2turns": 11
+      },
+      {
+        "seed": 420048,
+        "leg": 1,
+        "change": "winToLoss",
+        "previousTurns": 15,
+        "H2turns": 14
+      },
+      {
+        "seed": 420050,
+        "leg": 1,
+        "change": "lossToWin",
+        "previousTurns": 45,
+        "H2turns": 12
+      },
+      {
+        "seed": 420057,
+        "leg": 0,
+        "change": "winToLoss",
+        "previousTurns": 16,
+        "H2turns": 13
+      },
+      {
+        "seed": 420059,
+        "leg": 1,
+        "change": "winToLoss",
+        "previousTurns": 20,
+        "H2turns": 11
+      },
+      {
+        "seed": 420060,
+        "leg": 0,
+        "change": "lossToWin",
+        "previousTurns": 19,
+        "H2turns": 18
+      }
+    ]
+  },
+  "H1vsH2": {
+    "counts": {
+      "bothWin": 88,
+      "lossToWin": 13,
+      "neitherWin": 18,
+      "winToLoss": 1
+    },
+    "changedMatches": [
+      {
+        "seed": 420002,
+        "leg": 0,
+        "change": "lossToWin",
+        "previousTurns": 24,
+        "H2turns": 15
+      },
+      {
+        "seed": 420005,
+        "leg": 0,
+        "change": "lossToWin",
+        "previousTurns": 13,
+        "H2turns": 12
+      },
+      {
+        "seed": 420007,
+        "leg": 1,
+        "change": "lossToWin",
+        "previousTurns": 17,
+        "H2turns": 12
+      },
+      {
+        "seed": 420008,
+        "leg": 0,
+        "change": "lossToWin",
+        "previousTurns": 28,
+        "H2turns": 13
+      },
+      {
+        "seed": 420011,
+        "leg": 1,
+        "change": "lossToWin",
+        "previousTurns": 15,
+        "H2turns": 20
+      },
+      {
+        "seed": 420021,
+        "leg": 1,
+        "change": "lossToWin",
+        "previousTurns": 21,
+        "H2turns": 10
+      },
+      {
+        "seed": 420026,
+        "leg": 0,
+        "change": "lossToWin",
+        "previousTurns": 26,
+        "H2turns": 21
+      },
+      {
+        "seed": 420030,
+        "leg": 0,
+        "change": "lossToWin",
+        "previousTurns": 17,
+        "H2turns": 18
+      },
+      {
+        "seed": 420032,
+        "leg": 1,
+        "change": "lossToWin",
+        "previousTurns": 35,
+        "H2turns": 10
+      },
+      {
+        "seed": 420033,
+        "leg": 1,
+        "change": "winToLoss",
+        "previousTurns": 13,
+        "H2turns": 18
+      },
+      {
+        "seed": 420037,
+        "leg": 0,
+        "change": "lossToWin",
+        "previousTurns": 22,
+        "H2turns": 21
+      },
+      {
+        "seed": 420042,
+        "leg": 0,
+        "change": "lossToWin",
+        "previousTurns": 14,
+        "H2turns": 27
+      },
+      {
+        "seed": 420047,
+        "leg": 1,
+        "change": "lossToWin",
+        "previousTurns": 15,
+        "H2turns": 12
+      },
+      {
+        "seed": 420060,
+        "leg": 0,
+        "change": "lossToWin",
+        "previousTurns": 19,
+        "H2turns": 18
+      }
+    ]
+  },
+  "H1RegressionsRecovered": [
+    {
+      "seed": 420002,
+      "leg": 0,
+      "H2win": true
+    },
+    {
+      "seed": 420007,
+      "leg": 1,
+      "H2win": true
+    },
+    {
+      "seed": 420008,
+      "leg": 0,
+      "H2win": true
+    },
+    {
+      "seed": 420021,
+      "leg": 1,
+      "H2win": true
+    },
+    {
+      "seed": 420030,
+      "leg": 0,
+      "H2win": true
+    },
+    {
+      "seed": 420032,
+      "leg": 1,
+      "H2win": true
+    },
+    {
+      "seed": 420038,
+      "leg": 1,
+      "H2win": false
+    },
+    {
+      "seed": 420042,
+      "leg": 0,
+      "H2win": true
+    },
+    {
+      "seed": 420047,
+      "leg": 1,
+      "H2win": true
+    },
+    {
+      "seed": 420048,
+      "leg": 1,
+      "H2win": false
+    },
+    {
+      "seed": 420057,
+      "leg": 0,
+      "H2win": false
+    },
+    {
+      "seed": 420059,
+      "leg": 1,
+      "H2win": false
+    }
+  ],
+  "selectedActionChecks": 12335,
+  "payloadHashesVerified": true,
+  "completionMarkersVerified": 120,
+  "replayVerified": false,
+  "trainingEligible": false,
+  "currentNonHardSourceChanges": [],
+  "diskMiB": 227.2136459350586,
+  "initialStateAudit": "initial-state-audit.json",
+  "pairedInitialConditionsMatched": 120,
+  "remainingH0Regressions": [
+    {
+      "seed": 420033,
+      "leg": 1,
+      "change": "winToLoss",
+      "previousTurns": 11,
+      "H2turns": 18
+    },
+    {
+      "seed": 420038,
+      "leg": 1,
+      "change": "winToLoss",
+      "previousTurns": 26,
+      "H2turns": 17
+    },
+    {
+      "seed": 420048,
+      "leg": 1,
+      "change": "winToLoss",
+      "previousTurns": 15,
+      "H2turns": 14
+    },
+    {
+      "seed": 420057,
+      "leg": 0,
+      "change": "winToLoss",
+      "previousTurns": 16,
+      "H2turns": 13
+    },
+    {
+      "seed": 420059,
+      "leg": 1,
+      "change": "winToLoss",
+      "previousTurns": 20,
+      "H2turns": 11
+    }
+  ],
+  "remainingBuffCaseOutcomes": [
+    {
+      "matchId": "s420024_leg1",
+      "HardWon": true
+    },
+    {
+      "matchId": "s420025_leg1",
+      "HardWon": true
+    },
+    {
+      "matchId": "s420032_leg1",
+      "HardWon": true
+    },
+    {
+      "matchId": "s420046_leg1",
+      "HardWon": true
+    },
+    {
+      "matchId": "s420051_leg0",
+      "HardWon": true
+    }
+  ],
+  "limitations": [
+    "Reused development seeds; 2 additional wins vs H0 do not establish generalization or statistical superiority.",
+    "Pure-graph initial-state equivalence was externally audited; raw state hashes embed assembly names.",
+    "Behavior flags are candidates for inspection, not causal explanations of complete match outcomes.",
+    "These results only cover Hard vs Easy on Starter Balance v4; Normal and unseen decks/seeds are not evaluated here."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "round": 1,
+  "parent": null,
+  "batches": {
+    "collect-1-1": {
+      "matches": 360,
+      "raw_directory": "SimulationResults/Runs/rules-v6/catalog-v4/ai-v3/20261121_051746_baff5613"
+    },
+    "collect-1-2": {
+      "matches": 360,
+      "raw_directory": "SimulationResults/Runs/rules-v6/catalog-v4/ai-v3/20261121_053548_b32f973f"
+    },
+    "collect-1-3": {
+      "matches": 360,
+      "raw_directory": "SimulationResults/Runs/rules-v6/catalog-v4/ai-v3/20261121_054135_471b107d"
+    },
+    "collect-1-4": {
+      "matches": 360,
+      "raw_directory": "SimulationResults/Runs/rules-v6/catalog-v4/ai-v3/20261121_055358_d2230cfd"
+    },
+    "collect-1-5": {
+      "matches": 360,
+      "raw_directory": "SimulationResults/Runs/rules-v6/catalog-v4/ai-v3/20261121_055946_99e82adc"
+    },
+    "collect-2-1": {
+      "matches": 360,
+      "raw_directory": "SimulationResults/Runs/rules-v6/catalog-v4/ai-v3/20261121_061134_c3a2f4c2"
+    },
+    "collect-2-2": {
+      "matches": 360,
+      "raw_directory": "SimulationResults/Runs/rules-v6/catalog-v4/ai-v3/20261121_061812_aa0e349b"
+    },
+    "collect-2-3": {
+      "matches": 360,
+      "raw_directory": "SimulationResults/Runs/rules-v6/catalog-v4/ai-v3/20261121_062855_792701eb"
+    },
+    "collect-2-4": {
+      "matches": 360,
+      "raw_directory": "SimulationResults/Runs/rules-v6/catalog-v4/ai-v3/20261121_063627_a1b57e6f"
+    },
+    "collect-2-5": {
+      "matches": 360,
+      "raw_directory": "SimulationResults/Runs/rules-v6/catalog-v4/ai-v3/20261121_064652_f762ed9e"
+    },
+    "collect-hard": {
+      "matches": 48,
+      "raw_directory": "SimulationResults/Runs/rules-v6/catalog-v4/ai-v3/20261121_051746_2390f925"
+    },
+    "eval-dmc": {
+      "matches": 180,
+      "raw_directory": "SimulationResults/Runs/rules-v6/catalog-v4/ai-v3/20261121_072428_435010c3"
+    },
+    "eval-reward-v1": {
+      "matches": 180,
+      "raw_directory": "SimulationResults/Runs/rules-v6/catalog-v4/ai-v3/20261121_070848_6e3a1350"
+    }
+  },
+  "compact_buffers": [
+    "collect-1-1/choices.npz",
+    "collect-1-2/choices.npz",
+    "collect-1-3/choices.npz",
+    "collect-1-4/choices.npz",
+    "collect-1-5/choices.npz",
+    "collect-2-1/choices.npz",
+    "collect-2-2/choices.npz",
+    "collect-2-3/choices.npz",
+    "collect-2-4/choices.npz",
+    "collect-2-5/choices.npz",
+    "collect-hard/choices.npz"
+  ],
+  "checkpoints_and_reports": [
+    "comparison.json",
+    "candidate/training.json",
+    "candidate/export.json",
+    "candidate/best.pt",
+    "candidate/learned-policy-v1.bin",
+    "eval-dmc/pairs.json",
+    "eval-reward-v1/pairs.json"
+  ]
+}

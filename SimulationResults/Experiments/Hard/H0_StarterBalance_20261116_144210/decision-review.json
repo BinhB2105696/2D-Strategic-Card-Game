@@ -1,0 +1,3215 @@
+{
+  "counts": {
+    "allocation_above_attack_requirement": {
+      "win": 83,
+      "loss": 28
+    },
+    "end_battle_with_legal_attack": {
+      "win": 11,
+      "loss": 2
+    },
+    "allocate_then_tribute_without_attack": {
+      "win": 6,
+      "loss": 2
+    },
+    "leave_main_empty_with_legal_summon": {
+      "loss": 1
+    },
+    "temporary_atk_buff_then_tribute_without_attack": {
+      "win": 1
+    }
+  },
+  "examples": {
+    "allocation_above_attack_requirement": [
+      {
+        "seed": 420001,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 55,
+        "turn": 5,
+        "action": {
+          "amount": 2,
+          "player": 0,
+          "position": "None",
+          "source": 7,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "siegebreaker",
+          "before": 2,
+          "required": 2,
+          "available": 5
+        }
+      },
+      {
+        "seed": 420001,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 101,
+        "turn": 8,
+        "action": {
+          "amount": 1,
+          "player": 1,
+          "position": "None",
+          "source": 34,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "bloodfang_raider",
+          "before": 1,
+          "required": 1,
+          "available": 2
+        }
+      },
+      {
+        "seed": 420003,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 142,
+        "turn": 13,
+        "action": {
+          "amount": 1,
+          "player": 1,
+          "position": "None",
+          "source": 37,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "siegebreaker",
+          "before": 2,
+          "required": 2,
+          "available": 4
+        }
+      },
+      {
+        "seed": 420004,
+        "leg": 0,
+        "outcome": "loss",
+        "sequence": 159,
+        "turn": 15,
+        "action": {
+          "amount": 4,
+          "player": 0,
+          "position": "None",
+          "source": 16,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "thorn_bastion",
+          "before": 1,
+          "required": 2,
+          "available": 4
+        }
+      },
+      {
+        "seed": 420004,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 64,
+        "turn": 6,
+        "action": {
+          "amount": 1,
+          "player": 1,
+          "position": "None",
+          "source": 34,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "bloodfang_raider",
+          "before": 1,
+          "required": 1,
+          "available": 3
+        }
+      },
+      {
+        "seed": 420006,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 92,
+        "turn": 8,
+        "action": {
+          "amount": 2,
+          "player": 0,
+          "position": "None",
+          "source": 9,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "arcane_archivist",
+          "before": 0,
+          "required": 1,
+          "available": 4
+        }
+      },
+      {
+        "seed": 420007,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 31,
+        "turn": 3,
+        "action": {
+          "amount": 1,
+          "player": 0,
+          "position": "None",
+          "source": 11,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "sample_stone_guardian",
+          "before": 1,
+          "required": 1,
+          "available": 4
+        }
+      },
+      {
+        "seed": 420007,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 32,
+        "turn": 3,
+        "action": {
+          "amount": 1,
+          "player": 0,
+          "position": "None",
+          "source": 11,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "sample_stone_guardian",
+          "before": 2,
+          "required": 1,
+          "available": 3
+        }
+      },
+      {
+        "seed": 420007,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 114,
+        "turn": 9,
+        "action": {
+          "amount": 3,
+          "player": 0,
+          "position": "None",
+          "source": 11,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "sample_stone_guardian",
+          "before": 3,
+          "required": 1,
+          "available": 5
+        }
+      },
+      {
+        "seed": 420007,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 115,
+        "turn": 9,
+        "action": {
+          "amount": 1,
+          "player": 0,
+          "position": "None",
+          "source": 11,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "sample_stone_guardian",
+          "before": 6,
+          "required": 1,
+          "available": 2
+        }
+      },
+      {
+        "seed": 420007,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 44,
+        "turn": 4,
+        "action": {
+          "amount": 1,
+          "player": 1,
+          "position": "None",
+          "source": 40,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "sample_sky_sage",
+          "before": 2,
+          "required": 2,
+          "available": 3
+        }
+      },
+      {
+        "seed": 420008,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 37,
+        "turn": 4,
+        "action": {
+          "amount": 1,
+          "player": 1,
+          "position": "None",
+          "source": 33,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "bloodfang_raider",
+          "before": 1,
+          "required": 1,
+          "available": 5
+        }
+      },
+      {
+        "seed": 420008,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 38,
+        "turn": 4,
+        "action": {
+          "amount": 1,
+          "player": 1,
+          "position": "None",
+          "source": 33,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "bloodfang_raider",
+          "before": 2,
+          "required": 1,
+          "available": 4
+        }
+      },
+      {
+        "seed": 420010,
+        "leg": 1,
+        "outcome": "loss",
+        "sequence": 26,
+        "turn": 3,
+        "action": {
+          "amount": 5,
+          "player": 1,
+          "position": "None",
+          "source": 45,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "sample_tide_sprite",
+          "before": 0,
+          "required": 1,
+          "available": 5
+        }
+      },
+      {
+        "seed": 420010,
+        "leg": 1,
+        "outcome": "loss",
+        "sequence": 64,
+        "turn": 7,
+        "action": {
+          "amount": 1,
+          "player": 1,
+          "position": "None",
+          "source": 35,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "battle_herald",
+          "before": 1,
+          "required": 1,
+          "available": 5
+        }
+      },
+      {
+        "seed": 420011,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 86,
+        "turn": 7,
+        "action": {
+          "amount": 2,
+          "player": 0,
+          "position": "None",
+          "source": 4,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "bloodfang_raider",
+          "before": 1,
+          "required": 1,
+          "available": 5
+        }
+      },
+      {
+        "seed": 420013,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 100,
+        "turn": 9,
+        "action": {
+          "amount": 1,
+          "player": 0,
+          "position": "None",
+          "source": 3,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "bloodfang_raider",
+          "before": 1,
+          "required": 1,
+          "available": 5
+        }
+      },
+      {
+        "seed": 420013,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 128,
+        "turn": 11,
+        "action": {
+          "amount": 1,
+          "player": 0,
+          "position": "None",
+          "source": 10,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "sample_sky_sage",
+          "before": 3,
+          "required": 2,
+          "available": 4
+        }
+      },
+      {
+        "seed": 420013,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 76,
+        "turn": 6,
+        "action": {
+          "amount": 1,
+          "player": 1,
+          "position": "None",
+          "source": 37,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "siegebreaker",
+          "before": 2,
+          "required": 2,
+          "available": 4
+        }
+      },
+      {
+        "seed": 420013,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 101,
+        "turn": 8,
+        "action": {
+          "amount": 4,
+          "player": 1,
+          "position": "None",
+          "source": 36,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "logistics_squire",
+          "before": 1,
+          "required": 1,
+          "available": 5
+        }
+      },
+      {
+        "seed": 420015,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 31,
+        "turn": 3,
+        "action": {
+          "amount": 2,
+          "player": 1,
+          "position": "None",
+          "source": 33,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "bloodfang_raider",
+          "before": 0,
+          "required": 1,
+          "available": 4
+        }
+      },
+      {
+        "seed": 420015,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 55,
+        "turn": 5,
+        "action": {
+          "amount": 2,
+          "player": 1,
+          "position": "None",
+          "source": 37,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "siegebreaker",
+          "before": 2,
+          "required": 2,
+          "available": 3
+        }
+      },
+      {
+        "seed": 420016,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 65,
+        "turn": 5,
+        "action": {
+          "amount": 1,
+          "player": 0,
+          "position": "None",
+          "source": 3,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "bloodfang_raider",
+          "before": 1,
+          "required": 1,
+          "available": 2
+        }
+      },
+      {
+        "seed": 420017,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 84,
+        "turn": 7,
+        "action": {
+          "amount": 2,
+          "player": 1,
+          "position": "None",
+          "source": 34,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "bloodfang_raider",
+          "before": 0,
+          "required": 1,
+          "available": 2
+        }
+      },
+      {
+        "seed": 420018,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 41,
+        "turn": 4,
+        "action": {
+          "amount": 1,
+          "player": 0,
+          "position": "None",
+          "source": 7,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "siegebreaker",
+          "before": 2,
+          "required": 2,
+          "available": 3
+        }
+      },
+      {
+        "seed": 420018,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 66,
+        "turn": 6,
+        "action": {
+          "amount": 1,
+          "player": 0,
+          "position": "None",
+          "source": 7,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "siegebreaker",
+          "before": 3,
+          "required": 2,
+          "available": 3
+        }
+      },
+      {
+        "seed": 420019,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 32,
+        "turn": 3,
+        "action": {
+          "amount": 1,
+          "player": 0,
+          "position": "None",
+          "source": 13,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "bastion_keeper",
+          "before": 1,
+          "required": 1,
+          "available": 4
+        }
+      },
+      {
+        "seed": 420020,
+        "leg": 1,
+        "outcome": "loss",
+        "sequence": 70,
+        "turn": 7,
+        "action": {
+          "amount": 2,
+          "player": 1,
+          "position": "None",
+          "source": 47,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "aegis_sentinel",
+          "before": 2,
+          "required": 2,
+          "available": 5
+        }
+      },
+      {
+        "seed": 420020,
+        "leg": 1,
+        "outcome": "loss",
+        "sequence": 169,
+        "turn": 15,
+        "action": {
+          "amount": 3,
+          "player": 1,
+          "position": "None",
+          "source": 43,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "bastion_keeper",
+          "before": 0,
+          "required": 1,
+          "available": 4
+        }
+      },
+      {
+        "seed": 420021,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 88,
+        "turn": 8,
+        "action": {
+          "amount": 4,
+          "player": 1,
+          "position": "None",
+          "source": 37,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "card": "siegebreaker",
+          "before": 0,
+          "required": 2,
+          "available": 5
+        }
+      }
+    ],
+    "end_battle_with_legal_attack": [
+      {
+        "seed": 420005,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 98,
+        "turn": 7,
+        "action": {
+          "amount": 0,
+          "player": 1,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "EnterEndPhase",
+          "zone": -1
+        },
+        "detail": {
+          "attackOptions": 1
+        }
+      },
+      {
+        "seed": 420008,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 86,
+        "turn": 8,
+        "action": {
+          "amount": 0,
+          "player": 1,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "EnterEndPhase",
+          "zone": -1
+        },
+        "detail": {
+          "attackOptions": 2
+        }
+      },
+      {
+        "seed": 420013,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 84,
+        "turn": 6,
+        "action": {
+          "amount": 0,
+          "player": 1,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "EnterEndPhase",
+          "zone": -1
+        },
+        "detail": {
+          "attackOptions": 1
+        }
+      },
+      {
+        "seed": 420015,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 38,
+        "turn": 3,
+        "action": {
+          "amount": 0,
+          "player": 1,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "EnterEndPhase",
+          "zone": -1
+        },
+        "detail": {
+          "attackOptions": 1
+        }
+      },
+      {
+        "seed": 420018,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 57,
+        "turn": 5,
+        "action": {
+          "amount": 0,
+          "player": 1,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "EnterEndPhase",
+          "zone": -1
+        },
+        "detail": {
+          "attackOptions": 2
+        }
+      },
+      {
+        "seed": 420021,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 63,
+        "turn": 5,
+        "action": {
+          "amount": 0,
+          "player": 0,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "EnterEndPhase",
+          "zone": -1
+        },
+        "detail": {
+          "attackOptions": 1
+        }
+      },
+      {
+        "seed": 420022,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 38,
+        "turn": 3,
+        "action": {
+          "amount": 0,
+          "player": 0,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "EnterEndPhase",
+          "zone": -1
+        },
+        "detail": {
+          "attackOptions": 2
+        }
+      },
+      {
+        "seed": 420035,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 191,
+        "turn": 13,
+        "action": {
+          "amount": 0,
+          "player": 0,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "EnterEndPhase",
+          "zone": -1
+        },
+        "detail": {
+          "attackOptions": 1
+        }
+      },
+      {
+        "seed": 420047,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 37,
+        "turn": 3,
+        "action": {
+          "amount": 0,
+          "player": 0,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "EnterEndPhase",
+          "zone": -1
+        },
+        "detail": {
+          "attackOptions": 2
+        }
+      },
+      {
+        "seed": 420049,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 112,
+        "turn": 9,
+        "action": {
+          "amount": 0,
+          "player": 0,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "EnterEndPhase",
+          "zone": -1
+        },
+        "detail": {
+          "attackOptions": 1
+        }
+      },
+      {
+        "seed": 420050,
+        "leg": 1,
+        "outcome": "loss",
+        "sequence": 112,
+        "turn": 10,
+        "action": {
+          "amount": 0,
+          "player": 1,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "EnterEndPhase",
+          "zone": -1
+        },
+        "detail": {
+          "attackOptions": 1
+        }
+      },
+      {
+        "seed": 420057,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 81,
+        "turn": 7,
+        "action": {
+          "amount": 0,
+          "player": 1,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "EnterEndPhase",
+          "zone": -1
+        },
+        "detail": {
+          "attackOptions": 1
+        }
+      },
+      {
+        "seed": 420060,
+        "leg": 0,
+        "outcome": "loss",
+        "sequence": 184,
+        "turn": 16,
+        "action": {
+          "amount": 0,
+          "player": 0,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "EnterEndPhase",
+          "zone": -1
+        },
+        "detail": {
+          "attackOptions": 1
+        }
+      }
+    ],
+    "allocate_then_tribute_without_attack": [
+      {
+        "seed": 420007,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 65,
+        "turn": 5,
+        "action": {
+          "amount": 1,
+          "player": 0,
+          "position": "None",
+          "source": 5,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "investedCard": "battle_herald",
+          "tributeSequence": 66,
+          "summonedCard": "thorn_bastion",
+          "searchChangedBaseline": false,
+          "tributeChangedBaseline": false
+        }
+      },
+      {
+        "seed": 420012,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 190,
+        "turn": 15,
+        "action": {
+          "amount": 2,
+          "player": 1,
+          "position": "None",
+          "source": 46,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "investedCard": "thorn_bastion",
+          "tributeSequence": 192,
+          "summonedCard": "siegebreaker",
+          "searchChangedBaseline": false,
+          "tributeChangedBaseline": false
+        }
+      },
+      {
+        "seed": 420025,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 84,
+        "turn": 9,
+        "action": {
+          "amount": 1,
+          "player": 0,
+          "position": "None",
+          "source": 5,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "investedCard": "battle_herald",
+          "tributeSequence": 85,
+          "summonedCard": "siegebreaker",
+          "searchChangedBaseline": true,
+          "tributeChangedBaseline": false
+        }
+      },
+      {
+        "seed": 420033,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 57,
+        "turn": 5,
+        "action": {
+          "amount": 1,
+          "player": 1,
+          "position": "None",
+          "source": 44,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "investedCard": "energy_wisp",
+          "tributeSequence": 60,
+          "summonedCard": "sample_sky_sage",
+          "searchChangedBaseline": true,
+          "tributeChangedBaseline": false
+        }
+      },
+      {
+        "seed": 420037,
+        "leg": 0,
+        "outcome": "loss",
+        "sequence": 127,
+        "turn": 13,
+        "action": {
+          "amount": 1,
+          "player": 0,
+          "position": "None",
+          "source": 16,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "investedCard": "thorn_bastion",
+          "tributeSequence": 130,
+          "summonedCard": "aegis_sentinel",
+          "searchChangedBaseline": true,
+          "tributeChangedBaseline": false
+        }
+      },
+      {
+        "seed": 420038,
+        "leg": 0,
+        "outcome": "win",
+        "sequence": 60,
+        "turn": 5,
+        "action": {
+          "amount": 1,
+          "player": 0,
+          "position": "None",
+          "source": 4,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "investedCard": "bloodfang_raider",
+          "tributeSequence": 62,
+          "summonedCard": "fire_dragon",
+          "searchChangedBaseline": false,
+          "tributeChangedBaseline": false
+        }
+      },
+      {
+        "seed": 420046,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 5,
+        "turn": 1,
+        "action": {
+          "amount": 1,
+          "player": 1,
+          "position": "None",
+          "source": 42,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "investedCard": "sample_stone_guardian",
+          "tributeSequence": 9,
+          "summonedCard": "sample_sky_sage",
+          "searchChangedBaseline": true,
+          "tributeChangedBaseline": true
+        }
+      },
+      {
+        "seed": 420050,
+        "leg": 1,
+        "outcome": "loss",
+        "sequence": 230,
+        "turn": 22,
+        "action": {
+          "amount": 3,
+          "player": 1,
+          "position": "None",
+          "source": 47,
+          "targets": [],
+          "tributes": [],
+          "type": "AllocateEnergy",
+          "zone": -1
+        },
+        "detail": {
+          "investedCard": "aegis_sentinel",
+          "tributeSequence": 231,
+          "summonedCard": "thorn_bastion",
+          "searchChangedBaseline": true,
+          "tributeChangedBaseline": true
+        }
+      }
+    ],
+    "leave_main_empty_with_legal_summon": [
+      {
+        "seed": 420011,
+        "leg": 1,
+        "outcome": "loss",
+        "sequence": 125,
+        "turn": 12,
+        "action": {
+          "amount": 0,
+          "player": 1,
+          "position": "None",
+          "source": 0,
+          "targets": [],
+          "tributes": [],
+          "type": "AdvancePhase",
+          "zone": -1
+        },
+        "detail": {
+          "hand": [
+            "dispel_magic",
+            "sample_quick_strike",
+            "aegis_sentinel",
+            "logistics_squire"
+          ],
+          "legalSummons": 2
+        }
+      }
+    ],
+    "temporary_atk_buff_then_tribute_without_attack": [
+      {
+        "seed": 420046,
+        "leg": 1,
+        "outcome": "win",
+        "sequence": 92,
+        "turn": 9,
+        "action": {
+          "amount": 0,
+          "player": 1,
+          "position": "None",
+          "source": 50,
+          "targets": [
+            34
+          ],
+          "tributes": [],
+          "type": "ActivateCard",
+          "zone": 0
+        },
+        "detail": {
+          "investedCard": "bloodfang_raider",
+          "tributeSequence": 94,
+          "summonedCard": "aegis_sentinel",
+          "searchChangedBaseline": false,
+          "tributeChangedBaseline": true
+        }
+      }
+    ]
+  },
+  "perGame": [
+    {
+      "seed": 420001,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "arcane_archivist",
+        "bastion_keeper",
+        "elite_summons",
+        "fire_dragon",
+        "sample_divine_reversal"
+      ]
+    },
+    {
+      "seed": 420001,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "sample_tide_sprite",
+        "bloodfang_raider",
+        "arcane_archivist",
+        "battlefield_medicine",
+        "energy_wisp"
+      ]
+    },
+    {
+      "seed": 420002,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 19,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "sample_stone_guardian",
+        "energy_wisp",
+        "battlefield_medicine",
+        "sample_ambush",
+        "sample_divine_reversal"
+      ]
+    },
+    {
+      "seed": 420002,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "energy_wisp",
+        "elite_summons",
+        "sample_stone_guardian",
+        "logistics_squire",
+        "sample_arcane_insight"
+      ]
+    },
+    {
+      "seed": 420003,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "sample_arcane_insight",
+        "sample_stone_guardian",
+        "logistics_squire",
+        "sample_quick_strike",
+        "sample_stone_guardian"
+      ]
+    },
+    {
+      "seed": 420003,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 13,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "sample_quick_strike",
+        "bloodfang_raider",
+        "sample_ambush",
+        "sample_arcane_insight",
+        "bastion_keeper"
+      ]
+    },
+    {
+      "seed": 420004,
+      "leg": 0,
+      "outcome": "loss",
+      "turns": 16,
+      "enemyFinalLP": 5000,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "sample_quick_strike",
+        "stop_defense",
+        "sample_stone_guardian",
+        "siegebreaker",
+        "test_field_spell"
+      ]
+    },
+    {
+      "seed": 420004,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "sample_arcane_insight",
+        "dawnwing_fairy",
+        "stop_defense",
+        "test_field_spell",
+        "sample_quick_strike"
+      ]
+    },
+    {
+      "seed": 420005,
+      "leg": 0,
+      "outcome": "loss",
+      "turns": 11,
+      "enemyFinalLP": 5500,
+      "flags": {},
+      "firstMainHand": [
+        "sample_ambush",
+        "fire_dragon",
+        "sample_stone_guardian",
+        "arcane_archivist",
+        "bloodfang_raider"
+      ]
+    },
+    {
+      "seed": 420005,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 11,
+      "enemyFinalLP": 0,
+      "flags": {
+        "end_battle_with_legal_attack": 1
+      },
+      "firstMainHand": [
+        "stop_defense",
+        "sample_tide_sprite",
+        "battle_herald",
+        "siegebreaker",
+        "test_field_spell"
+      ]
+    },
+    {
+      "seed": 420006,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 14,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "guardian_shift",
+        "dawnwing_fairy",
+        "battlefield_medicine",
+        "sample_quick_strike",
+        "elite_summons"
+      ]
+    },
+    {
+      "seed": 420006,
+      "leg": 1,
+      "outcome": "loss",
+      "turns": 10,
+      "enemyFinalLP": 6000,
+      "flags": {},
+      "firstMainHand": [
+        "fire_dragon",
+        "stop_defense",
+        "sample_ambush",
+        "sample_ambush",
+        "battlefield_medicine"
+      ]
+    },
+    {
+      "seed": 420007,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 13,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 4,
+        "allocate_then_tribute_without_attack": 1
+      },
+      "firstMainHand": [
+        "siegebreaker",
+        "sample_divine_reversal",
+        "energy_wisp",
+        "arcane_archivist",
+        "sample_arcane_insight"
+      ]
+    },
+    {
+      "seed": 420007,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "sample_ambush",
+        "bloodfang_raider",
+        "elite_summons",
+        "logistics_squire",
+        "sample_arcane_insight"
+      ]
+    },
+    {
+      "seed": 420008,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 13,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "elite_summons",
+        "fire_dragon",
+        "sample_stone_guardian",
+        "sample_ambush",
+        "sample_sky_sage"
+      ]
+    },
+    {
+      "seed": 420008,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2,
+        "end_battle_with_legal_attack": 1
+      },
+      "firstMainHand": [
+        "dawnwing_fairy",
+        "fire_dragon",
+        "energy_wisp",
+        "sample_quick_strike",
+        "battlefield_medicine"
+      ]
+    },
+    {
+      "seed": 420009,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 8,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "dawnwing_fairy",
+        "elite_summons",
+        "sample_ambush",
+        "sample_stone_guardian",
+        "dispel_magic"
+      ]
+    },
+    {
+      "seed": 420009,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "sample_quick_strike",
+        "aegis_sentinel",
+        "dawnwing_fairy",
+        "sample_sky_sage",
+        "battlefield_medicine"
+      ]
+    },
+    {
+      "seed": 420010,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "bloodfang_raider",
+        "battlefield_medicine",
+        "logistics_squire",
+        "battle_herald",
+        "sample_arcane_insight"
+      ]
+    },
+    {
+      "seed": 420010,
+      "leg": 1,
+      "outcome": "loss",
+      "turns": 12,
+      "enemyFinalLP": 5500,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "bloodfang_raider",
+        "battlefield_medicine",
+        "sample_tide_sprite",
+        "sample_divine_reversal",
+        "sample_quick_strike"
+      ]
+    },
+    {
+      "seed": 420011,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 13,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "sample_stone_guardian",
+        "dispel_magic",
+        "arcane_archivist",
+        "dawnwing_fairy",
+        "bloodfang_raider"
+      ]
+    },
+    {
+      "seed": 420011,
+      "leg": 1,
+      "outcome": "loss",
+      "turns": 13,
+      "enemyFinalLP": 5500,
+      "flags": {
+        "leave_main_empty_with_legal_summon": 1
+      },
+      "firstMainHand": [
+        "dispel_magic",
+        "fire_dragon",
+        "guardian_shift",
+        "sample_stone_guardian",
+        "sample_quick_strike"
+      ]
+    },
+    {
+      "seed": 420012,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "sample_stone_guardian",
+        "sample_arcane_insight",
+        "bloodfang_raider",
+        "thorn_bastion",
+        "energy_reserve"
+      ]
+    },
+    {
+      "seed": 420012,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 15,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocate_then_tribute_without_attack": 1
+      },
+      "firstMainHand": [
+        "elite_summons",
+        "test_field_spell",
+        "energy_reserve",
+        "sample_arcane_insight",
+        "dawnwing_fairy"
+      ]
+    },
+    {
+      "seed": 420013,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 11,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "sample_arcane_insight",
+        "battle_herald",
+        "guardian_shift",
+        "sample_ambush",
+        "arcane_archivist"
+      ]
+    },
+    {
+      "seed": 420013,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2,
+        "end_battle_with_legal_attack": 1
+      },
+      "firstMainHand": [
+        "energy_wisp",
+        "battle_herald",
+        "energy_reserve",
+        "test_field_spell",
+        "siegebreaker"
+      ]
+    },
+    {
+      "seed": 420014,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 11,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "energy_reserve",
+        "sample_ambush",
+        "sample_arcane_insight",
+        "dawnwing_fairy",
+        "fire_dragon"
+      ]
+    },
+    {
+      "seed": 420014,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "dawnwing_fairy",
+        "stop_defense",
+        "sample_arcane_insight",
+        "sample_ambush",
+        "sample_sky_sage"
+      ]
+    },
+    {
+      "seed": 420015,
+      "leg": 0,
+      "outcome": "loss",
+      "turns": 13,
+      "enemyFinalLP": 6000,
+      "flags": {},
+      "firstMainHand": [
+        "sample_divine_reversal",
+        "test_field_spell",
+        "stop_defense",
+        "guardian_shift",
+        "sample_stone_guardian"
+      ]
+    },
+    {
+      "seed": 420015,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 11,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2,
+        "end_battle_with_legal_attack": 1
+      },
+      "firstMainHand": [
+        "siegebreaker",
+        "dispel_magic",
+        "sample_divine_reversal",
+        "test_field_spell",
+        "dawnwing_fairy"
+      ]
+    },
+    {
+      "seed": 420016,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 13,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "sample_stone_guardian",
+        "energy_reserve",
+        "sample_ambush",
+        "battle_herald",
+        "arcane_archivist"
+      ]
+    },
+    {
+      "seed": 420016,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "bloodfang_raider",
+        "sample_ambush",
+        "dawnwing_fairy",
+        "sample_sky_sage",
+        "bastion_keeper"
+      ]
+    },
+    {
+      "seed": 420017,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "thorn_bastion",
+        "sample_arcane_insight",
+        "fire_dragon",
+        "sample_sky_sage",
+        "logistics_squire"
+      ]
+    },
+    {
+      "seed": 420017,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "battle_herald",
+        "sample_ambush",
+        "test_field_spell",
+        "sample_arcane_insight",
+        "arcane_archivist"
+      ]
+    },
+    {
+      "seed": 420018,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 14,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "stop_defense",
+        "aegis_sentinel",
+        "arcane_archivist",
+        "elite_summons",
+        "sample_tide_sprite"
+      ]
+    },
+    {
+      "seed": 420018,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 17,
+      "enemyFinalLP": 0,
+      "flags": {
+        "end_battle_with_legal_attack": 1
+      },
+      "firstMainHand": [
+        "logistics_squire",
+        "thorn_bastion",
+        "sample_ambush",
+        "sample_arcane_insight",
+        "test_field_spell"
+      ]
+    },
+    {
+      "seed": 420019,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 15,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "test_field_spell",
+        "dawnwing_fairy",
+        "sample_arcane_insight",
+        "arcane_archivist",
+        "sample_quick_strike"
+      ]
+    },
+    {
+      "seed": 420019,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 14,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "bloodfang_raider",
+        "bloodfang_raider",
+        "sample_stone_guardian",
+        "sample_ambush",
+        "guardian_shift"
+      ]
+    },
+    {
+      "seed": 420020,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "sample_divine_reversal",
+        "aegis_sentinel",
+        "sample_tide_sprite",
+        "bastion_keeper",
+        "sample_stone_guardian"
+      ]
+    },
+    {
+      "seed": 420020,
+      "leg": 1,
+      "outcome": "loss",
+      "turns": 16,
+      "enemyFinalLP": 5000,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "aegis_sentinel",
+        "sample_divine_reversal",
+        "dawnwing_fairy",
+        "dispel_magic",
+        "battlefield_medicine"
+      ]
+    },
+    {
+      "seed": 420021,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 11,
+      "enemyFinalLP": 0,
+      "flags": {
+        "end_battle_with_legal_attack": 1
+      },
+      "firstMainHand": [
+        "bloodfang_raider",
+        "bastion_keeper",
+        "sample_stone_guardian",
+        "sample_arcane_insight",
+        "test_field_spell"
+      ]
+    },
+    {
+      "seed": 420021,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 20,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 5
+      },
+      "firstMainHand": [
+        "aegis_sentinel",
+        "sample_tide_sprite",
+        "sample_sky_sage",
+        "bloodfang_raider",
+        "guardian_shift"
+      ]
+    },
+    {
+      "seed": 420022,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 11,
+      "enemyFinalLP": 0,
+      "flags": {
+        "end_battle_with_legal_attack": 1
+      },
+      "firstMainHand": [
+        "arcane_archivist",
+        "battle_herald",
+        "bastion_keeper",
+        "logistics_squire",
+        "sample_arcane_insight"
+      ]
+    },
+    {
+      "seed": 420022,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "fire_dragon",
+        "dispel_magic",
+        "sample_tide_sprite",
+        "test_field_spell",
+        "guardian_shift"
+      ]
+    },
+    {
+      "seed": 420023,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "energy_wisp",
+        "sample_arcane_insight",
+        "sample_arcane_insight",
+        "elite_summons",
+        "sample_stone_guardian"
+      ]
+    },
+    {
+      "seed": 420023,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "bloodfang_raider",
+        "siegebreaker",
+        "bloodfang_raider",
+        "fire_dragon",
+        "energy_wisp"
+      ]
+    },
+    {
+      "seed": 420024,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 8,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "bloodfang_raider",
+        "bloodfang_raider",
+        "sample_quick_strike",
+        "sample_arcane_insight",
+        "stop_defense"
+      ]
+    },
+    {
+      "seed": 420024,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 15,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "sample_sky_sage",
+        "fire_dragon",
+        "arcane_archivist",
+        "sample_arcane_insight",
+        "elite_summons"
+      ]
+    },
+    {
+      "seed": 420025,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1,
+        "allocate_then_tribute_without_attack": 1
+      },
+      "firstMainHand": [
+        "fire_dragon",
+        "sample_divine_reversal",
+        "dispel_magic",
+        "thorn_bastion",
+        "dawnwing_fairy"
+      ]
+    },
+    {
+      "seed": 420025,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "dawnwing_fairy",
+        "sample_stone_guardian",
+        "aegis_sentinel",
+        "test_field_spell",
+        "sample_sky_sage"
+      ]
+    },
+    {
+      "seed": 420026,
+      "leg": 0,
+      "outcome": "loss",
+      "turns": 22,
+      "enemyFinalLP": 6000,
+      "flags": {
+        "allocation_above_attack_requirement": 4
+      },
+      "firstMainHand": [
+        "bastion_keeper",
+        "sample_ambush",
+        "energy_wisp",
+        "thorn_bastion",
+        "sample_tide_sprite"
+      ]
+    },
+    {
+      "seed": 420026,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "sample_divine_reversal",
+        "sample_arcane_insight",
+        "sample_quick_strike",
+        "sample_stone_guardian",
+        "aegis_sentinel"
+      ]
+    },
+    {
+      "seed": 420027,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 18,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "sample_arcane_insight",
+        "bastion_keeper",
+        "aegis_sentinel",
+        "thorn_bastion",
+        "dawnwing_fairy"
+      ]
+    },
+    {
+      "seed": 420027,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 11,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "bloodfang_raider",
+        "sample_arcane_insight",
+        "sample_stone_guardian",
+        "battle_herald",
+        "siegebreaker"
+      ]
+    },
+    {
+      "seed": 420028,
+      "leg": 0,
+      "outcome": "loss",
+      "turns": 12,
+      "enemyFinalLP": 5000,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "stop_defense",
+        "energy_wisp",
+        "sample_quick_strike",
+        "logistics_squire",
+        "battle_herald"
+      ]
+    },
+    {
+      "seed": 420028,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "elite_summons",
+        "energy_wisp",
+        "battlefield_medicine",
+        "bloodfang_raider",
+        "sample_arcane_insight"
+      ]
+    },
+    {
+      "seed": 420029,
+      "leg": 0,
+      "outcome": "loss",
+      "turns": 13,
+      "enemyFinalLP": 6000,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "test_field_spell",
+        "sample_sky_sage",
+        "bloodfang_raider",
+        "sample_ambush",
+        "guardian_shift"
+      ]
+    },
+    {
+      "seed": 420029,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 7,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "bloodfang_raider",
+        "guardian_shift",
+        "dawnwing_fairy",
+        "sample_sky_sage",
+        "sample_stone_guardian"
+      ]
+    },
+    {
+      "seed": 420030,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 24,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 3
+      },
+      "firstMainHand": [
+        "dawnwing_fairy",
+        "dawnwing_fairy",
+        "sample_divine_reversal",
+        "logistics_squire",
+        "bastion_keeper"
+      ]
+    },
+    {
+      "seed": 420030,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 19,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "stop_defense",
+        "elite_summons",
+        "bloodfang_raider",
+        "sample_stone_guardian",
+        "guardian_shift"
+      ]
+    },
+    {
+      "seed": 420031,
+      "leg": 0,
+      "outcome": "loss",
+      "turns": 10,
+      "enemyFinalLP": 6000,
+      "flags": {},
+      "firstMainHand": [
+        "logistics_squire",
+        "thorn_bastion",
+        "stop_defense",
+        "guardian_shift",
+        "sample_quick_strike"
+      ]
+    },
+    {
+      "seed": 420031,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 8,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "sample_ambush",
+        "energy_wisp",
+        "sample_ambush",
+        "energy_reserve",
+        "dawnwing_fairy"
+      ]
+    },
+    {
+      "seed": 420032,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 11,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "sample_arcane_insight",
+        "sample_stone_guardian",
+        "bloodfang_raider",
+        "dispel_magic",
+        "logistics_squire"
+      ]
+    },
+    {
+      "seed": 420032,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 20,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 3
+      },
+      "firstMainHand": [
+        "energy_wisp",
+        "arcane_archivist",
+        "dawnwing_fairy",
+        "thorn_bastion",
+        "stop_defense"
+      ]
+    },
+    {
+      "seed": 420033,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 8,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "bastion_keeper",
+        "energy_reserve",
+        "fire_dragon",
+        "dispel_magic",
+        "bloodfang_raider"
+      ]
+    },
+    {
+      "seed": 420033,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 11,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2,
+        "allocate_then_tribute_without_attack": 1
+      },
+      "firstMainHand": [
+        "sample_quick_strike",
+        "sample_divine_reversal",
+        "energy_reserve",
+        "sample_arcane_insight",
+        "stop_defense"
+      ]
+    },
+    {
+      "seed": 420034,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 14,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "fire_dragon",
+        "sample_arcane_insight",
+        "stop_defense",
+        "dispel_magic",
+        "energy_reserve"
+      ]
+    },
+    {
+      "seed": 420034,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "dawnwing_fairy",
+        "energy_reserve",
+        "sample_tide_sprite",
+        "bloodfang_raider",
+        "elite_summons"
+      ]
+    },
+    {
+      "seed": 420035,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 17,
+      "enemyFinalLP": 0,
+      "flags": {
+        "end_battle_with_legal_attack": 1
+      },
+      "firstMainHand": [
+        "bloodfang_raider",
+        "sample_sky_sage",
+        "sample_arcane_insight",
+        "logistics_squire",
+        "stop_defense"
+      ]
+    },
+    {
+      "seed": 420035,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "arcane_archivist",
+        "dawnwing_fairy",
+        "sample_ambush",
+        "sample_tide_sprite",
+        "test_field_spell"
+      ]
+    },
+    {
+      "seed": 420036,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 8,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "sample_stone_guardian",
+        "dispel_magic",
+        "siegebreaker",
+        "fire_dragon",
+        "bloodfang_raider"
+      ]
+    },
+    {
+      "seed": 420036,
+      "leg": 1,
+      "outcome": "loss",
+      "turns": 10,
+      "enemyFinalLP": 6000,
+      "flags": {},
+      "firstMainHand": [
+        "test_field_spell",
+        "stop_defense",
+        "sample_sky_sage",
+        "sample_tide_sprite",
+        "aegis_sentinel"
+      ]
+    },
+    {
+      "seed": 420037,
+      "leg": 0,
+      "outcome": "loss",
+      "turns": 22,
+      "enemyFinalLP": 5500,
+      "flags": {
+        "allocation_above_attack_requirement": 2,
+        "allocate_then_tribute_without_attack": 1
+      },
+      "firstMainHand": [
+        "siegebreaker",
+        "bloodfang_raider",
+        "sample_stone_guardian",
+        "battlefield_medicine",
+        "dispel_magic"
+      ]
+    },
+    {
+      "seed": 420037,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "sample_stone_guardian",
+        "sample_arcane_insight",
+        "energy_reserve",
+        "bloodfang_raider",
+        "arcane_archivist"
+      ]
+    },
+    {
+      "seed": 420038,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocate_then_tribute_without_attack": 1
+      },
+      "firstMainHand": [
+        "dawnwing_fairy",
+        "siegebreaker",
+        "battle_herald",
+        "bloodfang_raider",
+        "sample_quick_strike"
+      ]
+    },
+    {
+      "seed": 420038,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 26,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "battlefield_medicine",
+        "sample_stone_guardian",
+        "bloodfang_raider",
+        "stop_defense",
+        "dawnwing_fairy"
+      ]
+    },
+    {
+      "seed": 420039,
+      "leg": 0,
+      "outcome": "loss",
+      "turns": 19,
+      "enemyFinalLP": 3500,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "sample_ambush",
+        "sample_ambush",
+        "dawnwing_fairy",
+        "sample_quick_strike",
+        "dispel_magic"
+      ]
+    },
+    {
+      "seed": 420039,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 11,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "bastion_keeper",
+        "bloodfang_raider",
+        "sample_ambush",
+        "arcane_archivist",
+        "logistics_squire"
+      ]
+    },
+    {
+      "seed": 420040,
+      "leg": 0,
+      "outcome": "loss",
+      "turns": 9,
+      "enemyFinalLP": 6000,
+      "flags": {},
+      "firstMainHand": [
+        "sample_sky_sage",
+        "energy_reserve",
+        "thorn_bastion",
+        "battlefield_medicine",
+        "sample_arcane_insight"
+      ]
+    },
+    {
+      "seed": 420040,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "bloodfang_raider",
+        "arcane_archivist",
+        "battlefield_medicine",
+        "sample_tide_sprite",
+        "sample_stone_guardian"
+      ]
+    },
+    {
+      "seed": 420041,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 17,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "battle_herald",
+        "bloodfang_raider",
+        "sample_tide_sprite",
+        "energy_reserve",
+        "stop_defense"
+      ]
+    },
+    {
+      "seed": 420041,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 16,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "sample_stone_guardian",
+        "arcane_archivist",
+        "stop_defense",
+        "sample_arcane_insight",
+        "dawnwing_fairy"
+      ]
+    },
+    {
+      "seed": 420042,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 25,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "guardian_shift",
+        "sample_ambush",
+        "energy_reserve",
+        "bastion_keeper",
+        "fire_dragon"
+      ]
+    },
+    {
+      "seed": 420042,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "bloodfang_raider",
+        "aegis_sentinel",
+        "sample_ambush",
+        "stop_defense",
+        "sample_ambush"
+      ]
+    },
+    {
+      "seed": 420043,
+      "leg": 0,
+      "outcome": "loss",
+      "turns": 11,
+      "enemyFinalLP": 6000,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "battlefield_medicine",
+        "sample_quick_strike",
+        "bastion_keeper",
+        "elite_summons",
+        "stop_defense"
+      ]
+    },
+    {
+      "seed": 420043,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 7,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "guardian_shift",
+        "sample_stone_guardian",
+        "bloodfang_raider",
+        "battle_herald",
+        "arcane_archivist"
+      ]
+    },
+    {
+      "seed": 420044,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "bloodfang_raider",
+        "sample_arcane_insight",
+        "fire_dragon",
+        "sample_tide_sprite",
+        "sample_sky_sage"
+      ]
+    },
+    {
+      "seed": 420044,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 8,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "bastion_keeper",
+        "battlefield_medicine",
+        "arcane_archivist",
+        "stop_defense",
+        "elite_summons"
+      ]
+    },
+    {
+      "seed": 420045,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "sample_divine_reversal",
+        "sample_ambush",
+        "sample_tide_sprite",
+        "logistics_squire",
+        "guardian_shift"
+      ]
+    },
+    {
+      "seed": 420045,
+      "leg": 1,
+      "outcome": "loss",
+      "turns": 18,
+      "enemyFinalLP": 5000,
+      "flags": {},
+      "firstMainHand": [
+        "bastion_keeper",
+        "bloodfang_raider",
+        "battlefield_medicine",
+        "fire_dragon",
+        "energy_reserve"
+      ]
+    },
+    {
+      "seed": 420046,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 14,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "elite_summons",
+        "dawnwing_fairy",
+        "energy_reserve",
+        "battlefield_medicine",
+        "energy_wisp"
+      ]
+    },
+    {
+      "seed": 420046,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocate_then_tribute_without_attack": 1,
+        "temporary_atk_buff_then_tribute_without_attack": 1
+      },
+      "firstMainHand": [
+        "sample_sky_sage",
+        "sample_divine_reversal",
+        "sample_stone_guardian",
+        "sample_tide_sprite",
+        "battle_herald"
+      ]
+    },
+    {
+      "seed": 420047,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 11,
+      "enemyFinalLP": 0,
+      "flags": {
+        "end_battle_with_legal_attack": 1
+      },
+      "firstMainHand": [
+        "sample_arcane_insight",
+        "dispel_magic",
+        "stop_defense",
+        "sample_ambush",
+        "dawnwing_fairy"
+      ]
+    },
+    {
+      "seed": 420047,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "sample_sky_sage",
+        "guardian_shift",
+        "thorn_bastion",
+        "bloodfang_raider",
+        "battle_herald"
+      ]
+    },
+    {
+      "seed": 420048,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 12,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "dispel_magic",
+        "stop_defense",
+        "guardian_shift",
+        "sample_tide_sprite",
+        "arcane_archivist"
+      ]
+    },
+    {
+      "seed": 420048,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 15,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "thorn_bastion",
+        "battlefield_medicine",
+        "battle_herald",
+        "energy_wisp",
+        "sample_ambush"
+      ]
+    },
+    {
+      "seed": 420049,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 21,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 3,
+        "end_battle_with_legal_attack": 1
+      },
+      "firstMainHand": [
+        "elite_summons",
+        "sample_stone_guardian",
+        "sample_stone_guardian",
+        "dawnwing_fairy",
+        "thorn_bastion"
+      ]
+    },
+    {
+      "seed": 420049,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "sample_ambush",
+        "arcane_archivist",
+        "aegis_sentinel",
+        "sample_tide_sprite",
+        "dawnwing_fairy"
+      ]
+    },
+    {
+      "seed": 420050,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 11,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "bastion_keeper",
+        "guardian_shift",
+        "battle_herald",
+        "dawnwing_fairy",
+        "stop_defense"
+      ]
+    },
+    {
+      "seed": 420050,
+      "leg": 1,
+      "outcome": "loss",
+      "turns": 45,
+      "enemyFinalLP": 4500,
+      "flags": {
+        "allocation_above_attack_requirement": 4,
+        "end_battle_with_legal_attack": 1,
+        "allocate_then_tribute_without_attack": 1
+      },
+      "firstMainHand": [
+        "stop_defense",
+        "bastion_keeper",
+        "elite_summons",
+        "sample_arcane_insight",
+        "siegebreaker"
+      ]
+    },
+    {
+      "seed": 420051,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 18,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "energy_wisp",
+        "stop_defense",
+        "sample_arcane_insight",
+        "sample_stone_guardian",
+        "energy_reserve"
+      ]
+    },
+    {
+      "seed": 420051,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "bastion_keeper",
+        "sample_sky_sage",
+        "sample_stone_guardian",
+        "siegebreaker",
+        "dispel_magic"
+      ]
+    },
+    {
+      "seed": 420052,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 13,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "aegis_sentinel",
+        "bloodfang_raider",
+        "siegebreaker",
+        "stop_defense",
+        "sample_ambush"
+      ]
+    },
+    {
+      "seed": 420052,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "sample_stone_guardian",
+        "sample_arcane_insight",
+        "aegis_sentinel",
+        "energy_wisp",
+        "sample_sky_sage"
+      ]
+    },
+    {
+      "seed": 420053,
+      "leg": 0,
+      "outcome": "loss",
+      "turns": 11,
+      "enemyFinalLP": 6000,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "sample_arcane_insight",
+        "energy_reserve",
+        "bloodfang_raider",
+        "dispel_magic",
+        "guardian_shift"
+      ]
+    },
+    {
+      "seed": 420053,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "dawnwing_fairy",
+        "sample_ambush",
+        "bastion_keeper",
+        "energy_wisp",
+        "sample_arcane_insight"
+      ]
+    },
+    {
+      "seed": 420054,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "siegebreaker",
+        "dawnwing_fairy",
+        "stop_defense",
+        "sample_stone_guardian",
+        "dispel_magic"
+      ]
+    },
+    {
+      "seed": 420054,
+      "leg": 1,
+      "outcome": "loss",
+      "turns": 16,
+      "enemyFinalLP": 5000,
+      "flags": {},
+      "firstMainHand": [
+        "sample_tide_sprite",
+        "energy_wisp",
+        "sample_quick_strike",
+        "bloodfang_raider",
+        "battle_herald"
+      ]
+    },
+    {
+      "seed": 420055,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 13,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "fire_dragon",
+        "sample_sky_sage",
+        "energy_reserve",
+        "sample_divine_reversal",
+        "guardian_shift"
+      ]
+    },
+    {
+      "seed": 420055,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 14,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "aegis_sentinel",
+        "energy_reserve",
+        "fire_dragon",
+        "battle_herald",
+        "stop_defense"
+      ]
+    },
+    {
+      "seed": 420056,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 21,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 3
+      },
+      "firstMainHand": [
+        "sample_tide_sprite",
+        "dawnwing_fairy",
+        "thorn_bastion",
+        "energy_wisp",
+        "battlefield_medicine"
+      ]
+    },
+    {
+      "seed": 420056,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 10,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "siegebreaker",
+        "sample_arcane_insight",
+        "sample_arcane_insight",
+        "test_field_spell",
+        "bastion_keeper"
+      ]
+    },
+    {
+      "seed": 420057,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 16,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 5
+      },
+      "firstMainHand": [
+        "thorn_bastion",
+        "stop_defense",
+        "sample_tide_sprite",
+        "sample_divine_reversal",
+        "sample_arcane_insight"
+      ]
+    },
+    {
+      "seed": 420057,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 13,
+      "enemyFinalLP": 0,
+      "flags": {
+        "end_battle_with_legal_attack": 1,
+        "allocation_above_attack_requirement": 2
+      },
+      "firstMainHand": [
+        "bastion_keeper",
+        "siegebreaker",
+        "energy_wisp",
+        "sample_ambush",
+        "sample_tide_sprite"
+      ]
+    },
+    {
+      "seed": 420058,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 16,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "battle_herald",
+        "dispel_magic",
+        "test_field_spell",
+        "sample_quick_strike",
+        "battlefield_medicine"
+      ]
+    },
+    {
+      "seed": 420058,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "test_field_spell",
+        "fire_dragon",
+        "sample_arcane_insight",
+        "sample_ambush",
+        "sample_divine_reversal"
+      ]
+    },
+    {
+      "seed": 420059,
+      "leg": 0,
+      "outcome": "win",
+      "turns": 11,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "logistics_squire",
+        "dawnwing_fairy",
+        "stop_defense",
+        "sample_arcane_insight",
+        "sample_sky_sage"
+      ]
+    },
+    {
+      "seed": 420059,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 20,
+      "enemyFinalLP": 0,
+      "flags": {
+        "allocation_above_attack_requirement": 1
+      },
+      "firstMainHand": [
+        "sample_ambush",
+        "dawnwing_fairy",
+        "sample_ambush",
+        "fire_dragon",
+        "guardian_shift"
+      ]
+    },
+    {
+      "seed": 420060,
+      "leg": 0,
+      "outcome": "loss",
+      "turns": 19,
+      "enemyFinalLP": 6000,
+      "flags": {
+        "allocation_above_attack_requirement": 7,
+        "end_battle_with_legal_attack": 1
+      },
+      "firstMainHand": [
+        "arcane_archivist",
+        "sample_ambush",
+        "thorn_bastion",
+        "dawnwing_fairy",
+        "aegis_sentinel"
+      ]
+    },
+    {
+      "seed": 420060,
+      "leg": 1,
+      "outcome": "win",
+      "turns": 9,
+      "enemyFinalLP": 0,
+      "flags": {},
+      "firstMainHand": [
+        "bloodfang_raider",
+        "sample_stone_guardian",
+        "sample_sky_sage",
+        "logistics_squire",
+        "arcane_archivist"
+      ]
+    }
+  ],
+  "caution": "Flags identify review candidates, not proven bad decisions; no counterfactual game outcomes tested.",
+  "allocationDetail": {
+    "eventsAboveAttackRequirement": 111,
+    "ofAllocationActions": 665,
+    "additionalEnergyAboveThreshold": 161,
+    "all111DifferFromNormalBaseline": true,
+    "affectedWins": 48,
+    "affectedLosses": 12,
+    "interpretation": "A diagnostic signal, not proof that all extra allocations are wasteful; effects such as Legendary Fighter/Static Leech can use extra energy."
+  },
+  "lossLPDistribution": {
+    "6000": 10,
+    "5500": 4,
+    "5000": 5,
+    "4500": 1,
+    "3500": 1
+  },
+  "confirmedExample": {
+    "seed": 420050,
+    "leg": 1,
+    "turn": 22,
+    "allocationSequence": 230,
+    "tributeSequence": 231,
+    "allocatedEnergy": 3,
+    "allocatedTo": "aegis_sentinel",
+    "thenTributedFor": "thorn_bastion",
+    "attackBetween": false,
+    "availableEnergyBefore": 5,
+    "availableEnergyAfterSummon": 1,
+    "ruleObservation": "MoveMonsterToGraveyard clears allocated energy; the investment was removed at the next action. No alternative full-match outcome simulated."
+  },
+  "proposal": "Discuss H1 focused on marginal energy utility and consistent allocation/tribute plans; preserve H0, rules, decks, Easy/Normal. No new matches or bot changes performed during this review."
+}

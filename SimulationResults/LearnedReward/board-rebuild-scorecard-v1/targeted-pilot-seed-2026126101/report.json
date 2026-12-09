@@ -1,0 +1,81 @@
+{
+  "first_seed": 2026126101,
+  "seed_count": 4,
+  "scheduled_games": 48,
+  "reward_v1_sha256": "c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30",
+  "catalog_fingerprint": "c0267e994f56220bd5a320da48c3b1afd4ae20804f4c82ac1a116185cb25c7b4",
+  "runner_fingerprint": "1ad841fe2fd3a4965f8bf29babef8eb14710594e2098a0c265754d51db8a469e",
+  "runs": {
+    "collect-01": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\board-rebuild-scorecard-v1\\targeted-pilot-seed-2026126101\\collect-01\\raw\\attempt-01"
+  },
+  "matched_coverage": {
+    "identical_trajectories": 48,
+    "legacy_run": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\board-rebuild-scorecard-v1\\seed-2026126101\\collect-01\\raw\\attempt-01",
+    "legacy": {
+      "eligible_states": 36,
+      "scored_states": 14,
+      "consistent_states": 5,
+      "consistent_by_deck": {
+        "1": 5
+      },
+      "consistent_pairs": 5
+    },
+    "targeted": {
+      "eligible_states": 36,
+      "scored_states": 36,
+      "consistent_states": 9,
+      "consistent_by_deck": {
+        "0": 5,
+        "1": 4
+      },
+      "consistent_pairs": 9
+    }
+  },
+  "paired_margin": 0.02,
+  "scored_turn_limit": 8,
+  "scorecard_rows": 36,
+  "both_horizon_pairs": 9,
+  "both_horizon_seeds": 3,
+  "both_horizon_preferred_kinds": {
+    "effect": 4,
+    "summon": 5
+  },
+  "counts": {
+    "fresh_reward_v1/Easy": {
+      "scheduled_games": 16,
+      "finished_games": 16,
+      "games_with_eligible_states": 8,
+      "eligible_states": 9,
+      "targeted_attempts": 9,
+      "targeted_unavailable": 0,
+      "states_with_paired_evidence": 9,
+      "equal_in_samples": 3,
+      "both_horizons": 2,
+      "uncertain": 4
+    },
+    "fresh_reward_v1/Hard": {
+      "scheduled_games": 16,
+      "finished_games": 16,
+      "eligible_states": 14,
+      "targeted_attempts": 14,
+      "targeted_unavailable": 0,
+      "states_with_paired_evidence": 14,
+      "uncertain": 10,
+      "games_with_eligible_states": 9,
+      "both_horizons": 3,
+      "equal_in_samples": 1
+    },
+    "fresh_reward_v1/Normal": {
+      "scheduled_games": 16,
+      "finished_games": 16,
+      "games_with_eligible_states": 8,
+      "eligible_states": 13,
+      "targeted_attempts": 13,
+      "targeted_unavailable": 0,
+      "states_with_paired_evidence": 13,
+      "both_horizons": 4,
+      "uncertain": 8,
+      "equal_in_samples": 1
+    }
+  }
+}

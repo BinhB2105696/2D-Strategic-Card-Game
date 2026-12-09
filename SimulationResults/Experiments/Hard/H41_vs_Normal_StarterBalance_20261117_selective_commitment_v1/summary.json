@@ -1,0 +1,68 @@
+{
+    "totals":  {
+                   "label":  "H4.1-vs-Normal",
+                   "completed":  120,
+                   "planned":  120,
+                   "finished":  120,
+                   "hardWins":  70,
+                   "opponentWins":  50,
+                   "easyWins":  0,
+                   "normalWins":  50,
+                   "draws":  0,
+                   "truncated":  0,
+                   "errors":  0,
+                   "hardWinRateAllAttempts":  0.58333333333333337,
+                   "replayVerified":  false,
+                   "trainingEligible":  false
+               },
+    "batches":  [
+                    {
+                        "label":  "H4.1-vs-Normal",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "hardWins":  23,
+                        "opponentWins":  17,
+                        "easyWins":  0,
+                        "normalWins":  17,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "hardWinRateAllAttempts":  0.575,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    },
+                    {
+                        "label":  "H4.1-vs-Normal",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "hardWins":  24,
+                        "opponentWins":  16,
+                        "easyWins":  0,
+                        "normalWins":  16,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "hardWinRateAllAttempts":  0.6,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    },
+                    {
+                        "label":  "H4.1-vs-Normal",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "hardWins":  23,
+                        "opponentWins":  17,
+                        "easyWins":  0,
+                        "normalWins":  17,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "hardWinRateAllAttempts":  0.575,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    }
+                ]
+}

@@ -1,0 +1,36 @@
+{
+    "totals":  {
+                   "label":  "H5.1-targeted-vs-Normal",
+                   "completed":  16,
+                   "planned":  16,
+                   "finished":  16,
+                   "hardWins":  7,
+                   "opponentWins":  9,
+                   "easyWins":  0,
+                   "normalWins":  9,
+                   "draws":  0,
+                   "truncated":  0,
+                   "errors":  0,
+                   "hardWinRateAllAttempts":  0.4375,
+                   "replayVerified":  false,
+                   "trainingEligible":  false
+               },
+    "batches":  [
+                    {
+                        "label":  "H5.1-targeted-vs-Normal",
+                        "completed":  16,
+                        "planned":  16,
+                        "finished":  16,
+                        "hardWins":  7,
+                        "opponentWins":  9,
+                        "easyWins":  0,
+                        "normalWins":  9,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "hardWinRateAllAttempts":  0.4375,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    }
+                ]
+}

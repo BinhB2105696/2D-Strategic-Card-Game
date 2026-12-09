@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "completed",
+  "method": "supervised behavior cloning",
+  "model": "shared-candidate MLP action scorer",
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "seed": 20261118,
+  "config": {
+    "schema": 1,
+    "status": "ready for local/Colab pipeline validation",
+    "objective": "behavior cloning of Normal over legal candidates",
+    "encoder_version": 1,
+    "seed": 20261118,
+    "device": "cpu",
+    "hidden_sizes": [
+      64,
+      32
+    ],
+    "batch_size": 16,
+    "epochs": 3,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "cpu_threads": 2,
+    "data_loader_workers": 0,
+    "deterministic": true,
+    "max_seconds": 300,
+    "max_samples": 5000,
+    "model_input": "encoded public policy only; metadata/group seeds are excluded",
+    "evaluation": "multi-choice imitation accuracy and loss; not a win-rate claim"
+  },
+  "dataset_manifest_sha256": "4defd24ed0f5ace0ae5a6238784cab113aace4be2899fdbb1051614017d87b2f",
+  "dataset_counts": {
+    "teacher_decisions": 1405,
+    "easy_excluded": 1391,
+    "forced_excluded": 281,
+    "train": 878,
+    "validation": 246
+  },
+  "train_samples_used": 878,
+  "validation_samples": 246,
+  "has_independent_test": false,
+  "elapsed_seconds": 3.6089999999999236,
+  "final_metrics": {
+    "best_validation_loss": 1.2719951625761947,
+    "completed_epoch": 3
+  },
+  "cautions": [
+    "Validation imitation accuracy is not game win rate.",
+    "This smoke dataset has no independent test split."
+  ]
+}

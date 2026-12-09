@@ -1,0 +1,60 @@
+{
+  "scope": "Five H0-win/H2-loss paired traces, read-only",
+  "cases": [
+    {
+      "seed": 420033,
+      "leg": 1,
+      "observed": "H0 turn3 attacks with three monsters, then summons Sky Sage on turn5 and uses its draw ability twice. H2 turn3 attacks only with Energy Wisp; turn5 uses Siegebreaker and never develops a draw engine. On turns15/17 H2 has no field and holds spells/high-rank monsters without Basic material.",
+      "interpretation": "Short-term body/material evaluation may outweigh staying power, usable hand composition and recurring draw. The boss choice alone is not proven to cause the loss.",
+      "confidence": "Trace sequence confirmed; strategic cause needs isolated comparison."
+    },
+    {
+      "seed": 420038,
+      "leg": 1,
+      "observed": "H2 improves turn2 damage (Siegebreaker1700->400, H0 left650). On turn6 H0 still has Bloodfang; H2 has Dawnwing instead. H2 takes defensive turns8/10 with no attacks, then has no monsters by turn14; H0 survives and later rebuilds.",
+      "interpretation": "Early damage is not the issue now. Need value of durable/lifesteal attackers, future replacements and cost of giving an enemy engine extra turns.",
+      "confidence": "State/action differences confirmed; no single decisive cause established."
+    },
+    {
+      "seed": 420048,
+      "leg": 1,
+      "observed": "H2 already matches H0 Battle Herald-first/Thorn-second attack order on turn3, so the H1 Guardian Shift ordering issue is fixed here. H2 summons Logistics Squire in Attack on turn3 despite its cannot-attack-on-summon passive; H0 summons Defense. H2 later leaves it unfunded, loses Battle Herald earlier and collapses.",
+      "interpretation": "Confirmed pre-summon forecast API misuse: HardTacticalPolicy.Uses calls CardExpansion.PassiveAmount while card.Zone is Hand. CardExpansion.Passive correctly returns null outside a live MonsterZone, so the forecast misses CannotAttackOnSummonTurn. The same helper context can miss prospective PierceDefense/Lifesteal. Fix only Hard forecasts using public definitions or isolated on-field projections; do not change the live-rule helper.",
+      "confidence": "Forecast defect confirmed by source plus card definition/trace. Full-match effect of fixing it not yet measured."
+    },
+    {
+      "seed": 420057,
+      "leg": 0,
+      "observed": "Both build Fire Dragon and Thorn Bastion by turn2. H0 preserves Energy Wisp until turn6 and tributes Wisp+Thorn for Sky Sage. H2 plays/funds Wisp on turn4, loses it before turn6, and upgrades Thorn to Siegebreaker instead. H0 later activates Sky Sage draw; H2 never does and runs out of field.",
+      "interpretation": "Preserving an affordable future tribute package/engine can be worth more than current small damage. Current two-global-turn horizon stops at the next own Main boundary, so this future use relies on the leaf evaluator rather than a fully simulated next-own-Main plan.",
+      "confidence": "Resource sequence confirmed; do not assume knowledge of future draws or claim a guaranteed winning alternative."
+    },
+    {
+      "seed": 420059,
+      "leg": 1,
+      "observed": "H2 now matches the early Fire Dragon attack and Sky Sage2500->1500 damage. H2 loses its field by turn8 and its later hand contains Aegis/Sky Sage/Spells with no Basic material. H0 survives longer, summons Sky Sage on turn14 and uses draw on three turns before winning.",
+      "interpretation": "This is no longer the old early-Defense bug. Main questions are recovery resources, playable hand value, and how to survive until a rebuild; a single decisive action has not been isolated.",
+      "confidence": "Trace outcome confirmed; later H0 comeback is not something the bot could know from the seed."
+    }
+  ],
+  "confirmedImplementationDefect": {
+    "component": "HardTacticalPolicy.Uses(Hand)",
+    "mechanism": "Live-field passive API returns no effects for hand cards; prospective summon restrictions are therefore missed. Core API behavior is correct.",
+    "observedCase": "420048 leg1 turn3 Logistics Squire summoned Attack",
+    "possibleOtherForecasts": "PierceDefense/Lifesteal/other field-only passive predictions on a hand candidate; effects not measured separately."
+  },
+  "evaluationConcerns": [
+    "Current leaf evaluator values hand cards uniformly, even when a hand is unplayable without Basic material.",
+    "Recurring draw/search, survival thresholds and future tribute package value need study.",
+    "Two-global-turn rollout horizon does not play through the next own Main; useful future setups can be missed."
+  ],
+  "recommendedNextExperiment": "H3a: only correct pre-summon passive forecasting, add tests for Squire no-attack/Pierce/Lifesteal, preserve all other strategic weights/search budget. Prepare the old120 paired seeds for the user to run. Study long-term evaluation separately afterwards.",
+  "doNotDo": [
+    "No per-seed/card-ID exceptions to force these five wins.",
+    "No Core/Easy/Normal changes.",
+    "No automatic long batch launch."
+  ],
+  "newMatchesRun": 0,
+  "botCodeChanged": false,
+  "causalLimit": "Observed trace differences and one confirmed forecast defect; no full counterfactual match reruns, so no claim each proposed change reverses a final result."
+}

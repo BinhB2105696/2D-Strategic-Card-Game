@@ -1,0 +1,75 @@
+{
+  "runtime": "dotnet-standalone",
+  "validation": "Unity comparison of one frozen control: 135 matching actions, visible observations and event sets; private reflection state hashes not portable across runtimes",
+  "matches": 4,
+  "coached_choices": 13,
+  "manual_overrides": 7,
+  "control_wins": 0,
+  "coached_wins": 0,
+  "pairs": [
+    {
+      "seed": 2026112601,
+      "deck": 0,
+      "side": 0,
+      "turn": 3,
+      "coached_choices": 2,
+      "overrides": 2,
+      "control_win": false,
+      "coached_win": false,
+      "control_turn": {
+        "attacks": 2,
+        "summons": 0,
+        "enemy_lp_damage": 0,
+        "own_lp_damage": 0,
+        "enemy_kos": 0,
+        "own_kos": 0,
+        "own_monsters_before_end": 2,
+        "own_monsters_next_main": 1
+      },
+      "coached_turn": {
+        "attacks": 0,
+        "summons": 0,
+        "enemy_lp_damage": 0,
+        "own_lp_damage": 0,
+        "enemy_kos": 0,
+        "own_kos": 0,
+        "own_monsters_before_end": 2,
+        "own_monsters_next_main": 2
+      },
+      "control_trace": "trial0-Learned.jsonl",
+      "coached_trace": "trial0-Coached.jsonl"
+    },
+    {
+      "seed": 2026112602,
+      "deck": 1,
+      "side": 1,
+      "turn": 4,
+      "coached_choices": 11,
+      "overrides": 5,
+      "control_win": false,
+      "coached_win": false,
+      "control_turn": {
+        "attacks": 0,
+        "summons": 2,
+        "enemy_lp_damage": 0,
+        "own_lp_damage": 0,
+        "enemy_kos": 0,
+        "own_kos": 0,
+        "own_monsters_before_end": 1,
+        "own_monsters_next_main": 0
+      },
+      "coached_turn": {
+        "attacks": 1,
+        "summons": 2,
+        "enemy_lp_damage": 500,
+        "own_lp_damage": 0,
+        "enemy_kos": 1,
+        "own_kos": 0,
+        "own_monsters_before_end": 3,
+        "own_monsters_next_main": 1
+      },
+      "control_trace": "trial1-Learned.jsonl",
+      "coached_trace": "trial1-Coached.jsonl"
+    }
+  ]
+}

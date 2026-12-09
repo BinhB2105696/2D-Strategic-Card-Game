@@ -1,0 +1,16 @@
+{
+    "label":  "H5.4-targeted-vs-Normal",
+    "completed":  16,
+    "planned":  16,
+    "finished":  16,
+    "hardWins":  9,
+    "opponentWins":  7,
+    "easyWins":  0,
+    "normalWins":  7,
+    "draws":  0,
+    "truncated":  0,
+    "errors":  0,
+    "hardWinRateAllAttempts":  0.5625,
+    "replayVerified":  false,
+    "trainingEligible":  false
+}

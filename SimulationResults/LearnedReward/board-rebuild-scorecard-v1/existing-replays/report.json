@@ -1,0 +1,42 @@
+{
+  "reward_v1_sha256": "c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30",
+  "catalog_fingerprint": "c0267e994f56220bd5a320da48c3b1afd4ae20804f4c82ac1a116185cb25c7b4",
+  "paired_margin": 0.02,
+  "scored_turn_limit": 8,
+  "scorecard_rows": 202,
+  "both_horizon_pairs": 0,
+  "both_horizon_seeds": 0,
+  "both_horizon_preferred_kinds": {},
+  "counts": {
+    "mixed_v1_normal/Normal": {
+      "finished_games": 144,
+      "eligible_states": 90,
+      "states_with_paired_evidence": 32,
+      "uncertain": 20,
+      "games_with_eligible_states": 68,
+      "unscored": 58,
+      "short_only": 17
+    },
+    "reward_v1_sample/Easy": {
+      "finished_games": 64,
+      "eligible_states": 35,
+      "states_with_paired_evidence": 0,
+      "unscored": 35,
+      "games_with_eligible_states": 27
+    },
+    "reward_v1_sample/Hard": {
+      "finished_games": 64,
+      "games_with_eligible_states": 26,
+      "eligible_states": 36,
+      "states_with_paired_evidence": 0,
+      "unscored": 36
+    },
+    "reward_v1_sample/Normal": {
+      "finished_games": 64,
+      "eligible_states": 36,
+      "states_with_paired_evidence": 0,
+      "unscored": 36,
+      "games_with_eligible_states": 28
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "label": "Easy-Normal-HardH5.2 round robin",
+  "projectRoot": "D:\\Unity\\Projects\\2D-Strategic-Card-Game",
+  "runRoot": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Bots\\RoundRobin_Easy_Normal_HardH52_StarterBalance_20261117_holdout_420061_420120",
+  "runtimeExe": "_runner/H52Runtime.exe",
+  "runnerExe": "_runner/BotRoundRobin.exe",
+  "monoExe": "D:/Unity/Editors/2022.3.62f3/Editor/Data/MonoBleedingEdge/bin/mono.exe",
+  "monoPath": "D:/Unity/Editors/2022.3.62f3/Editor/Data/Managed/UnityEngine",
+  "plannedBatches": 9,
+  "plannedMatches": 360,
+  "expectedBatches": [
+    {
+      "number": 1,
+      "plannedMatches": 40
+    },
+    {
+      "number": 2,
+      "plannedMatches": 40
+    },
+    {
+      "number": 3,
+      "plannedMatches": 40
+    },
+    {
+      "number": 4,
+      "plannedMatches": 40
+    },
+    {
+      "number": 5,
+      "plannedMatches": 40
+    },
+    {
+      "number": 6,
+      "plannedMatches": 40
+    },
+    {
+      "number": 7,
+      "plannedMatches": 40
+    },
+    {
+      "number": 8,
+      "plannedMatches": 40
+    },
+    {
+      "number": 9,
+      "plannedMatches": 40
+    }
+  ],
+  "hashes": {
+    "_runner/H52Runtime.exe": "5d390a270d677a8cad0f998686abb8a2a8f4c248916d317056c57f6128a1f788",
+    "_runner/BotRoundRobin.exe": "bdaa18ca6754eb0ced9b7f2e8b3cf6f7ded864405daccaebb23aab0a5d013a58",
+    "_runner/BotRoundRobin.cs": "c446aade78262c5575826b30478f4c4f45f0b525a48742fade6b82b7113f66cc",
+    "_runner/protected-sources.json": "02a9bef0cd23e5f3554d1355f1f9a4a50e961649333152c712ad81be60dc62c4",
+    "_runner/round-robin-compile.rsp": "ba28c138f4b3c0445c352b45a28e83770a28ebdc088a7bf243bf4eda96afdab4",
+    "_runner/sources/HardBot.cs": "405d3d6ddbc0d6f252fb1a6c9c3016c5073e483821e539eccd58de7b9cbab2ac",
+    "_runner/sources/HardStrategicEvaluation.cs": "4b313132fb0d5115cada3dc789a533493f0238766c0f3cc34df5ee2dbbc5736d",
+    "_runner/sources/HardTacticalPolicy.cs": "da9f40ce16a6af8da82534c90f12e241a1eaabdf16871daee717f1a9d460c4b7",
+    "manifest.json": "c7ce582c1cb359d6bc77794cbaa9afc6d1be8852ee5749ed544b718c799f39f3",
+    "expected-profile.json": "cb29cf23348484e449d5abe2359acc7de1ddc67e0c40f1a3290dd89f258a78ad",
+    "public-catalog.json": "ba3168333cc152dbb180c80dc5e1fc0f341391397d8f15938fb341a089431205",
+    "batch_01/protocol.json": "d089628cbd8fa1663f904c493ce534ef3ddcbf38bfb0d8e17ae6e35f3caf81e5",
+    "batch_02/protocol.json": "abec955026770e2c23188071f0ea026f7a29eb7164c55254158c981992df1ff1",
+    "batch_03/protocol.json": "4b1a6c823ed63b6da0b9869031488688c6c994c7b96e44ad28655acd8a28ec6b",
+    "batch_04/protocol.json": "bf3800cf508479a5eaee9b4cce6c0fa5ec4c1864b5162d9c080468545e1f9fcd",
+    "batch_05/protocol.json": "f9e51e3d933e90623386a001e3bac337277dd7d254f10d5114573a0d053502be",
+    "batch_06/protocol.json": "ee1b8ad20d517f6db9cae918b668b6c92e6be8153ebd3e1cc277f9c30eed4106",
+    "batch_07/protocol.json": "bc797a26bc1b39534901e0fd946b1132bd0d03ed2542560b3ea032b7acd3901e",
+    "batch_08/protocol.json": "212b8ec65cfcbac93214876f495eff121ae450332701dcfd0aa1c957e833b43c",
+    "batch_09/protocol.json": "e70bef07170c529aea394e3eeb64dc371c04aace5b95314ee9e841df494d7701"
+  },
+  "longBatchesExecutedByAssistant": 0,
+  "matchups": [
+    "Easy-Normal",
+    "Easy-Hard",
+    "Normal-Hard"
+  ],
+  "replayVerified": false,
+  "trainingEligible": false,
+  "invocation": "Tools/Simulation/Run-BotRoundRobin.ps1"
+}

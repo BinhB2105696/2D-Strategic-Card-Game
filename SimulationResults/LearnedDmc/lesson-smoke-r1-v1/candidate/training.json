@@ -1,0 +1,51 @@
+{
+  "hidden_sizes": [
+    256,
+    128
+  ],
+  "tau": 0.25,
+  "train_seeds": [
+    2026125002
+  ],
+  "validation_seeds": [
+    2026125001
+  ],
+  "train_decisions": 463,
+  "validation_decisions": 339,
+  "epochs": [
+    {
+      "epoch": 1,
+      "mse": 0.20065408945083618,
+      "constant_mse": 0.06943168088669537,
+      "lesson_loss": 0.7122688889503479,
+      "lesson_accuracy": 0.3333333432674408,
+      "validation_loss": 0.271880978345871
+    }
+  ],
+  "initial_checkpoint_sha256": "a6961c31c3cd154566a772107ddeb37f4fd76c987d58593d42079bdf415d46f4",
+  "lessons": {
+    "kind": "missed_certified_lethal",
+    "weight": 0.1,
+    "sources": {
+      "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\lesson-smoke-r1-v1\\collect-easy\\choices.npz": 0,
+      "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\lesson-smoke-r1-v1\\collect-normal\\choices.npz": 0,
+      "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\lesson-smoke-r1-v1\\collect-hard\\choices.npz": 0,
+      "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\lesson-smoke-r1-v1\\verified-lessons.npz": 13
+    },
+    "train_pairs": 7,
+    "validation_pairs": 6,
+    "train_seeds": [
+      2026112350,
+      2026112352,
+      2026112354,
+      2026112358,
+      2026112359
+    ],
+    "validation_seeds": [
+      2026112346,
+      2026112351,
+      2026112356
+    ],
+    "initial_validation_accuracy": 0.1666666716337204
+  }
+}

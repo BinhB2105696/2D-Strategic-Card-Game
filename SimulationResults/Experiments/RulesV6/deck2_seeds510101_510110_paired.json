@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "projectRoot": "D:\\Unity\\Projects\\2D-Strategic-Card-Game",
+  "firstSeed": 510101,
+  "seedCount": 10,
+  "warmupMatches": 2,
+  "detailedMatches": 20,
+  "maxTurns": 200,
+  "maxActions": 10000,
+  "maxMatchSeconds": 360,
+  "decisionWarningMs": 1000,
+  "matchups": [
+    {
+      "deck0": 2,
+      "deck1": 2,
+      "player0Bot": "Hard",
+      "player1Bot": "Normal",
+      "swapBots": true
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "status": "completed",
+  "smoke": false,
+  "fixed_epochs": true,
+  "baseline_sha256": "c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30",
+  "collection": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\v3\\verified-collection.json",
+  "tau": 0.25,
+  "split": {
+    "train": {
+      "seeds": [
+        2026112346,
+        2026112347,
+        2026112348,
+        2026112350,
+        2026112351,
+        2026112352,
+        2026112354,
+        2026112355,
+        2026112356,
+        2026112358,
+        2026112359,
+        2026112360
+      ],
+      "opponents": {
+        "Easy": {
+          "games": 48,
+          "decisions": 2005,
+          "wins_draws_losses": [
+            26,
+            0,
+            22
+          ]
+        },
+        "Normal": {
+          "games": 48,
+          "decisions": 1734,
+          "wins_draws_losses": [
+            12,
+            0,
+            36
+          ]
+        },
+        "Hard": {
+          "games": 48,
+          "decisions": 1909,
+          "wins_draws_losses": [
+            13,
+            0,
+            35
+          ]
+        }
+      }
+    },
+    "validation": {
+      "seeds": [
+        2026112345,
+        2026112349,
+        2026112353,
+        2026112357
+      ],
+      "opponents": {
+        "Easy": {
+          "games": 16,
+          "decisions": 575,
+          "wins_draws_losses": [
+            6,
+            0,
+            10
+          ]
+        },
+        "Normal": {
+          "games": 16,
+          "decisions": 540,
+          "wins_draws_losses": [
+            6,
+            0,
+            10
+          ]
+        },
+        "Hard": {
+          "games": 16,
+          "decisions": 493,
+          "wins_draws_losses": [
+            6,
+            0,
+            10
+          ]
+        }
+      }
+    }
+  },
+  "baseline": {
+    "Easy": {
+      "mse": 2.9014241695404053,
+      "constant_mse": 1.0486112833023071
+    },
+    "Normal": {
+      "mse": 2.6889090538024902,
+      "constant_mse": 0.9999998807907104
+    },
+    "Hard": {
+      "mse": 2.5717504024505615,
+      "constant_mse": 0.9809028506278992
+    },
+    "mean_mse": 2.7206945419311523
+  },
+  "baseline_anchor_top1": 0.6591796875,
+  "epochs": [
+    {
+      "epoch": 1,
+      "scores": {
+        "Easy": {
+          "mse": 1.22493577003479,
+          "constant_mse": 1.0486112833023071
+        },
+        "Normal": {
+          "mse": 1.0756889581680298,
+          "constant_mse": 0.9999998807907104
+        },
+        "Hard": {
+          "mse": 1.0275611877441406,
+          "constant_mse": 0.9809028506278992
+        },
+        "mean_mse": 1.1093953053156536
+      },
+      "anchor_top1": 0.634765625,
+      "seconds": 2.95
+    },
+    {
+      "epoch": 2,
+      "scores": {
+        "Easy": {
+          "mse": 0.9272494912147522,
+          "constant_mse": 1.0486112833023071
+        },
+        "Normal": {
+          "mse": 0.8480486869812012,
+          "constant_mse": 0.9999998807907104
+        },
+        "Hard": {
+          "mse": 0.7983289957046509,
+          "constant_mse": 0.9809028506278992
+        },
+        "mean_mse": 0.8578757246335348
+      },
+      "anchor_top1": 0.6015625,
+      "seconds": 2.98
+    },
+    {
+      "epoch": 3,
+      "scores": {
+        "Easy": {
+          "mse": 0.800899863243103,
+          "constant_mse": 1.0486112833023071
+        },
+        "Normal": {
+          "mse": 0.7627503275871277,
+          "constant_mse": 0.9999998807907104
+        },
+        "Hard": {
+          "mse": 0.7113205790519714,
+          "constant_mse": 0.9809028506278992
+        },
+        "mean_mse": 0.758323589960734
+      },
+      "anchor_top1": 0.6279296875,
+      "seconds": 2.97
+    },
+    {
+      "epoch": 4,
+      "scores": {
+        "Easy": {
+          "mse": 0.7125169038772583,
+          "constant_mse": 1.0486112833023071
+        },
+        "Normal": {
+          "mse": 0.7080061435699463,
+          "constant_mse": 0.9999998807907104
+        },
+        "Hard": {
+          "mse": 0.6584787368774414,
+          "constant_mse": 0.9809028506278992
+        },
+        "mean_mse": 0.693000594774882
+      },
+      "anchor_top1": 0.623046875,
+      "seconds": 3.03
+    },
+    {
+      "epoch": 5,
+      "scores": {
+        "Easy": {
+          "mse": 0.6602100729942322,
+          "constant_mse": 1.0486112833023071
+        },
+        "Normal": {
+          "mse": 0.677527666091919,
+          "constant_mse": 0.9999998807907104
+        },
+        "Hard": {
+          "mse": 0.6251254081726074,
+          "constant_mse": 0.9809028506278992
+        },
+        "mean_mse": 0.6542877157529196
+      },
+      "anchor_top1": 0.6240234375,
+      "seconds": 2.95
+    },
+    {
+      "epoch": 6,
+      "scores": {
+        "Easy": {
+          "mse": 0.6293999552726746,
+          "constant_mse": 1.0486112833023071
+        },
+        "Normal": {
+          "mse": 0.6553524732589722,
+          "constant_mse": 0.9999998807907104
+        },
+        "Hard": {
+          "mse": 0.6028940677642822,
+          "constant_mse": 0.9809028506278992
+        },
+        "mean_mse": 0.6292154987653097
+      },
+      "anchor_top1": 0.630859375,
+      "seconds": 2.89
+    }
+  ],
+  "passed": false,
+  "candidate_epoch": null
+}

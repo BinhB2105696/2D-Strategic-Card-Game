@@ -1,0 +1,87 @@
+{
+  "hidden_sizes": [
+    256,
+    128
+  ],
+  "tau": 0.25,
+  "train_seeds": [
+    2026125202,
+    2026125203,
+    2026125204,
+    2026125205,
+    2026125207,
+    2026125208
+  ],
+  "validation_seeds": [
+    2026125201,
+    2026125206
+  ],
+  "train_decisions": 2947,
+  "validation_decisions": 776,
+  "epochs": [
+    {
+      "epoch": 1,
+      "mse": 0.129316966116582,
+      "constant_mse": 0.19519185741448086,
+      "lesson_loss": 0.8005237579345703,
+      "lesson_accuracy": 0.0,
+      "validation_loss": 0.129316966116582
+    },
+    {
+      "epoch": 2,
+      "mse": 0.13180660688769572,
+      "constant_mse": 0.19519185741448086,
+      "lesson_loss": 0.786059558391571,
+      "lesson_accuracy": 0.02777777798473835,
+      "validation_loss": 0.13180660688769572
+    },
+    {
+      "epoch": 3,
+      "mse": 0.10228957160923284,
+      "constant_mse": 0.19519185741448086,
+      "lesson_loss": 0.7934938669204712,
+      "lesson_accuracy": 0.0,
+      "validation_loss": 0.10228957160923284
+    }
+  ],
+  "initial_checkpoint_sha256": "a6961c31c3cd154566a772107ddeb37f4fd76c987d58593d42079bdf415d46f4",
+  "batch_size": 128,
+  "updates_per_epoch": 24,
+  "lessons": {
+    "kind": "attack_readiness",
+    "weight": 0.0,
+    "sources": {
+      "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\readiness-pilot-r1-v1\\collect-hard-01\\choices.npz": 17,
+      "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\readiness-pilot-r1-v1\\collect-hard-02\\choices.npz": 18,
+      "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\readiness-pilot-r1-v1\\collect-normal-01\\choices.npz": 15,
+      "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\readiness-pilot-r1-v1\\collect-normal-02\\choices.npz": 19,
+      "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\readiness-pilot-r1-v1\\collect-easy-01\\choices.npz": 17,
+      "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\readiness-pilot-r1-v1\\collect-easy-02\\choices.npz": 14,
+      "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\readiness-pilot-r1-v1\\verified-lessons.npz": 15
+    },
+    "train_pairs": 79,
+    "validation_pairs": 36,
+    "train_seeds": [
+      2026112345,
+      2026112347,
+      2026112349,
+      2026112352,
+      2026112353,
+      2026112359,
+      2026125202,
+      2026125203,
+      2026125204,
+      2026125205,
+      2026125207,
+      2026125208
+    ],
+    "validation_seeds": [
+      2026112346,
+      2026112351,
+      2026112356,
+      2026125201,
+      2026125206
+    ],
+    "initial_validation_accuracy": 0.1111111119389534
+  }
+}

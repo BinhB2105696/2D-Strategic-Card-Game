@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "projectRoot": "D:\\Unity\\Projects\\2D-Strategic-Card-Game",
+  "learnedPolicyPath": "SimulationResults/LearnedDmc/readiness-pilot-r1-v1/candidate-readiness/learned-policy-v1.bin",
+  "firstSeed": 2026125301,
+  "seedCount": 8,
+  "warmupMatches": 0,
+  "maxTurns": 200,
+  "maxActions": 10000,
+  "maxMatchSeconds": 180,
+  "decisionWarningMs": 1000,
+  "detailedMatches": 0,
+  "matchups": [
+    {
+      "player0Bot": "Learned",
+      "player1Bot": "Easy",
+      "deck0": 0,
+      "deck1": 0,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "Learned",
+      "player1Bot": "Normal",
+      "deck0": 0,
+      "deck1": 0,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "Learned",
+      "player1Bot": "Hard",
+      "deck0": 0,
+      "deck1": 0,
+      "swapBots": true
+    }
+  ]
+}

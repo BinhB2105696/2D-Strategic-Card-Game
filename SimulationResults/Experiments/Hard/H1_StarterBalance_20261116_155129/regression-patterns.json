@@ -1,0 +1,187 @@
+[
+  {
+    "seed": 420002,
+    "leg": 0,
+    "H0": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    },
+    "H1": {
+      "preparedButSkipMain": [
+        {
+          "sequence": 32,
+          "turn": 3,
+          "readyAttackers": [
+            "sample_stone_guardian"
+          ]
+        }
+      ],
+      "temporaryBuffNoFollowingAttack": []
+    }
+  },
+  {
+    "seed": 420007,
+    "leg": 1,
+    "H0": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    },
+    "H1": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    }
+  },
+  {
+    "seed": 420008,
+    "leg": 0,
+    "H0": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    },
+    "H1": {
+      "preparedButSkipMain": [
+        {
+          "sequence": 270,
+          "turn": 25,
+          "readyAttackers": [
+            "siegebreaker",
+            "sample_stone_guardian"
+          ]
+        },
+        {
+          "sequence": 289,
+          "turn": 27,
+          "readyAttackers": [
+            "siegebreaker",
+            "dawnwing_fairy"
+          ]
+        }
+      ],
+      "temporaryBuffNoFollowingAttack": [
+        {
+          "sequence": 27,
+          "turn": 3,
+          "buff": "fire_dragon",
+          "target": "fire_dragon"
+        }
+      ]
+    }
+  },
+  {
+    "seed": 420021,
+    "leg": 1,
+    "H0": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    },
+    "H1": {
+      "preparedButSkipMain": [
+        {
+          "sequence": 235,
+          "turn": 20,
+          "readyAttackers": [
+            "thorn_bastion",
+            "fire_dragon"
+          ]
+        }
+      ],
+      "temporaryBuffNoFollowingAttack": []
+    }
+  },
+  {
+    "seed": 420030,
+    "leg": 0,
+    "H0": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    },
+    "H1": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    }
+  },
+  {
+    "seed": 420032,
+    "leg": 1,
+    "H0": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    },
+    "H1": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    }
+  },
+  {
+    "seed": 420038,
+    "leg": 1,
+    "H0": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    },
+    "H1": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    }
+  },
+  {
+    "seed": 420042,
+    "leg": 0,
+    "H0": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    },
+    "H1": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    }
+  },
+  {
+    "seed": 420047,
+    "leg": 1,
+    "H0": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    },
+    "H1": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    }
+  },
+  {
+    "seed": 420048,
+    "leg": 1,
+    "H0": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    },
+    "H1": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    }
+  },
+  {
+    "seed": 420057,
+    "leg": 0,
+    "H0": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    },
+    "H1": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    }
+  },
+  {
+    "seed": 420059,
+    "leg": 1,
+    "H0": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    },
+    "H1": {
+      "preparedButSkipMain": [],
+      "temporaryBuffNoFollowingAttack": []
+    }
+  }
+]

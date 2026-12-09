@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "datasetId": "pilot_rules-v4_ai-v2_20261115_140759_75f9ed04",
+  "status": "replay-verified and structurally validated",
+  "purpose": "pipeline smoke only, not held-out evaluation",
+  "rulesVersion": 4,
+  "catalogVersion": 4,
+  "aiSchema": 2,
+  "sourceFingerprint": "e0e8ceccdeb1ea3d9081c783c28afb4058d05a89ef1ac4b7471de27d5b57f771",
+  "catalogFingerprint": "c0267e994f56220bd5a320da48c3b1afd4ae20804f4c82ac1a116185cb25c7b4",
+  "sourceRun": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v4\\catalog-v4\\ai-v2\\20261115_140759_75f9ed04",
+  "validationReport": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v4\\catalog-v4\\ai-v2\\20261115_140759_75f9ed04\\replay\\20261115_142220_editor_6085b37c\\validation\\20261115_143731_3e695424\\report.json",
+  "verifiedEpisodeManifest": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v4\\catalog-v4\\ai-v2\\20261115_140759_75f9ed04\\replay\\20261115_142220_editor_6085b37c\\validation\\20261115_143731_3e695424\\dataset-manifest.json",
+  "coverageReport": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v4\\catalog-v4\\ai-v2\\20261115_140759_75f9ed04\\replay\\20261115_142220_editor_6085b37c\\validation\\20261115_143731_3e695424\\coverage.json",
+  "episodes": 12,
+  "transitions": 1203,
+  "normalTeacherTransitions": 620,
+  "easyTransitions": 583,
+  "teacherFilter": "Use transition.player with per-episode bot0/bot1 labels in the verified episode manifest. Easy transitions are not Normal labels.",
+  "rawExportsCopied": false
+}

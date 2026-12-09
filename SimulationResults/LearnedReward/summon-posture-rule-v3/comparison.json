@@ -1,0 +1,70 @@
+{
+  "policySha256": "c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30",
+  "matched_games": 48,
+  "first_seed": 2026126101,
+  "reference_run": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\summon-posture-rule-v1\\with-rule\\raw\\attempt-01",
+  "new_run": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\summon-posture-rule-v3\\with-rule\\raw\\attempt-01",
+  "reference_build": "e9ffcf94825649a157c53a298a243a79318a25b4d0dce4e9da46192a92ed8092",
+  "new_build": "b736ac1bcf63bdc6978937a90eb178591c0b8e6597e1433dc7954e2d057bddb7",
+  "opponents": {
+    "Easy": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "energy_rule_wins": 9,
+      "dmc_wins": 9,
+      "paired_seed_block_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "Normal": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "energy_rule_wins": 4,
+      "dmc_wins": 4,
+      "paired_seed_block_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "Hard": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "energy_rule_wins": 4,
+      "dmc_wins": 4,
+      "paired_seed_block_95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "posture_checks": {
+    "Easy": {
+      "games_with_confirmed_first_swap": 3,
+      "reference_attack_summons": 3,
+      "new_attack_summons": 0,
+      "reference_eligible_summons": 40,
+      "new_eligible_summons": 40,
+      "wins_gained": 0,
+      "wins_lost": 0
+    },
+    "Normal": {
+      "games_with_confirmed_first_swap": 3,
+      "reference_attack_summons": 3,
+      "new_attack_summons": 0,
+      "reference_eligible_summons": 39,
+      "new_eligible_summons": 39,
+      "wins_gained": 0,
+      "wins_lost": 0
+    },
+    "Hard": {
+      "games_with_confirmed_first_swap": 4,
+      "reference_attack_summons": 4,
+      "new_attack_summons": 0,
+      "reference_eligible_summons": 45,
+      "new_eligible_summons": 45,
+      "wins_gained": 0,
+      "wins_lost": 0
+    }
+  }
+}

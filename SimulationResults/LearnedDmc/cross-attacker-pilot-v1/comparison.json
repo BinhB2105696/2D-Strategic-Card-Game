@@ -1,0 +1,56 @@
+{
+  "policySha256": "c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30",
+  "bonus": 2.3,
+  "firstSeed": 2026123001,
+  "seedCount": 50,
+  "opponents": {
+    "Easy": {
+      "completed_pairs": 200,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 103,
+      "paired_seed_block_95": [
+        0.0,
+        0.0
+      ],
+      "ranked_wins": 103,
+      "changed_decisions": 45,
+      "games_with_changes": 34
+    },
+    "Normal": {
+      "completed_pairs": 200,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 71,
+      "paired_seed_block_95": [
+        0.0,
+        0.015
+      ],
+      "ranked_wins": 72,
+      "changed_decisions": 33,
+      "games_with_changes": 29
+    },
+    "Hard": {
+      "completed_pairs": 200,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 66,
+      "paired_seed_block_95": [
+        0.0,
+        0.0
+      ],
+      "ranked_wins": 66,
+      "changed_decisions": 23,
+      "games_with_changes": 17
+    }
+  },
+  "runs": {
+    "control-01": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-pilot-v1\\control-01\\raw\\attempt-01",
+    "ranked-01": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-pilot-v1\\ranked-01\\raw\\attempt-01",
+    "control-02": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-pilot-v1\\control-02\\raw\\attempt-01",
+    "ranked-02": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-pilot-v1\\ranked-02\\raw\\attempt-01",
+    "control-03": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-pilot-v1\\control-03\\raw\\attempt-01",
+    "ranked-03": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-pilot-v1\\ranked-03\\raw\\attempt-01",
+    "control-04": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-pilot-v1\\control-04\\raw\\attempt-01",
+    "ranked-04": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-pilot-v1\\ranked-04\\raw\\attempt-01",
+    "control-05": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-pilot-v1\\control-05\\raw\\attempt-01",
+    "ranked-05": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-pilot-v1\\ranked-05\\raw\\attempt-01"
+  }
+}

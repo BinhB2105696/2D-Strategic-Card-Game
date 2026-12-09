@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "name": "hard_normal_main_v2",
+  "sourceRevision": "41057b2ae9a22968e247e074cbe8fa8e9ae412db",
+  "sourceFingerprint": "f3483ac014168891ba1362159e299e2e32c1aa7f50ac69368b927c193ef6ed66",
+  "rulesVersion": 6,
+  "catalogVersion": 4,
+  "aiSchema": 3,
+  "decks": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "policy": "Hard vs Normal, equal deck, both seats; sequential shards",
+  "plannedMatches": 280.0,
+  "splitSeeds": {
+    "train": [
+      610101,
+      610102,
+      610103,
+      610104,
+      610105,
+      610106,
+      610107,
+      610108,
+      610109,
+      610110,
+      610111,
+      610112,
+      610113,
+      610114,
+      610115,
+      610116,
+      610117,
+      610118,
+      610119,
+      610120
+    ],
+    "validation": [
+      620001,
+      620002,
+      620003,
+      620004
+    ],
+    "test": [
+      630001,
+      630002,
+      630003,
+      630004
+    ]
+  },
+  "shards": [
+    {
+      "id": "train_610101_610102",
+      "split": "train",
+      "firstSeed": 610101,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\train_610101_610102.json"
+    },
+    {
+      "id": "train_610103_610104",
+      "split": "train",
+      "firstSeed": 610103,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\train_610103_610104.json"
+    },
+    {
+      "id": "train_610105_610106",
+      "split": "train",
+      "firstSeed": 610105,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\train_610105_610106.json"
+    },
+    {
+      "id": "train_610107_610108",
+      "split": "train",
+      "firstSeed": 610107,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\train_610107_610108.json"
+    },
+    {
+      "id": "train_610109_610110",
+      "split": "train",
+      "firstSeed": 610109,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\train_610109_610110.json"
+    },
+    {
+      "id": "train_610111_610112",
+      "split": "train",
+      "firstSeed": 610111,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\train_610111_610112.json"
+    },
+    {
+      "id": "train_610113_610114",
+      "split": "train",
+      "firstSeed": 610113,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\train_610113_610114.json"
+    },
+    {
+      "id": "train_610115_610116",
+      "split": "train",
+      "firstSeed": 610115,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\train_610115_610116.json"
+    },
+    {
+      "id": "train_610117_610118",
+      "split": "train",
+      "firstSeed": 610117,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\train_610117_610118.json"
+    },
+    {
+      "id": "train_610119_610120",
+      "split": "train",
+      "firstSeed": 610119,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\train_610119_610120.json"
+    },
+    {
+      "id": "validation_620001_620002",
+      "split": "validation",
+      "firstSeed": 620001,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\validation_620001_620002.json"
+    },
+    {
+      "id": "validation_620003_620004",
+      "split": "validation",
+      "firstSeed": 620003,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\validation_620003_620004.json"
+    },
+    {
+      "id": "test_630001_630002",
+      "split": "test",
+      "firstSeed": 630001,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\test_630001_630002.json"
+    },
+    {
+      "id": "test_630003_630004",
+      "split": "test",
+      "firstSeed": 630003,
+      "seedCount": 2,
+      "matches": 20,
+      "config": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\TrainingCollections\\hard_normal_main_v2_41057b2\\configs\\test_630003_630004.json"
+    }
+  ]
+}

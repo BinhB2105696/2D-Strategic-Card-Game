@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "projectRoot": "D:\\Unity\\Projects\\2D-Strategic-Card-Game",
+  "learnedPolicyPath": "SimulationResults/LearnedDmc/fresh-256-r001/candidate/learned-policy-v1.bin",
+  "firstSeed": 2026125201,
+  "seedCount": 4,
+  "warmupMatches": 0,
+  "maxTurns": 200,
+  "maxActions": 10000,
+  "maxMatchSeconds": 180,
+  "decisionWarningMs": 1000,
+  "detailedMatches": 16,
+  "matchups": [
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Hard",
+      "deck0": 0,
+      "deck1": 0,
+      "swapBots": true
+    },
+    {
+      "player0Bot": "LearnedTrain",
+      "player1Bot": "Hard",
+      "deck0": 1,
+      "deck1": 1,
+      "swapBots": true
+    }
+  ],
+  "learnerExplorationSeed": 81001,
+  "learnerEpsilonGreedy": 0.08
+}

@@ -1,0 +1,74 @@
+{
+  "label": "H3",
+  "purpose": "five deliberately selected H0-win/H2-loss regressions; no overall strength or win-rate inference",
+  "completed": 5,
+  "finished": 5,
+  "hardWins": 3,
+  "easyWins": 2,
+  "errors": 0,
+  "truncated": 0,
+  "integrity": {
+    "frozenPayload": "PASS",
+    "resultTraceDiagnosticsCompletionHashes": "5/5 PASS",
+    "protectedSourceHashes": "80/80 unchanged"
+  },
+  "cases": [
+    {
+      "seed": 420033,
+      "leg": 1,
+      "H0": "win",
+      "H2": "loss",
+      "H3": "win",
+      "H3turns": 11,
+      "finding": "Recovered: Sky Sage summoned turn5, its draw ability activated turn7 and9; later adds Siegebreaker. Correlation with intended engine valuation, not an isolated causal ablation."
+    },
+    {
+      "seed": 420038,
+      "leg": 1,
+      "H0": "win",
+      "H2": "loss",
+      "H3": "win",
+      "H3turns": 26,
+      "finding": "Recovered: retains Bloodfang into midgame, later rebuilds with Thorn/Siegebreaker and wins turn26. No single change proven sufficient."
+    },
+    {
+      "seed": 420048,
+      "leg": 1,
+      "H0": "win",
+      "H2": "loss",
+      "H3": "loss",
+      "H3turns": 14,
+      "finding": "Still loses. Squire correctly summoned Defense turn3 and attacks turn5, confirming the original forecast symptom is fixed. Turn5 Herald switches Defense and only Squire/Thorn attack; H0 healed Herald and attacked with all3. Full-turn stance/heal/attack coordination remains a candidate, not a proven sole cause."
+    },
+    {
+      "seed": 420057,
+      "leg": 0,
+      "H0": "win",
+      "H2": "loss",
+      "H3": "win",
+      "H3turns": 20,
+      "finding": "Recovered: deploys2 Basic materials then summons Sky Sage within turn4, activates draw ability turn4/6/8 and wins turn20. Concrete hand-plus-board upgrade sequence observed."
+    },
+    {
+      "seed": 420059,
+      "leg": 1,
+      "H0": "win",
+      "H2": "loss",
+      "H3": "loss",
+      "H3turns": 11,
+      "finding": "Still loses. Turn4 attacks Squire while opposing Sage remains; Fire Dragon is recovered from Defense at turn6, but board is empty by turn8 and game ends turn11. Survival and enemy-threat/target sequencing require further review; no unique causal action established."
+    }
+  ],
+  "performance": {
+    "hardDecisions": 325,
+    "meanDecisionMs": 81.95460738461539,
+    "p95DecisionMs": 194.2426,
+    "maxDecisionMs": 301.7969,
+    "sumMatchSeconds": 36.3765001
+  },
+  "replayVerified": false,
+  "trainingEligible": false,
+  "nextProposal": "Study the2 remaining cases for joint stance/heal/attack preparation and survival/threat targeting before further changes. This selected5-case run cannot identify regressions elsewhere.",
+  "newBotChanges": false,
+  "additionalMatchesRun": 0
+}

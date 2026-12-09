@@ -1,0 +1,16 @@
+{
+    "label":  "H3-vs-Normal",
+    "completed":  40,
+    "planned":  40,
+    "finished":  40,
+    "hardWins":  27,
+    "opponentWins":  13,
+    "easyWins":  0,
+    "normalWins":  13,
+    "draws":  0,
+    "truncated":  0,
+    "errors":  0,
+    "hardWinRateAllAttempts":  0.675,
+    "replayVerified":  false,
+    "trainingEligible":  false
+}

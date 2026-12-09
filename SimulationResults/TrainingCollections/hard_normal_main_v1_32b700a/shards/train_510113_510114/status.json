@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "train_510113_510114",
+  "stage": "validated",
+  "run": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v4\\catalog-v4\\ai-v2\\20261118_030935_e22c889a",
+  "replay": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v4\\catalog-v4\\ai-v2\\20261118_030935_e22c889a\\replay\\20261118_032032_powershell_8d8434ce",
+  "validation": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v4\\catalog-v4\\ai-v2\\20261118_030935_e22c889a\\replay\\20261118_032032_powershell_8d8434ce\\validation\\20261118_032155_ec429826"
+}

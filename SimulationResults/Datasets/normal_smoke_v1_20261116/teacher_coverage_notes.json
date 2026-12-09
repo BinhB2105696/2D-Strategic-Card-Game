@@ -1,0 +1,6 @@
+{
+  "card_id": "energy_venom",
+  "multi_choice_states_with_legal_activation": 102,
+  "selected_activations": 0,
+  "note": "Teacher behavior diagnostic, not evidence of a rule bug."
+}

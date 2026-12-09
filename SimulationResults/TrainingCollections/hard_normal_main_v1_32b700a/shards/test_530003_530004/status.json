@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "test_530003_530004",
+  "stage": "validated",
+  "run": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v4\\catalog-v4\\ai-v2\\20261118_052708_81df2814",
+  "replay": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v4\\catalog-v4\\ai-v2\\20261118_052708_81df2814\\replay\\20261118_054401_powershell_9de899d0",
+  "validation": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v4\\catalog-v4\\ai-v2\\20261118_052708_81df2814\\replay\\20261118_054401_powershell_9de899d0\\validation\\20261118_054545_2b870e06",
+  "attempts": [
+    {
+      "run": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v4\\catalog-v4\\ai-v2\\20261118_045610_3b1dfb54",
+      "replay": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v4\\catalog-v4\\ai-v2\\20261118_045610_3b1dfb54\\replay\\20261118_051204_powershell_11cb0633",
+      "reason": "19/20 Finished; s2_seed530003_leg0 reached the 180-second TimeLimit at turn 70. Excluded from training/test data."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "coverage": {
+    "train": {},
+    "held_out": {
+      "one_hit_survival": 1
+    },
+    "independent": {}
+  },
+  "trained": false,
+  "held_out_seeds": [
+    2026112353
+  ],
+  "passed": false,
+  "metrics": {
+    "train": {},
+    "held_out": {
+      "one_hit_survival": {
+        "All": {
+          "cases": 1,
+          "before": 0,
+          "after": 0,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 0,
+          "newly_selects_summon": 0
+        },
+        "Easy": {
+          "cases": 1,
+          "before": 0,
+          "after": 0,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 0,
+          "newly_selects_summon": 0
+        }
+      }
+    },
+    "independent": {}
+  },
+  "anchor_top1": [
+    0.6591796875,
+    0.6591796875
+  ]
+}

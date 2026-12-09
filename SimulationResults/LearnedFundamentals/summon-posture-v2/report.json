@@ -1,0 +1,118 @@
+{
+  "coverage": {
+    "train": {
+      "one_hit_survival": 15
+    },
+    "held_out": {
+      "one_hit_survival": 6
+    },
+    "independent": {
+      "one_hit_survival": 18
+    }
+  },
+  "trained": false,
+  "held_out_seeds": [
+    2026112345,
+    2026112353,
+    2026112358
+  ],
+  "passed": false,
+  "metrics": {
+    "train": {
+      "one_hit_survival": {
+        "All": {
+          "cases": 15,
+          "before": 5,
+          "after": 5,
+          "preferred_in_full_list_before": 2,
+          "preferred_in_full_list_after": 2,
+          "newly_selects_this_pair": 0
+        },
+        "Easy": {
+          "cases": 7,
+          "before": 0,
+          "after": 0,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 0,
+          "newly_selects_this_pair": 0
+        },
+        "Normal": {
+          "cases": 5,
+          "before": 3,
+          "after": 3,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 0,
+          "newly_selects_this_pair": 0
+        },
+        "Hard": {
+          "cases": 3,
+          "before": 2,
+          "after": 2,
+          "preferred_in_full_list_before": 2,
+          "preferred_in_full_list_after": 2,
+          "newly_selects_this_pair": 0
+        }
+      }
+    },
+    "held_out": {
+      "one_hit_survival": {
+        "All": {
+          "cases": 6,
+          "before": 3,
+          "after": 3,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 0,
+          "newly_selects_this_pair": 0
+        },
+        "Easy": {
+          "cases": 4,
+          "before": 2,
+          "after": 2,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 0,
+          "newly_selects_this_pair": 0
+        },
+        "Normal": {
+          "cases": 1,
+          "before": 0,
+          "after": 0,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 0,
+          "newly_selects_this_pair": 0
+        },
+        "Hard": {
+          "cases": 1,
+          "before": 1,
+          "after": 1,
+          "preferred_in_full_list_before": 0,
+          "preferred_in_full_list_after": 0,
+          "newly_selects_this_pair": 0
+        }
+      }
+    },
+    "independent": {
+      "one_hit_survival": {
+        "All": {
+          "cases": 18,
+          "before": 8,
+          "after": 8,
+          "preferred_in_full_list_before": 2,
+          "preferred_in_full_list_after": 2,
+          "newly_selects_this_pair": 0
+        },
+        "Normal": {
+          "cases": 18,
+          "before": 8,
+          "after": 8,
+          "preferred_in_full_list_before": 2,
+          "preferred_in_full_list_after": 2,
+          "newly_selects_this_pair": 0
+        }
+      }
+    }
+  },
+  "anchor_top1": [
+    0.6591796875,
+    0.6591796875
+  ]
+}

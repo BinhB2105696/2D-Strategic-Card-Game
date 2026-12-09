@@ -1,0 +1,50 @@
+{
+  "opponent": "Normal",
+  "hardVersion": {
+    "algorithm": "ismcts-H4-exposure-v1",
+    "baselineImprovementMargin": 0.005,
+    "hiddenPrior": "uniform-public-catalog-with-copy-limits",
+    "iterations": 96,
+    "ownDeckPrior": "initial-deck-minus-observed-owned-cards",
+    "pairedRootSampling": true,
+    "policySeed": 76164401,
+    "responseRoots": "Normal fallback",
+    "rolloutSteps": 64,
+    "rootHeuristicCandidates": 12,
+    "tactics": "prospective-passives-hand-board-upgrades-draw-exposure-v4",
+    "treeDepth": 6,
+    "turnHorizon": 2
+  },
+  "plannedMatches": 120,
+  "pairedSeeds": 60,
+  "hardSeatByLeg": [
+    0,
+    1
+  ],
+  "deckBothSeats": "Starter Balance v4",
+  "seedRanges": [
+    [
+      420001,
+      420020
+    ],
+    [
+      420021,
+      420040
+    ],
+    [
+      420041,
+      420060
+    ]
+  ],
+  "purpose": "paired development comparison of H4 exposure-aware posture against frozen H3 and Normal",
+  "priorH3EasyResults": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H3_FiveRegressions_20261116_123457\\analysis.json",
+  "H0EasyBaseline": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H0_StarterBalance_20261116_144210\\analysis.json",
+  "H2EasyBaseline": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H2_StarterBalance_20261116_181012\\analysis.json",
+  "evaluationLimits": [
+    "Previously inspected development seeds; not held-out.",
+    "Different opponents mean the same seed does not guarantee identical later draw histories.",
+    "Paired seat swaps help measure seat/starting-hand sensitivity."
+  ],
+  "replayVerified": false,
+  "trainingEligible": false
+}

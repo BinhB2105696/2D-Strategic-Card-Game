@@ -1,0 +1,36 @@
+{
+  "opponents": {
+    "Easy": {
+      "completed_pairs": 2,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 2,
+      "dmc_wins": 0,
+      "paired_seed_block_95": null
+    },
+    "Normal": {
+      "completed_pairs": 2,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 2,
+      "dmc_wins": 0,
+      "paired_seed_block_95": null
+    },
+    "Hard": {
+      "completed_pairs": 2,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 0,
+      "dmc_wins": 0,
+      "paired_seed_block_95": null
+    }
+  },
+  "eval_seed": 2026121901,
+  "eval_seeds": 1,
+  "smoke": true,
+  "hidden_sizes": [
+    256,
+    128
+  ],
+  "runs": {
+    "eval-reward-v1": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261121_050716_5652db2b",
+    "eval-dmc": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261121_050928_217a1c1c"
+  }
+}

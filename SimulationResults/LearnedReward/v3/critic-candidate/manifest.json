@@ -1,0 +1,1405 @@
+{
+  "sources": [
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112345_leg0.jsonl",
+      "trace_sha256": "f74cc5a45f134001fdf11af0ec0cfdb53a78a4752d0aa8f24c3abbcc4e2b0ffc",
+      "replay_sha256": "694604e2dec88d3b0fcfcee25cba6465969ff82febda22215b50129b0a347e36",
+      "match_id": "s0_seed2026112345_leg0",
+      "seed": 2026112345
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112345_leg1.jsonl",
+      "trace_sha256": "b9009cde148b569d06ddc5637a14ae339fcbc24591817366224a76cf4b94ce12",
+      "replay_sha256": "0c7cccb4064749f383590361d93fd41c8d4e98d95b26826d0b3080f303c404e4",
+      "match_id": "s0_seed2026112345_leg1",
+      "seed": 2026112345
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112346_leg0.jsonl",
+      "trace_sha256": "7d761795edbc11c84586093d9d06e23fa0d8d6d360e8563f08825f1363ee3e23",
+      "replay_sha256": "61d789ee523a0aba250f6cbfd11c2d9dd34d95c10edc752050c8384493e07178",
+      "match_id": "s0_seed2026112346_leg0",
+      "seed": 2026112346
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112346_leg1.jsonl",
+      "trace_sha256": "b90dbdcd4610c9cd3b1e00b57d302626a80983f321fedc6e497ffd5cfb5d709b",
+      "replay_sha256": "ee225138c23a30537f07be7fffaabb7daaf382ee4492482538e4381903078564",
+      "match_id": "s0_seed2026112346_leg1",
+      "seed": 2026112346
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112347_leg0.jsonl",
+      "trace_sha256": "37f46f3dc61abca21603e8272750d79b1c7b65a25ba8e6ac6e33ee2692533e93",
+      "replay_sha256": "471bf7cf6b882d78fdf4f53e65b66b1f65f41860aa75aab6680dcfcaf04fb480",
+      "match_id": "s0_seed2026112347_leg0",
+      "seed": 2026112347
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112347_leg1.jsonl",
+      "trace_sha256": "d7a8dd0446eb3684036a98b1fe22ec2e1f4b49530a1ccd238f73db826ec72eeb",
+      "replay_sha256": "00fe99f4b3eef89857f35c962892c5a32e6aa10bce5f1e75f874b647a9b67f21",
+      "match_id": "s0_seed2026112347_leg1",
+      "seed": 2026112347
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112348_leg0.jsonl",
+      "trace_sha256": "0cb506e7c176f25fa3c5f602a99a2ac3dfbd67205135763ad49155870953d25f",
+      "replay_sha256": "97691aa427989d414c7a7895a3ce6b2fd5f252192a2b08d919b4208b74b5c1fe",
+      "match_id": "s0_seed2026112348_leg0",
+      "seed": 2026112348
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112348_leg1.jsonl",
+      "trace_sha256": "b427c9c847972b9ae3c12f21c5f74974eabdb4339a424c7ec84a5f83245faacb",
+      "replay_sha256": "ce1a263db9e038b7518ecf8a35729d3ace1b339ada1db5336aa45f0b335d39ca",
+      "match_id": "s0_seed2026112348_leg1",
+      "seed": 2026112348
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112349_leg0.jsonl",
+      "trace_sha256": "6095a124954e600b6451cc5c5e9da2a94b80f3cf31e8e53b4a78f20864cfdd8c",
+      "replay_sha256": "23fb357521c1b76da426a102a570d842f222b3b5dfab9898b7522214a3dbb8bf",
+      "match_id": "s0_seed2026112349_leg0",
+      "seed": 2026112349
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112349_leg1.jsonl",
+      "trace_sha256": "f5f43aa4b9b6990e3463c7e4f2a78a25431914500f5c8d2ce2f71646fc72254a",
+      "replay_sha256": "0dcff476f5133b1a5df6297d91dc98eef37376c01f6b4bfb8c7d7bae2db58fce",
+      "match_id": "s0_seed2026112349_leg1",
+      "seed": 2026112349
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112350_leg0.jsonl",
+      "trace_sha256": "ca7457e49ed523b9b6aa89d585041b145114688292e126d3b165e8afbc0f3b06",
+      "replay_sha256": "b1f36a0c3ab28f0916a09de875e5b779a89c7605b691415c8d1fe43da125d0bc",
+      "match_id": "s0_seed2026112350_leg0",
+      "seed": 2026112350
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112350_leg1.jsonl",
+      "trace_sha256": "334ad0479d849c8f54824c8969df997f2e57ffa78f998fdfb3cf0181ac5ac1d5",
+      "replay_sha256": "0b90ca9384c840db693d794c9730eeb2162ac53b9d9df003ed2b719a15acb3d4",
+      "match_id": "s0_seed2026112350_leg1",
+      "seed": 2026112350
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112351_leg0.jsonl",
+      "trace_sha256": "6e12ef215979aec73afee7f00efd9641ca34d8077b13c86bf871aa5d94dc50b8",
+      "replay_sha256": "706a47fa31a86f3456d22d2df05e81e5fa763a62489a89909ec7f8b316bc8806",
+      "match_id": "s0_seed2026112351_leg0",
+      "seed": 2026112351
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112351_leg1.jsonl",
+      "trace_sha256": "f6e4610902e3f8614045eedd7ebd1c5a6bf0d4b308a0b227887d1261cc2e9e7d",
+      "replay_sha256": "389248fda4af93d20044ef53504e06b2fba5cbdd565980d8268a17e2b2fed3a1",
+      "match_id": "s0_seed2026112351_leg1",
+      "seed": 2026112351
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112352_leg0.jsonl",
+      "trace_sha256": "72c53f3eb1137497b70ca8f9e7b09c1a265b05f1cce977c45f071370fde19ac8",
+      "replay_sha256": "f9f4e074c1b631b2e027db8cdd979e4808476a07816e2c914ff30cea15998747",
+      "match_id": "s0_seed2026112352_leg0",
+      "seed": 2026112352
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112352_leg1.jsonl",
+      "trace_sha256": "dbb3bc25a458b47fbdfa9ca858b54ec37215934d2b621f34d35ba134bbc9dffd",
+      "replay_sha256": "beeab09191f82801e0d5c2785b32c1dfdd6de0c66e1a0ddf637659b38b4d48ef",
+      "match_id": "s0_seed2026112352_leg1",
+      "seed": 2026112352
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112353_leg0.jsonl",
+      "trace_sha256": "74d97dd5859477f5ff16caae82f39f8e259dec8444872bafa87954434dd85245",
+      "replay_sha256": "7231fd1a20df1e01c83425a4af2569b842e86d781a2c469e791d9aa85130bf65",
+      "match_id": "s0_seed2026112353_leg0",
+      "seed": 2026112353
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112353_leg1.jsonl",
+      "trace_sha256": "0b002cb297e9e6fa4d29e9c3020196da03731bf80c8357ace3a2432cc0df26c5",
+      "replay_sha256": "525be6a2ae9ddb323712e45ff8be00d98aa7488f75e25d6757b3ef9cd6c85faf",
+      "match_id": "s0_seed2026112353_leg1",
+      "seed": 2026112353
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112354_leg0.jsonl",
+      "trace_sha256": "9b8d871ee2ecb1cba15d662f256ff9fd3da4487ea389ddf628572938a06fa8dd",
+      "replay_sha256": "3bd5cea4e093a41c4fb38b60b2c9688919385df4e6c453a433d1f763ab268323",
+      "match_id": "s0_seed2026112354_leg0",
+      "seed": 2026112354
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112354_leg1.jsonl",
+      "trace_sha256": "2d9f3b2b98779da8266038a17613ef5a929d7add1d482c81d5f4f07b4996c2f5",
+      "replay_sha256": "14e119a57edcfab625c9e62d20649ef5f800a14bcb05a870511cbd51af542103",
+      "match_id": "s0_seed2026112354_leg1",
+      "seed": 2026112354
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112355_leg0.jsonl",
+      "trace_sha256": "e395cf200112ff22ad67a9cca4c5653316138b97685bd97502ae05d529f24237",
+      "replay_sha256": "9e0651cfcd7a71bc33fc4abeada7a359c9db2a55eb4cbb0c25ac143c75472fe3",
+      "match_id": "s0_seed2026112355_leg0",
+      "seed": 2026112355
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112355_leg1.jsonl",
+      "trace_sha256": "ff42f3ecb7ed1f4339104380f33e9f4b108de2c49f9e122801fbc50675f7590e",
+      "replay_sha256": "188dfabbbe50cfdbc027cd72217b73962f70c9b895c2d31b6596a8d86f28d7fe",
+      "match_id": "s0_seed2026112355_leg1",
+      "seed": 2026112355
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112356_leg0.jsonl",
+      "trace_sha256": "13348a9029cd64e4a2c5764844f48b3082a2ce122f4b15430070f01c90e7abb4",
+      "replay_sha256": "654dd3a500d493bb402a6939beaaad2568d4d4948697018361ae814b28fc9ca4",
+      "match_id": "s0_seed2026112356_leg0",
+      "seed": 2026112356
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112356_leg1.jsonl",
+      "trace_sha256": "441bd106de7bc58741c0088c1ef300bcee0dafdbd6b3bf13438ba51557bfc0d1",
+      "replay_sha256": "51a76d6c4e3360b885efeadc33925fcfb39205900e791ecb029a4141750da4e0",
+      "match_id": "s0_seed2026112356_leg1",
+      "seed": 2026112356
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112357_leg0.jsonl",
+      "trace_sha256": "8ee451f27bb48aade1506a72a4e00d2507f9dd70f5979b8e90637c47ea427bf7",
+      "replay_sha256": "c9bb84195f377aaa9be0aac876d5898f17202698bed9c5e7c73b999bb8ed851f",
+      "match_id": "s0_seed2026112357_leg0",
+      "seed": 2026112357
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112357_leg1.jsonl",
+      "trace_sha256": "69d046803a43d5ae0c5957ea915fea03396086b5adb2de52f436f1a591253484",
+      "replay_sha256": "f53baf45fa98a38a1399c80ca5df996b4db07c583efda1087147435cacbe4a24",
+      "match_id": "s0_seed2026112357_leg1",
+      "seed": 2026112357
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112358_leg0.jsonl",
+      "trace_sha256": "d20247d59ef7a27457670d2261968dc87218c691027723615ffceffba247377f",
+      "replay_sha256": "471616873dcb93894e683b77357df93465b79e156f0a9448bd7504696d1541b3",
+      "match_id": "s0_seed2026112358_leg0",
+      "seed": 2026112358
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112358_leg1.jsonl",
+      "trace_sha256": "d9e53e43d98ff9f5edb421053a060e3068e33720fc1b4df91d9133d8d64a3b88",
+      "replay_sha256": "65e36bfee6eb17c0dcb607e124abfd85a4efc7b60112688a130448c1a89663b8",
+      "match_id": "s0_seed2026112358_leg1",
+      "seed": 2026112358
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112359_leg0.jsonl",
+      "trace_sha256": "694cd76d55a75514777a834885f3b668248a46a5709b7df1033bc9214188dcb1",
+      "replay_sha256": "e1582ed583bd1cedc0a514a158f9304cd4d9650b7fab597a8c89dfacd7e63fbd",
+      "match_id": "s0_seed2026112359_leg0",
+      "seed": 2026112359
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112359_leg1.jsonl",
+      "trace_sha256": "28d13a53ad591c369deb332f9260d8b025ad681257abc9cf05f80ae2ea34eb70",
+      "replay_sha256": "abd911c09820ad726d32c9d63434931429905f82f24780aa6608c59804dd0768",
+      "match_id": "s0_seed2026112359_leg1",
+      "seed": 2026112359
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112360_leg0.jsonl",
+      "trace_sha256": "096630c5d882b420fbce68c15cce004973ce87145cb187de753179435e3ea45d",
+      "replay_sha256": "b0d11ba12c3529ba6ce2e7d62fbfcbd149d00ed08469894156c8ddfe4d3b626c",
+      "match_id": "s0_seed2026112360_leg0",
+      "seed": 2026112360
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s0_seed2026112360_leg1.jsonl",
+      "trace_sha256": "0317ef33ca7bcf9e6ec174d4c254a051168c37ee372ec25aa342a294dca41609",
+      "replay_sha256": "e08c1e6f8abe673e88755a4023f44fda283b43b364df80c94461b4a426e3303d",
+      "match_id": "s0_seed2026112360_leg1",
+      "seed": 2026112360
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112345_leg0.jsonl",
+      "trace_sha256": "10a13d42c7638f094e19ec9a5acd8ed9690589b70d7432232a9423f1e443a3d4",
+      "replay_sha256": "f258321171c88746b8a13fe844ffad3b556bd3529e7eaf8f2ce7b898f5c0d6fe",
+      "match_id": "s1_seed2026112345_leg0",
+      "seed": 2026112345
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112345_leg1.jsonl",
+      "trace_sha256": "b58ffd35924e6759a581be1220979cd3756b1ba031c4d33c826f7453e1372b10",
+      "replay_sha256": "4181220be3a82de0de36724ff9e4516cdd49ef09d56bac4c3fdd852c92b1a66b",
+      "match_id": "s1_seed2026112345_leg1",
+      "seed": 2026112345
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112346_leg0.jsonl",
+      "trace_sha256": "f839f459c7bccb5b663e73cd8f26ffab8c9a5d00a2f6d2d776cbf9667c55b071",
+      "replay_sha256": "16dd89a8d559418ce37ed290e9d37be1be4daa6cc907518b48f3e91c51ce3ec8",
+      "match_id": "s1_seed2026112346_leg0",
+      "seed": 2026112346
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112346_leg1.jsonl",
+      "trace_sha256": "6e841d5d5e4f139ae8ba0c47f2299c6f1e5df68ed399a9ae8d379e5dd5fecb55",
+      "replay_sha256": "d18e114e53f3c6b237b72c14d7083736e4b801b97debb64a29bfd985eeafc46b",
+      "match_id": "s1_seed2026112346_leg1",
+      "seed": 2026112346
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112347_leg0.jsonl",
+      "trace_sha256": "c92bc6755a7db565ef0d38a2b6ffbce19edd9a85445ca65d66bc39526fbd1033",
+      "replay_sha256": "df0f740fc8676b9eed095e985a6aa4a2328b5e281bf3d29e3ac600ac4c9caf5c",
+      "match_id": "s1_seed2026112347_leg0",
+      "seed": 2026112347
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112347_leg1.jsonl",
+      "trace_sha256": "026af264797f08f15d785f31f667c14cfacac16a606663bc47c2153901094fa1",
+      "replay_sha256": "d7150b40c75352e99e5ade9370b014eef1079a1d5885912655bdcee94cab71ca",
+      "match_id": "s1_seed2026112347_leg1",
+      "seed": 2026112347
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112348_leg0.jsonl",
+      "trace_sha256": "2400605f0f2b919f5251e4105cd9c52b6b3268eb13962bcb9dce529f7d412afb",
+      "replay_sha256": "7e96e4b12cedd729a6f665d35f08a72aa6f3841ea9063ae1567f27acbc46b140",
+      "match_id": "s1_seed2026112348_leg0",
+      "seed": 2026112348
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112348_leg1.jsonl",
+      "trace_sha256": "e1b5961aba91c2943fc1b326244d56182b29e43d2916e99c0b5ff60496f5926c",
+      "replay_sha256": "02ddad6b49256871f48ac99042ada3783151792290208b9344017b5a5ff2b2b4",
+      "match_id": "s1_seed2026112348_leg1",
+      "seed": 2026112348
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112349_leg0.jsonl",
+      "trace_sha256": "da9f0dbdbee2252d7e9ef0f736ebf2bbf64a63e500f8353cdb3259f25a53ebb0",
+      "replay_sha256": "6e2f5ee3b42a642bf05b86a6709047c6552e6365eaf93147da34abaddef79655",
+      "match_id": "s1_seed2026112349_leg0",
+      "seed": 2026112349
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112349_leg1.jsonl",
+      "trace_sha256": "9e3f6c0747eab1dd5514e96144242c680afc6e976a4114d958a514e4c68b20fc",
+      "replay_sha256": "7bea0be8463f980ae3ca74eabfff3e81e235d19af4117d26fe1b8f3c6a843027",
+      "match_id": "s1_seed2026112349_leg1",
+      "seed": 2026112349
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112350_leg0.jsonl",
+      "trace_sha256": "a33b9701ea6a5ade087fcc269b5f71196358dcc16e83dccef5d978004e780763",
+      "replay_sha256": "b5efce053e4dfb2c027a5b2fff1ff0e03a3334aa1a9291968ecb4aea894e8c31",
+      "match_id": "s1_seed2026112350_leg0",
+      "seed": 2026112350
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112350_leg1.jsonl",
+      "trace_sha256": "bd89514fd3ae7fc6335da2be4fcc97400ecbf89a37ed1a54315910c3541023c7",
+      "replay_sha256": "5fbce4d5b33797f782142dfda705e2cd855120eeddcbac1d0219f186b70b1561",
+      "match_id": "s1_seed2026112350_leg1",
+      "seed": 2026112350
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112351_leg0.jsonl",
+      "trace_sha256": "569be7aec22c70820f573604b2424761f24e189fe7b4de14d03881299ddaebc4",
+      "replay_sha256": "5f479376a6c6d127a0364ab69a18e4b6942872940c056b84c73216ad173abe65",
+      "match_id": "s1_seed2026112351_leg0",
+      "seed": 2026112351
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112351_leg1.jsonl",
+      "trace_sha256": "8444005b4daa480937d67fc2d35b9988415ad447fb7cddfaab7e9ff820ba1dfe",
+      "replay_sha256": "6650bfc267a5e4f0a69097465720d8f01e2abb323773fd3ae860880d771869eb",
+      "match_id": "s1_seed2026112351_leg1",
+      "seed": 2026112351
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112352_leg0.jsonl",
+      "trace_sha256": "c5bce37cb34baa35a4897803a1f70a2c89cfe28449b81b73f6e0ec5f16af6ef2",
+      "replay_sha256": "f89576436f986408bdfcb5d8b96f0b4155d9d976fb8d1218ae3fb7c3b3f44d86",
+      "match_id": "s1_seed2026112352_leg0",
+      "seed": 2026112352
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112352_leg1.jsonl",
+      "trace_sha256": "7932512273b3b801ead59a8a8aecb64b4faf52201a96aadf7d17544ddab1f713",
+      "replay_sha256": "fea6d60f52cb977b979111d0e80306f688e0078244b33172d7efd46a94fed824",
+      "match_id": "s1_seed2026112352_leg1",
+      "seed": 2026112352
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112353_leg0.jsonl",
+      "trace_sha256": "47572d1602243c88e226bbefb205e97aed2b5600287b02c38fa9c384ba28db18",
+      "replay_sha256": "78edfad6e2b23b504a443ff8d4dede63adfc71bc61db3f473c785a2858a0896d",
+      "match_id": "s1_seed2026112353_leg0",
+      "seed": 2026112353
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112353_leg1.jsonl",
+      "trace_sha256": "cc403d331b08261e36a432e0fcbe5ac2c0be0920847034d4835a4469fd4b82ac",
+      "replay_sha256": "8de80466bab4f85948a49697a9fe698f64eec7a8a3dd248199727cbba67422f3",
+      "match_id": "s1_seed2026112353_leg1",
+      "seed": 2026112353
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112354_leg0.jsonl",
+      "trace_sha256": "8e641aea7b13992e93d665273b91d376f04470e4b548ba3154766c1f66dea6ed",
+      "replay_sha256": "49cc9ced36e58729c5927692b69ce4c25aaa8b5b488f1dd8620b8c51a379b86b",
+      "match_id": "s1_seed2026112354_leg0",
+      "seed": 2026112354
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112354_leg1.jsonl",
+      "trace_sha256": "44a76a3a3e618233992de9c095d9df283ed1825127f5148ded6c37b66cdb4473",
+      "replay_sha256": "76034dfbb300c0bb6e0a903cf04dc633d0006164336aa53fce3cae4d1d39d5df",
+      "match_id": "s1_seed2026112354_leg1",
+      "seed": 2026112354
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112355_leg0.jsonl",
+      "trace_sha256": "b5bd4d726c5ab1c04a16710679c29c539feba0ecc395a4aac47c38d874e049f7",
+      "replay_sha256": "efb5256232a1a242704be56acaa65d3393b044c85859e2387d6da0bedf595bd2",
+      "match_id": "s1_seed2026112355_leg0",
+      "seed": 2026112355
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112355_leg1.jsonl",
+      "trace_sha256": "14c108ac4342d0f719021868b59646b52bf1eb0c1499ad7a45de81a41054dfdd",
+      "replay_sha256": "b5162637d449f748f9ac14871a2c22d2d25dfc22018b5eaecc0dbb021b85ea61",
+      "match_id": "s1_seed2026112355_leg1",
+      "seed": 2026112355
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112356_leg0.jsonl",
+      "trace_sha256": "a89c1de2901fd1aa27254375cf412340cc0219eac00fc17ac9a52429c333feeb",
+      "replay_sha256": "9958f1e87189f875d5263ae4088a6677dfc64926c861e68c804ea68e31b717f0",
+      "match_id": "s1_seed2026112356_leg0",
+      "seed": 2026112356
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112356_leg1.jsonl",
+      "trace_sha256": "e81627cf6ee45992d3413be8e92145383d731b430d3d858a9da793f699ad579b",
+      "replay_sha256": "8c35e65efd553fbc24c4fe48387d8c516dda077c60edf4f9b23f8af785bc34df",
+      "match_id": "s1_seed2026112356_leg1",
+      "seed": 2026112356
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112357_leg0.jsonl",
+      "trace_sha256": "1a27d19a0b46d426735cb046d1efe117492d36059ab0f7b603cbf299a1929e6d",
+      "replay_sha256": "d9ea379f2a79e1b638551e8b4d4dede64432648a3ace851ea5884fb83828d1c9",
+      "match_id": "s1_seed2026112357_leg0",
+      "seed": 2026112357
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112357_leg1.jsonl",
+      "trace_sha256": "bfb6dfd1be36e4b2e2098f737a667eebf90ffa2aec4866f986e50efb839b80fa",
+      "replay_sha256": "19c6dec03f034a50f188336a6c267aa545d612d2bf39aa4d58fa721985b10518",
+      "match_id": "s1_seed2026112357_leg1",
+      "seed": 2026112357
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112358_leg0.jsonl",
+      "trace_sha256": "40b432ff4a2e064c46a6bd694ef6a1dee7032b30cb1b7ddcd1d08e8ba01296d5",
+      "replay_sha256": "314356de244daad9eb9d79fb7a1e72a09a98016967d5760e696c3b22796f256d",
+      "match_id": "s1_seed2026112358_leg0",
+      "seed": 2026112358
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112358_leg1.jsonl",
+      "trace_sha256": "6752f3b6b88673f581e3024e3b5643de78c60f87487eabaf5871f1e37bddef0a",
+      "replay_sha256": "bd2e390146c6342af1dff2b675940709720b8b3a3a49328d17e0fa3f1c5c6cf4",
+      "match_id": "s1_seed2026112358_leg1",
+      "seed": 2026112358
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112359_leg0.jsonl",
+      "trace_sha256": "db8dbdf86ca55379aa40944f85a007854ec6770e5bc84c0f0f09cc1d291f3409",
+      "replay_sha256": "29d412ed370bb2e75de20e4ebce9983e684425518588b0afe53aeec52a21d133",
+      "match_id": "s1_seed2026112359_leg0",
+      "seed": 2026112359
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112359_leg1.jsonl",
+      "trace_sha256": "25494789978b06901802b0d928a8860b6c238b0587e800ba0529e95b716bce4e",
+      "replay_sha256": "987b0b098ad93e90207ffc66b9959a1b22be44653986fc95bc65afa9136a579e",
+      "match_id": "s1_seed2026112359_leg1",
+      "seed": 2026112359
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112360_leg0.jsonl",
+      "trace_sha256": "8105e27281791a89c5392c86897dd6558a482c02d5c1a4be7da46822116db186",
+      "replay_sha256": "d81f9301149f4303d7c7bc626512ed862a0e3c4c3d702e45ef954279c1e51962",
+      "match_id": "s1_seed2026112360_leg0",
+      "seed": 2026112360
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s1_seed2026112360_leg1.jsonl",
+      "trace_sha256": "3aa24e1b596e189ce2bcb82d0e046b00f1b20b9ae19db73134b340293af12e7b",
+      "replay_sha256": "4a42a67042983657da3bd5a58ae9e388bc10879a1a42de0e96180d0420e520e8",
+      "match_id": "s1_seed2026112360_leg1",
+      "seed": 2026112360
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112345_leg0.jsonl",
+      "trace_sha256": "e625a1f5f378d12d4a0cee0d6ac073a1d3af965a21f9587de2bcc849b6dd5555",
+      "replay_sha256": "00e864e82bac769c8e21310cd89021cf21484d4d1521b104c046981e4dc7d934",
+      "match_id": "s2_seed2026112345_leg0",
+      "seed": 2026112345
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112345_leg1.jsonl",
+      "trace_sha256": "cda62c78992f3406c5a942343a8d671e6888577ca6d8efe78a6b5c343a615599",
+      "replay_sha256": "653e85c11a40aab91a7fffd3a76d29c589d6d5073b5cdcbd1e8aedc5a3ebbd40",
+      "match_id": "s2_seed2026112345_leg1",
+      "seed": 2026112345
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112346_leg0.jsonl",
+      "trace_sha256": "f4b388a19917d02c5443103589e198171bd7f15a436718ec41ed762da431509a",
+      "replay_sha256": "32bf931c90d6be5aeafc3a548bbb8db4dd08eab577704a0910ce9619630b354e",
+      "match_id": "s2_seed2026112346_leg0",
+      "seed": 2026112346
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112346_leg1.jsonl",
+      "trace_sha256": "7ff1050f44863ee384d39a1aa22d289801e6a57c3574443b572da35f95148d02",
+      "replay_sha256": "a97cfc33841c3dd10d4514ce4a0ca8f268f066c5189c62299fc80e8901104dad",
+      "match_id": "s2_seed2026112346_leg1",
+      "seed": 2026112346
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112347_leg0.jsonl",
+      "trace_sha256": "583cc2bc19720e7f2faa45e727c59c0dba6c7ffedc7a9094090f2103abd85bea",
+      "replay_sha256": "58aac0332a83715048fa1de03e396fdfe949956f8e2323e8512bf14186bca240",
+      "match_id": "s2_seed2026112347_leg0",
+      "seed": 2026112347
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112347_leg1.jsonl",
+      "trace_sha256": "f66e2adab2c09ea4d5bcd7a425e462c8357ef4ce5b74ab6f56034a3946ec9b19",
+      "replay_sha256": "4909625120e0a552f2964b88d38fa229e5ebf7ec8b087c210c0c5bef0e04d82f",
+      "match_id": "s2_seed2026112347_leg1",
+      "seed": 2026112347
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112348_leg0.jsonl",
+      "trace_sha256": "851c927b4d0af442450bc1e70c705fc7a42d4858ee88294f432ebe70f34535d3",
+      "replay_sha256": "370e81bab2eea2e0473af193315b2398c7cfcd5ed27274acc44532b46f903b32",
+      "match_id": "s2_seed2026112348_leg0",
+      "seed": 2026112348
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112348_leg1.jsonl",
+      "trace_sha256": "230c9a1de13127eebb03267153b1614113861d1ca5cf497c885f4a797c5036cf",
+      "replay_sha256": "50575e27781248b508d51954486d3260fcef55a317453947efe5f559e6597364",
+      "match_id": "s2_seed2026112348_leg1",
+      "seed": 2026112348
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112349_leg0.jsonl",
+      "trace_sha256": "c005da2edc5089a0d6cabc9893daed0dc6114a1c50206c159620eae89ed2cc6f",
+      "replay_sha256": "8704cf2bfbe6bc904b27b577459c320473386e86561df51a204d54ddaf1c2126",
+      "match_id": "s2_seed2026112349_leg0",
+      "seed": 2026112349
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112349_leg1.jsonl",
+      "trace_sha256": "c8c7b485205a6ea1f7835ab8cbdaa53cbcf444772142a230d0eb45ef80de23b5",
+      "replay_sha256": "a031147965195900f6609be05ce667c3dc2af1a6a3019bab435f9976adffde9a",
+      "match_id": "s2_seed2026112349_leg1",
+      "seed": 2026112349
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112350_leg0.jsonl",
+      "trace_sha256": "823e720067c57aa062275449b424c74581d176ab9c073556af3d85c799ecf741",
+      "replay_sha256": "1c657d8713536c7bca36b097f2ebf76931673ea3e5e9a67abe303950cb4cbbc3",
+      "match_id": "s2_seed2026112350_leg0",
+      "seed": 2026112350
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112350_leg1.jsonl",
+      "trace_sha256": "85a2ccafa79bcd45af411d9f62e52da0ed4e71c789e3b21d71ae0c4aa016fad5",
+      "replay_sha256": "30ce10c842c618278e7be2c3efdef2393362a84ee7b0e8a8e85c258bbba0c1eb",
+      "match_id": "s2_seed2026112350_leg1",
+      "seed": 2026112350
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112351_leg0.jsonl",
+      "trace_sha256": "d0b715c392479a6fb9b88c6fed2b7d446541945082c6d206ec0e88a1de4c8deb",
+      "replay_sha256": "2ddcf280b24c35f2632dbb480da008efd7c61daafc5317029c096bf2e8c179a2",
+      "match_id": "s2_seed2026112351_leg0",
+      "seed": 2026112351
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112351_leg1.jsonl",
+      "trace_sha256": "0219d9429ea7becab47ad1d1f3fb0ba6141e1e1b5183890ef133546c1bb0df3c",
+      "replay_sha256": "6f3a834bfd5b8d06ffe94de4a756749d8a120bc23c052ba7d1f92b5d0d2868f8",
+      "match_id": "s2_seed2026112351_leg1",
+      "seed": 2026112351
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112352_leg0.jsonl",
+      "trace_sha256": "4841b8e51dee652a01a5ff6bea5af64206e9f159866c14bc5b05fd7ace3bcbcc",
+      "replay_sha256": "a86e73a112069ea20404908a552f493876c48200b96592101c5ca400950ebae9",
+      "match_id": "s2_seed2026112352_leg0",
+      "seed": 2026112352
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112352_leg1.jsonl",
+      "trace_sha256": "c867dfeb099451a7aedf63144511c7377f9fe58ff137cf485c38e022bb587a0a",
+      "replay_sha256": "ae098fd3f5fe67eabd4c2ba22a1ecc1f8dc4a7a3ded3faaba28db631cb5befd7",
+      "match_id": "s2_seed2026112352_leg1",
+      "seed": 2026112352
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112353_leg0.jsonl",
+      "trace_sha256": "7da9c8e22e4a16e63320b263a94de9daf45574e4009e49dcc882a38e5893294c",
+      "replay_sha256": "ba1496e88cb959eedd492959e1a22bb35703d3426c10079420394b6a712f128f",
+      "match_id": "s2_seed2026112353_leg0",
+      "seed": 2026112353
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112353_leg1.jsonl",
+      "trace_sha256": "111efd5a5e6b1920635becb7d84c9909ca7ef51b1e0485a7ae2a4467964f99c3",
+      "replay_sha256": "295a5a330be3eba7bec7685e8b32609206dc62f59236e6c1a4ddc7ec599e2730",
+      "match_id": "s2_seed2026112353_leg1",
+      "seed": 2026112353
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112354_leg0.jsonl",
+      "trace_sha256": "2b25659a0374382292b2514e3072e1338c313d5f566f4e4dec3d5ffe4748ab2d",
+      "replay_sha256": "5223ed53eda67a6ac94e05cc84c0c52f939e3d0a33c12ae2e86b7ee28642338e",
+      "match_id": "s2_seed2026112354_leg0",
+      "seed": 2026112354
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112354_leg1.jsonl",
+      "trace_sha256": "71cb96aaf787cccdd75b198d1860ab787ab62501f1ee775e1dfdf11945da428b",
+      "replay_sha256": "5e85a44866ee19d76cdd46ff112306d654f0486f73629864424da4f416cbb4e6",
+      "match_id": "s2_seed2026112354_leg1",
+      "seed": 2026112354
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112355_leg0.jsonl",
+      "trace_sha256": "306a66538742e7b8a6f2c3bc9c9015d8aa21f1d5caa95564b3da6faf14129939",
+      "replay_sha256": "ec99074fbd62622c2ed777db3db40c13c44b7091e20026ebf416e3f2b7f1c01f",
+      "match_id": "s2_seed2026112355_leg0",
+      "seed": 2026112355
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112355_leg1.jsonl",
+      "trace_sha256": "514cec059e2198225016c8a916f46a096478928d0f0bb28351ea4f96e3865145",
+      "replay_sha256": "b7cf24c04c8eb657c3cd7a4f9a607e9f625e89f9888b68a6cf04abff4c5d8783",
+      "match_id": "s2_seed2026112355_leg1",
+      "seed": 2026112355
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112356_leg0.jsonl",
+      "trace_sha256": "331a5ad4cc9498ac8802e34132f748bc32057f5c0abaf1a72e9099dbb72310fe",
+      "replay_sha256": "06ea25aea15d6b89e319102607302190238f4f1f3de5446f40c9a71388b050c5",
+      "match_id": "s2_seed2026112356_leg0",
+      "seed": 2026112356
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112356_leg1.jsonl",
+      "trace_sha256": "17e27ec42a615e52b0248577d20f7699e6c3da1374f37841ca3b4a664bbad2a8",
+      "replay_sha256": "6e0a639b9a00df48d0f895b53e1d098487f33cba0904f2e8afffd5a9b3ce997d",
+      "match_id": "s2_seed2026112356_leg1",
+      "seed": 2026112356
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112357_leg0.jsonl",
+      "trace_sha256": "4c1a36df387761e81950fad3ed9abce057ed24461f9ceba6f2f8ec3ef448b75a",
+      "replay_sha256": "489455a92b9f53c58a9b0dca35dcfb419f11fc2293c1c1ec4da6aebe2ca2914c",
+      "match_id": "s2_seed2026112357_leg0",
+      "seed": 2026112357
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112357_leg1.jsonl",
+      "trace_sha256": "8941a1a25eff39ceded82a86d3addf3c8572d062cca696a58d88b4736c390c6c",
+      "replay_sha256": "13781d0651312725b6695c4af83001dc09619133369417facbb6604efd0443d7",
+      "match_id": "s2_seed2026112357_leg1",
+      "seed": 2026112357
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112358_leg0.jsonl",
+      "trace_sha256": "4c7a815c4153e12e08f3362f3f5d8781bc33fa2197197ee04954dd36ad76ebdb",
+      "replay_sha256": "dc013f00a6cb5f483d68bebc7d3c1d1b27f5a5c6257c0676ea9597b7e0da22b8",
+      "match_id": "s2_seed2026112358_leg0",
+      "seed": 2026112358
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112358_leg1.jsonl",
+      "trace_sha256": "c027c79685a4811fc4e5882c05ed41310a2e4287a54d653878338ed641a3679a",
+      "replay_sha256": "05f9beca6fa950f832a6cfec919354fdc547196e1b19ed195670383f90c03e4f",
+      "match_id": "s2_seed2026112358_leg1",
+      "seed": 2026112358
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112359_leg0.jsonl",
+      "trace_sha256": "ba3b584ff7b6da27474c185a7a193a5755d88c0cf2d8e05c3ce41272a2ddbc85",
+      "replay_sha256": "76777a256d5e91751c307b37623bbc783b630faae577beb435814c3a9ed7a49e",
+      "match_id": "s2_seed2026112359_leg0",
+      "seed": 2026112359
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112359_leg1.jsonl",
+      "trace_sha256": "dd83c43be89da7324ec23e6762eff865f741c215f6aa97d13d99f5daf6c37e49",
+      "replay_sha256": "dc18142af3d2b4f7aa4b0b63783d2043dcf1f16972e5e171c8a8ad59d38170d5",
+      "match_id": "s2_seed2026112359_leg1",
+      "seed": 2026112359
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112360_leg0.jsonl",
+      "trace_sha256": "720b6aac0b72f439ba9feb47faac91bd670d97b551c2546900fa51ef554fb955",
+      "replay_sha256": "b6b88559975fff83c28a3d96b8a385e59cae4eda6e495ac896005f79de68e4c1",
+      "match_id": "s2_seed2026112360_leg0",
+      "seed": 2026112360
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s2_seed2026112360_leg1.jsonl",
+      "trace_sha256": "54a1d9d780be6cbab4641b7087c61ffb9a54a5fe2cf55b0bea57125fcb356ab2",
+      "replay_sha256": "905bd2f028e3d4d4ffb04144612dbc741936d3cc22045751a22541fde25d54f9",
+      "match_id": "s2_seed2026112360_leg1",
+      "seed": 2026112360
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112345_leg0.jsonl",
+      "trace_sha256": "fccafc2175dcf570734a99d9898e370c7086c97d8dcc69dd4f5853f8c1f1b0d8",
+      "replay_sha256": "515c5c4c5eb2db9742435791cc6380c94bea2564ff1e0a4b231860cd85446916",
+      "match_id": "s3_seed2026112345_leg0",
+      "seed": 2026112345
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112345_leg1.jsonl",
+      "trace_sha256": "2ac8967bf8c7106493824760600173bfbb985ecd72cb0a63fd4aea6d8ca63f59",
+      "replay_sha256": "73a0264893ab21441db19e1227b00d3423175173c116c25fc79467fc4b104b8a",
+      "match_id": "s3_seed2026112345_leg1",
+      "seed": 2026112345
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112346_leg0.jsonl",
+      "trace_sha256": "423b9b8bc65229580d334c5bca05a47e3d3b8db2f3891f32f554f3c14351b611",
+      "replay_sha256": "2d2c6ccb35b6c2a8b7256002e5be89bc06b1dd0f2dbe120744e56a1600e520f7",
+      "match_id": "s3_seed2026112346_leg0",
+      "seed": 2026112346
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112346_leg1.jsonl",
+      "trace_sha256": "cbe9b3dc07aaf9d614c4ef9ed9409fd9c0753d2e18475932a3f1fe407bb23447",
+      "replay_sha256": "5a74c78cc4aa87ec6ea32fb59fcfc649ba18269cc30b547f9ebc15642b371d96",
+      "match_id": "s3_seed2026112346_leg1",
+      "seed": 2026112346
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112347_leg0.jsonl",
+      "trace_sha256": "639cafaa2c758cdec29e89bd1f39366c0c25074cff9f19387bd46beb05b3c3ba",
+      "replay_sha256": "aa3528a3d71bbafe76300c1be1f790c18280b4361f653c3f898ccc6496a524a1",
+      "match_id": "s3_seed2026112347_leg0",
+      "seed": 2026112347
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112347_leg1.jsonl",
+      "trace_sha256": "fce6c20751872d7b24205b2da1999aad428487cc944231e53659a2d04013e243",
+      "replay_sha256": "58d8116ec3261d51c82d520d0c017d821cd96a316c177fb29075edd0d4b28935",
+      "match_id": "s3_seed2026112347_leg1",
+      "seed": 2026112347
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112348_leg0.jsonl",
+      "trace_sha256": "5338f0a94bbbd50bb1f03a41c54086d66d13f0f8aaebbbaeeca5e09b4a1c57c6",
+      "replay_sha256": "8f8d02df4417c49e2726917e36084c435e842081809079c97cccce6b836b9c25",
+      "match_id": "s3_seed2026112348_leg0",
+      "seed": 2026112348
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112348_leg1.jsonl",
+      "trace_sha256": "755ddf98089b1dd34768009e584f7f73b146d1217f17bd80ce0464f33f1dd92b",
+      "replay_sha256": "2549f72c1cfb0854675e749e9963db08c82ae244dd46e8480f2486be35b2c21b",
+      "match_id": "s3_seed2026112348_leg1",
+      "seed": 2026112348
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112349_leg0.jsonl",
+      "trace_sha256": "c27ebb3eb0ae834a1ee8d6dc0b40bfdafadd66d385882a98e097d543e6b85e81",
+      "replay_sha256": "ddf332689fcbc8b1423a93401a5454f9415f138e6dc4df2461533861eba04484",
+      "match_id": "s3_seed2026112349_leg0",
+      "seed": 2026112349
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112349_leg1.jsonl",
+      "trace_sha256": "fc98defa871d76a69220a184ee583f10ee3a1aa99b09b335f7f0c434f7a0c5fe",
+      "replay_sha256": "86e3037b7dc11e54411c9b21e057653c1d4e4f400265895310c33577f7f5d8f2",
+      "match_id": "s3_seed2026112349_leg1",
+      "seed": 2026112349
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112350_leg0.jsonl",
+      "trace_sha256": "bd9ef3308581082cfb333886b2c9a6edca5c58bc825cb4e96316e8f3409b64a4",
+      "replay_sha256": "bd4217cf01a964981510d7635dba4ceeaedec506bdec5155f646e0c744f7aefe",
+      "match_id": "s3_seed2026112350_leg0",
+      "seed": 2026112350
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112350_leg1.jsonl",
+      "trace_sha256": "02028cbdc231a619dcdeeadd4018cb2c87f124c3898fe51e5e703a3cb44682bc",
+      "replay_sha256": "f77782913a5c225eb996f4b6c8bc9853f4410b7c8d99dfc96cc2ceda98ce8120",
+      "match_id": "s3_seed2026112350_leg1",
+      "seed": 2026112350
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112351_leg0.jsonl",
+      "trace_sha256": "3a5acb4ad925a407f208b65f98feb5d887ae2fbeadfa949b62a448b89b083420",
+      "replay_sha256": "0a67425331d58e3026505dca73687d188c978bf4e241b5c691be438e70524fbd",
+      "match_id": "s3_seed2026112351_leg0",
+      "seed": 2026112351
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112351_leg1.jsonl",
+      "trace_sha256": "4b37cf022fa2ac94696c196cb47ea8a89aa4ebc79a87c71e8e9135953ed1f57e",
+      "replay_sha256": "82a68cc650601966870b2271b5121438b2138e76766909fe13882c23e65c5027",
+      "match_id": "s3_seed2026112351_leg1",
+      "seed": 2026112351
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112352_leg0.jsonl",
+      "trace_sha256": "d847dbfdfd7ae7cbbb540ca9051e35f6b23d0d01799943c3f25906d0598b6145",
+      "replay_sha256": "f6b10caf090198cd895bebbe04254192e3553e4366015a9360b42b518a53a429",
+      "match_id": "s3_seed2026112352_leg0",
+      "seed": 2026112352
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112352_leg1.jsonl",
+      "trace_sha256": "09ee38c4e66b7605c05b1a9ada7343402e314ff40ca5afdc2fadcdb63f71338a",
+      "replay_sha256": "c751103a835fc462f274b33e2e1c66958ac01ff6b8be41610e3da8ddea7d7f4b",
+      "match_id": "s3_seed2026112352_leg1",
+      "seed": 2026112352
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112353_leg0.jsonl",
+      "trace_sha256": "067228d37cbeef6b6ca558aaac447db472c0c614a4cda2c3404bab9d03f60f5e",
+      "replay_sha256": "727ef25818b87244fcd3378f0326f289b16180f643d4564b94e068235322f1f3",
+      "match_id": "s3_seed2026112353_leg0",
+      "seed": 2026112353
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112353_leg1.jsonl",
+      "trace_sha256": "0e01700daa4fb8374f7448cefe8956ac7d836bb690685babf2cfcb78409ba8a5",
+      "replay_sha256": "2330ae25c0a996fad1e9d53de677268a5a9d74f1b7ee1545c89ea3354ec401e0",
+      "match_id": "s3_seed2026112353_leg1",
+      "seed": 2026112353
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112354_leg0.jsonl",
+      "trace_sha256": "41e35870022e5ab795ef05029ab9291f1f636ad8cc690cbbb941b65f08bcf224",
+      "replay_sha256": "9c98e96395b1964cff0631a63fa535d564587e40d55c4c5c4651c944e2191254",
+      "match_id": "s3_seed2026112354_leg0",
+      "seed": 2026112354
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112354_leg1.jsonl",
+      "trace_sha256": "db44cf096256b79abb7f7753d07d70d0ed5251bee29dafc83e371bb61b0df4ac",
+      "replay_sha256": "d0314f5e6056452eceef5f59a798f675c2d376230eece1def44201954cabd48d",
+      "match_id": "s3_seed2026112354_leg1",
+      "seed": 2026112354
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112355_leg0.jsonl",
+      "trace_sha256": "97af9845c58ab32b659ca17207f63b71bb024c5ee32366f2a84f15bd0ba65dde",
+      "replay_sha256": "aeca2c2c4c9fe7c20b40d7c82f391f39028c2f2d7ee25a2d7d1dbc5699bf4df8",
+      "match_id": "s3_seed2026112355_leg0",
+      "seed": 2026112355
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112355_leg1.jsonl",
+      "trace_sha256": "d064f769633dc69da6e359c002121ac1aeeecf1c1795aa60a349cb35ef3aca7e",
+      "replay_sha256": "140fe9f0368f1799320aa3528021db772d04ede7ae4d2857344ded71aac5e53a",
+      "match_id": "s3_seed2026112355_leg1",
+      "seed": 2026112355
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112356_leg0.jsonl",
+      "trace_sha256": "b540ec95fc2fcf6501f7ed945207521b88c5218bc992849b5d3cd2eee27042fe",
+      "replay_sha256": "df78cf750dfc6a97e356b92e8c2a311add0a2c64b8a97360d3a007156c8a5296",
+      "match_id": "s3_seed2026112356_leg0",
+      "seed": 2026112356
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112356_leg1.jsonl",
+      "trace_sha256": "dfaf3b3bfed810222780d730a1a9879580e581186244334a6cbd740b14232deb",
+      "replay_sha256": "b56dddf09922ed2b0c469878342b867118c72119238c73425ee1dcde01da1a40",
+      "match_id": "s3_seed2026112356_leg1",
+      "seed": 2026112356
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112357_leg0.jsonl",
+      "trace_sha256": "21f19e2354adeb7a8114d5148666f690593d200b2463074179600d84264d576d",
+      "replay_sha256": "9e27fdf296c7123215543e49f986284bce5ac58f35dceb2abf9fa41f23b733d2",
+      "match_id": "s3_seed2026112357_leg0",
+      "seed": 2026112357
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112357_leg1.jsonl",
+      "trace_sha256": "5d2a2a713d0dc95816a6b9d7ec15f45a312c7a15bdc71898658df57b85b45d7b",
+      "replay_sha256": "07608825ac09cd88a8e98df1dd08e34d482c43a0222378d65e6bd25432c19f44",
+      "match_id": "s3_seed2026112357_leg1",
+      "seed": 2026112357
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112358_leg0.jsonl",
+      "trace_sha256": "f6fd78f2ded2bc2d6c931fabd19a079c9526ec8632bf5e8ceb571524d27716c1",
+      "replay_sha256": "243778f805737d244f05cd64aec6b727cb2b1aed0edd86b822d129ea26da0c78",
+      "match_id": "s3_seed2026112358_leg0",
+      "seed": 2026112358
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112358_leg1.jsonl",
+      "trace_sha256": "8079dab5299f9e8c7e82fa7b343034dd18fb3dd49209e9e884b5edbe4060f000",
+      "replay_sha256": "b45aff0956eafd928c850afbe2e0b339b1cfda51f5b9011cf801b6fdc43ff228",
+      "match_id": "s3_seed2026112358_leg1",
+      "seed": 2026112358
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112359_leg0.jsonl",
+      "trace_sha256": "4ff16d14d0ae42757702e46f10991e41d478a5867ca9d07bdf068bdf2e5f4b25",
+      "replay_sha256": "2483fe03807ecb4794537ff4973c7151c47e0fb7fe4ac383867f918935ccaab3",
+      "match_id": "s3_seed2026112359_leg0",
+      "seed": 2026112359
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112359_leg1.jsonl",
+      "trace_sha256": "4f4059d7a3e3fd937f7e29581e6ea6734ce7cb758eca343bf28055941dc58d70",
+      "replay_sha256": "88a354f0acbe6f827afbe6bce8b2380c2f09f53b8b9217b49be291300dd76760",
+      "match_id": "s3_seed2026112359_leg1",
+      "seed": 2026112359
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112360_leg0.jsonl",
+      "trace_sha256": "0009ea8fedcdf55f23779ac0b3e49224b4030ac2b035b69bdab2d637d7d1ce6d",
+      "replay_sha256": "246ccb2ed6f82a118ac58de85f44b9c40d1c6593e4ec8f1301b603aafa591f07",
+      "match_id": "s3_seed2026112360_leg0",
+      "seed": 2026112360
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s3_seed2026112360_leg1.jsonl",
+      "trace_sha256": "0f66e594154eb55eacd5634dab39d4700673ff1ae96e1c4de85653bed4c214db",
+      "replay_sha256": "ec68577c11d4cc717c5f4019a8dc2d8670705491344dcb8a6ca31955b2e2ac66",
+      "match_id": "s3_seed2026112360_leg1",
+      "seed": 2026112360
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112345_leg0.jsonl",
+      "trace_sha256": "a7d22717b20bdd796f762c50ffc60cb0ac64ca5a740e237a7f26124caf19935f",
+      "replay_sha256": "3e4b361807fe979ce749972b24ff5f30d33b9a627259e757e6b8ff1fdd9ace59",
+      "match_id": "s4_seed2026112345_leg0",
+      "seed": 2026112345
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112345_leg1.jsonl",
+      "trace_sha256": "69ce2660b91fa2c1656d80c6800a0ae1157f71db03825947e2940c6822d3b192",
+      "replay_sha256": "543b13751071317dbedb9a1160fba6e426e4d2f93df35ce0470b3f12956203fe",
+      "match_id": "s4_seed2026112345_leg1",
+      "seed": 2026112345
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112346_leg0.jsonl",
+      "trace_sha256": "6bb2ef1d52ae4818868255f3b69d59879747c7b92bd925a6f0860a98aa14a019",
+      "replay_sha256": "4ff7cc9f9ed6a17d2402c6931207e960dd5498de5c09dad9c0390a8ea6f03b25",
+      "match_id": "s4_seed2026112346_leg0",
+      "seed": 2026112346
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112346_leg1.jsonl",
+      "trace_sha256": "52f30b648dfd48415b65c90bb2856837332583ddeaddcdc8937b8a9c32fc7187",
+      "replay_sha256": "b3b3cf24efa7b35c2dcbd825d1e3b52b40513753aba6edd6ed4f24651891ecb3",
+      "match_id": "s4_seed2026112346_leg1",
+      "seed": 2026112346
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112347_leg0.jsonl",
+      "trace_sha256": "6eff179a45a7a1d0842b014ae37220d4e27e631b2e07766c4abcec93a962ba4d",
+      "replay_sha256": "4e85183527d70cf2d24ea9f7b2f43a83200b709ca1ff72bf8fff47d53eb15725",
+      "match_id": "s4_seed2026112347_leg0",
+      "seed": 2026112347
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112347_leg1.jsonl",
+      "trace_sha256": "aed56b642b308e8668fb8eaee49ecd0c5d9508075fbefacbf56cb2619f80b939",
+      "replay_sha256": "78d527ccb735fa00d4b519f76304664fc04db1097a903d20ee9cad5e7d537ef7",
+      "match_id": "s4_seed2026112347_leg1",
+      "seed": 2026112347
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112348_leg0.jsonl",
+      "trace_sha256": "b327d70a22212b43aee99197c98421c665908be03d1ef618b3674450f9f0ecae",
+      "replay_sha256": "d0e7bec8a45e2cdab1dfa808730df67928f1c17899c4f1cf6c8aa32c18f434df",
+      "match_id": "s4_seed2026112348_leg0",
+      "seed": 2026112348
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112348_leg1.jsonl",
+      "trace_sha256": "53173449aef10c0e5c48050f721965d8385d8f98d5be65bc0fc2485a1f83300d",
+      "replay_sha256": "dd4c10d688e01e7a34c7834c732ff039c515c39cd11480d32d4e1378b3dfe5ec",
+      "match_id": "s4_seed2026112348_leg1",
+      "seed": 2026112348
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112349_leg0.jsonl",
+      "trace_sha256": "e6253e4f32f657f82c6b5d9c5efb6375ef32e894f1b53b024134ab432b3174a1",
+      "replay_sha256": "5e7f5d3a8e77cb51032b3be0246083d43a92c36838b80631adfebf88f7dfb649",
+      "match_id": "s4_seed2026112349_leg0",
+      "seed": 2026112349
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112349_leg1.jsonl",
+      "trace_sha256": "80fcee34977ef94838d7815e6e9080024c2e3dd25310b80db4ca5024ee743db9",
+      "replay_sha256": "7c8e898b501fd3d748b5f9057afb29c632841493630ed0c0b8b975625dbd0d55",
+      "match_id": "s4_seed2026112349_leg1",
+      "seed": 2026112349
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112350_leg0.jsonl",
+      "trace_sha256": "ed4b3878e6cb86864dce61880ecc58850695fed74369194c1d06b2e1ba4af7f2",
+      "replay_sha256": "9ca8196bdcce887a715748e237b3f7bad486ae58311a75a5215d4b975c7ae6fd",
+      "match_id": "s4_seed2026112350_leg0",
+      "seed": 2026112350
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112350_leg1.jsonl",
+      "trace_sha256": "253cb7f0004ce5d53e1227a0e9a0e923395ba6a0ffbca2312634a578741ed594",
+      "replay_sha256": "21d75773cb477b6d4a63a7d62eaf09ddafdcf304ba54c7db7376de007e0570ba",
+      "match_id": "s4_seed2026112350_leg1",
+      "seed": 2026112350
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112351_leg0.jsonl",
+      "trace_sha256": "0b6fb96724db64abefcc3cb835a60ad11a1750693dc3c84f605d836187de6f03",
+      "replay_sha256": "94fc2a4ab3ec1d09fea7334b7598ad907c06891cdbb5759bb553b7feb16c3884",
+      "match_id": "s4_seed2026112351_leg0",
+      "seed": 2026112351
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112351_leg1.jsonl",
+      "trace_sha256": "b08cfcf1acbbb16b284be4d446407ad6ae7530af6047f331bacfe61570ea1e55",
+      "replay_sha256": "aaa096c9ef01cc035b19b369a2df98f132739b138a79ba9e3b6bc811d877b812",
+      "match_id": "s4_seed2026112351_leg1",
+      "seed": 2026112351
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112352_leg0.jsonl",
+      "trace_sha256": "616042f07ebe4d9c5dd4193e12cf5ac5a2d9f78e92b47edc6095e5c92edcde31",
+      "replay_sha256": "22d51d1aa6d2b84c25116f1af25395250bc121000d10e45bc7384032d5272308",
+      "match_id": "s4_seed2026112352_leg0",
+      "seed": 2026112352
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112352_leg1.jsonl",
+      "trace_sha256": "487ffc58547bf9bfcf7f076fc1b51a15821ae2b361549c46e87e3c7ac042c182",
+      "replay_sha256": "6eea69eeff82650c7d124d8131abc772071e4ef5bcc7b60c828d39d79a62d9f5",
+      "match_id": "s4_seed2026112352_leg1",
+      "seed": 2026112352
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112353_leg0.jsonl",
+      "trace_sha256": "62481aa35684ec2bc90c511b5362148af5b77fddeb92a7cb5266fd31a8c2e7a8",
+      "replay_sha256": "1e908c0bb403640c803327e79cc514cccee75c3a50743b5bf41129bc7602328b",
+      "match_id": "s4_seed2026112353_leg0",
+      "seed": 2026112353
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112353_leg1.jsonl",
+      "trace_sha256": "993f1dd146bb4ed9f3981d656908ef93f597268f2fcf184e1f5365f96cb21af5",
+      "replay_sha256": "f12fce5a958eba08647f4b56bdfd221e28376bb479ad264fefdbae29c1be2235",
+      "match_id": "s4_seed2026112353_leg1",
+      "seed": 2026112353
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112354_leg0.jsonl",
+      "trace_sha256": "874446dbb7f67376ad83317ad2ca55cdca10e21e57f84a8fe2ed2ef59b38e4fd",
+      "replay_sha256": "bbdbcb60a9a7dfec56fdd2ce42d358dcf3af23a795e27535a6efb0460c84437f",
+      "match_id": "s4_seed2026112354_leg0",
+      "seed": 2026112354
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112354_leg1.jsonl",
+      "trace_sha256": "e33dabaad9ba88d45b45917ed16f11a60336e2001431ff02daad2206def4c3cf",
+      "replay_sha256": "719756dc07cbfef207d1d5d2b3b1ec3596f788f6c834a66d8e43443fd277ebba",
+      "match_id": "s4_seed2026112354_leg1",
+      "seed": 2026112354
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112355_leg0.jsonl",
+      "trace_sha256": "ce89203ec698f40b4ec92a9ef2cd15e242f0b8b5fd7ea08c64a943344016134a",
+      "replay_sha256": "f00fd511264e73b58f8db4563662ae61bfb188b201ab63f6c289cd11735707a3",
+      "match_id": "s4_seed2026112355_leg0",
+      "seed": 2026112355
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112355_leg1.jsonl",
+      "trace_sha256": "eab2849d71419688fb398eec4ea0afdd4a02a791edde3cac2513da5c7c0f2f9b",
+      "replay_sha256": "6d31137dd8ffe5411c37c7e2ea0abf6aed73e7d04275259c433785f5c94c772a",
+      "match_id": "s4_seed2026112355_leg1",
+      "seed": 2026112355
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112356_leg0.jsonl",
+      "trace_sha256": "ca7fe7bec575fce807de53e9a2dc4cd7e6a11e83afa32f5d5d49937cc6688666",
+      "replay_sha256": "985361baed28ebb7f9fe70647d60e6c76b4ea937836f6a0047c12996a7babd12",
+      "match_id": "s4_seed2026112356_leg0",
+      "seed": 2026112356
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112356_leg1.jsonl",
+      "trace_sha256": "550ba7fe3757cbdbb7662d92e498cc5838bcf3b8de589b877e0664c699e80424",
+      "replay_sha256": "9c2bf7e6c353291b18047c6fcd3ad74fdc06da73260c3e700edb2fd45615fc44",
+      "match_id": "s4_seed2026112356_leg1",
+      "seed": 2026112356
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112357_leg0.jsonl",
+      "trace_sha256": "5a9ca90dc7d7e94d5ff84486800e91e71ef9c78cae9c22ef937c8872ee347586",
+      "replay_sha256": "3dcbce9372cc122fd530f24a04085453d4b48d45df9f9f7c588aaf0caca19d1c",
+      "match_id": "s4_seed2026112357_leg0",
+      "seed": 2026112357
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112357_leg1.jsonl",
+      "trace_sha256": "4dafe217c609eae0efce2c875434543e705dd30448f37240a90458f9ea934619",
+      "replay_sha256": "a0fbf6cb81c8dbd5a247a5865c64ef1517ee660c48a107b1833e741c284eb50b",
+      "match_id": "s4_seed2026112357_leg1",
+      "seed": 2026112357
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112358_leg0.jsonl",
+      "trace_sha256": "9b2228e09e0b3eb52508d86b6fbfefc948dcfae7698f534931ec0884b7204872",
+      "replay_sha256": "0edea5ef3bea3d3f87e606ee990301d5fcb3990675e32eab3022ff3f3e4b91a1",
+      "match_id": "s4_seed2026112358_leg0",
+      "seed": 2026112358
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112358_leg1.jsonl",
+      "trace_sha256": "2a592fc55ebdff57e596b392f1bd21b2b172304d026750ea79d09e764a14d347",
+      "replay_sha256": "05704cdcae416a16595fd56ad6ffcc77037f2a0f6d2e51864bb808b7a01b3134",
+      "match_id": "s4_seed2026112358_leg1",
+      "seed": 2026112358
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112359_leg0.jsonl",
+      "trace_sha256": "86c219753681e6c996c07cad921784244f167d56cdd4ea7c05cb4089ad1e8a4c",
+      "replay_sha256": "1417b7e599fd54609da04a7e8fc2db55ce84c3d6dc3e25514647c784abb08ff8",
+      "match_id": "s4_seed2026112359_leg0",
+      "seed": 2026112359
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112359_leg1.jsonl",
+      "trace_sha256": "ddff1cead5d69bd1eb5ca283a262f4949ae06d122dc181738f0d73c1fe886331",
+      "replay_sha256": "76f1faad7354c08e82bd9b1a8f914932cf57f01bf0d7ff8bb772d073fb0a375c",
+      "match_id": "s4_seed2026112359_leg1",
+      "seed": 2026112359
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112360_leg0.jsonl",
+      "trace_sha256": "6e228963383b768ffcc7031eab8ef6043563a6f10cfc3975843d26c7031dc329",
+      "replay_sha256": "68e5730083916c12739b8121a8a2c07002772303c56729b130f495b9f023ec3d",
+      "match_id": "s4_seed2026112360_leg0",
+      "seed": 2026112360
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s4_seed2026112360_leg1.jsonl",
+      "trace_sha256": "095b9e3fad7370d03c5d2b1244964c105c67a9307cfab28d4d2a2a7d642a74c4",
+      "replay_sha256": "ca1b4efdd39cb1fa5291b461fa671033064c88dd7c277d7df27d584574c95114",
+      "match_id": "s4_seed2026112360_leg1",
+      "seed": 2026112360
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112345_leg0.jsonl",
+      "trace_sha256": "ecc70ad139e24431cd26045086b91d3fcc116dd9f539ac65e11f9670b0b6470e",
+      "replay_sha256": "f3c4c98597b16078d217ae9cb024ed839a283f3346212049313c1ebaa9022f3f",
+      "match_id": "s5_seed2026112345_leg0",
+      "seed": 2026112345
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112345_leg1.jsonl",
+      "trace_sha256": "75e8a8fb650ec60c61a73da50dfbb931cbd554f2903674a29ae7a51bac66e584",
+      "replay_sha256": "91ebcda287abd613127e1c71acc89a1976be2261c7352572dbe6d774ed47c445",
+      "match_id": "s5_seed2026112345_leg1",
+      "seed": 2026112345
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112346_leg0.jsonl",
+      "trace_sha256": "fe67daa92598b98c3a2abb51a6fc2e1addff0ba8458893aaaa9c437cd52aa3af",
+      "replay_sha256": "c56f62ee504a29d4608a855395218eb833c1e79c355cab8d00aa506a5281d6b2",
+      "match_id": "s5_seed2026112346_leg0",
+      "seed": 2026112346
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112346_leg1.jsonl",
+      "trace_sha256": "d3a840637106dda34ddbd61c131243a57d8997e62f7a159e29476af78a45018e",
+      "replay_sha256": "18ac275f305935a4058f68e1bd3764f859ac1dc3be2e4ebca78122fce764867c",
+      "match_id": "s5_seed2026112346_leg1",
+      "seed": 2026112346
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112347_leg0.jsonl",
+      "trace_sha256": "b56a0d8582184814ad61c73299122b615af9ec1c709a23e0a28be627f04a6be7",
+      "replay_sha256": "7f83ab24c2a0209aeefaf21ac6d7b62c9ec7f8300860c5f84590caa131be945a",
+      "match_id": "s5_seed2026112347_leg0",
+      "seed": 2026112347
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112347_leg1.jsonl",
+      "trace_sha256": "59a08fcd5dd4d336fccc6df51fdde27df2a80a6b0c1a5cadcd0a55d70380fb87",
+      "replay_sha256": "1e2500f32217f73c27d8e687194aa9ccf5bd6c7e1b133cec81e1dae3ff38102f",
+      "match_id": "s5_seed2026112347_leg1",
+      "seed": 2026112347
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112348_leg0.jsonl",
+      "trace_sha256": "a0d311d6713951fd2c11b7198c329eebbfab53073d3d864c9ebb5fc68570602d",
+      "replay_sha256": "c943e19c6d82cda6164586d6f449de4b7d20e79a313cadbcd553f3686bef347a",
+      "match_id": "s5_seed2026112348_leg0",
+      "seed": 2026112348
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112348_leg1.jsonl",
+      "trace_sha256": "3f23a3c72fb63b64bd3055ddc9ffb669225b126a5b0fa9872a813515d5286e5f",
+      "replay_sha256": "2a65729efe0cc7877f9a3fd881954238f2500c89cae960ac9cd8cdc168657d01",
+      "match_id": "s5_seed2026112348_leg1",
+      "seed": 2026112348
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112349_leg0.jsonl",
+      "trace_sha256": "ec7785b68defd2d30aefd9be860d7d0182f6556f034fe703dd2fa8af4029bfd8",
+      "replay_sha256": "9998487c52afefc65bdf492065583146aa54307c9c28b80e1f499a57804b1d78",
+      "match_id": "s5_seed2026112349_leg0",
+      "seed": 2026112349
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112349_leg1.jsonl",
+      "trace_sha256": "e03a50701845685ffb5893e3f772ae064bbdba43dde1e39b14701632f8f303c6",
+      "replay_sha256": "602204948d5974de9a36b10bfc30ff52a4aa638d3501880efdee4a0dda026df5",
+      "match_id": "s5_seed2026112349_leg1",
+      "seed": 2026112349
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112350_leg0.jsonl",
+      "trace_sha256": "a96245ebefc7e87c2d3358f93dd2b038c3f9ac1fbf5a5c0a2fec5f6e287d824b",
+      "replay_sha256": "ecb9ce960aa81a7f19687dced111b69070768b94730bebd51a252b5f9115c6c1",
+      "match_id": "s5_seed2026112350_leg0",
+      "seed": 2026112350
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112350_leg1.jsonl",
+      "trace_sha256": "f4494b0878b54b3cde5e4e830a55d4fd9dd4c36562eacc9237c443b642e26d07",
+      "replay_sha256": "72012c2a709f5b156dfa26134957304c78f830f505ca32863d0db076ed0e0da0",
+      "match_id": "s5_seed2026112350_leg1",
+      "seed": 2026112350
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112351_leg0.jsonl",
+      "trace_sha256": "f3b0f0f5b461c5116e1f761899aae3274b3ce2cfaccb5bffe527a656f34e7012",
+      "replay_sha256": "917634024e3640bb5593e1b335c3acaa3167227bd51012d3566c5b8965f4c3f8",
+      "match_id": "s5_seed2026112351_leg0",
+      "seed": 2026112351
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112351_leg1.jsonl",
+      "trace_sha256": "5c8cfc003b94cca83648c52a112f78b398a918bba3f6ff09864d5e61d56420e6",
+      "replay_sha256": "242028cef9034f0758e74dc1dfcb59ced605a14d1ecb0dee5ea89f861c2f08e5",
+      "match_id": "s5_seed2026112351_leg1",
+      "seed": 2026112351
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112352_leg0.jsonl",
+      "trace_sha256": "3e9c4bf8cb4803111e8fcacb3490bd633b59b319de939e79ad5da1a8c1cfd20f",
+      "replay_sha256": "f3aae7256d8e9c9e1e95756ef65ca93ccae0aba49e5a3c33a9b7eba77eacd3d3",
+      "match_id": "s5_seed2026112352_leg0",
+      "seed": 2026112352
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112352_leg1.jsonl",
+      "trace_sha256": "268f83585e228ecd4808787769c6193f51f66d35621d455b745bdc4ef0188bab",
+      "replay_sha256": "ab68c32de71eed6604c3bc206389b91c698e974045215f530325a2656fe6c931",
+      "match_id": "s5_seed2026112352_leg1",
+      "seed": 2026112352
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112353_leg0.jsonl",
+      "trace_sha256": "87ac8cf6214c403cfe536b9aaee6563066eae729bc30a38cf75fe7358f420f42",
+      "replay_sha256": "1af18edcbf5508db1b38df706db06136c546ebc9197c6fed092c785bdbef7eee",
+      "match_id": "s5_seed2026112353_leg0",
+      "seed": 2026112353
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112353_leg1.jsonl",
+      "trace_sha256": "fd1b63f055a21c8800bf32668f3eb298903691236e764aa66ce4ced6ede3004f",
+      "replay_sha256": "03e358ae993d6364a7606c05d9a125123dc8634b227b02fa868d0c91cdbe4295",
+      "match_id": "s5_seed2026112353_leg1",
+      "seed": 2026112353
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112354_leg0.jsonl",
+      "trace_sha256": "266c0ab99bff6e63b63801555024226a67c388e29a4d3b344eb273c80ae71660",
+      "replay_sha256": "a35e35b940a84fb977cf1a97768dde89a6423b40fd9514cf93c99a61d092d406",
+      "match_id": "s5_seed2026112354_leg0",
+      "seed": 2026112354
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112354_leg1.jsonl",
+      "trace_sha256": "99d9ede0bca64d2ca7d2d48c8b806672672b8d4d21fa9916841a3e1c100888da",
+      "replay_sha256": "2e0e3d935916c70019d74edcf41264d92e265ece4f2b5478ad2f7ab626811f89",
+      "match_id": "s5_seed2026112354_leg1",
+      "seed": 2026112354
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112355_leg0.jsonl",
+      "trace_sha256": "345fcdd93733ec6a1e4292763ff0ca18130e866c91e3fc4226965b9129e878a6",
+      "replay_sha256": "5acfe31fd24b1ecc3ac78a77d962a85ad8b56f61708dfc8999f3665df28a9987",
+      "match_id": "s5_seed2026112355_leg0",
+      "seed": 2026112355
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112355_leg1.jsonl",
+      "trace_sha256": "b4d1243f06c38893eeb1fd48e3f91a9f5780dffbef867184ff727e795d414d9d",
+      "replay_sha256": "3f5f653d985994234a80b2efcc273cc727bc51b2d746e3335090a5b64adde006",
+      "match_id": "s5_seed2026112355_leg1",
+      "seed": 2026112355
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112356_leg0.jsonl",
+      "trace_sha256": "333e40d4f9a102eafed7f759d2d81ced660c19654880fd8fe69ddb1f1018efe1",
+      "replay_sha256": "61efe599aa9b8b16a36c06cf05a27331cb0759f51e938c6d26d44ff64eb1fe5e",
+      "match_id": "s5_seed2026112356_leg0",
+      "seed": 2026112356
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112356_leg1.jsonl",
+      "trace_sha256": "ccc5d46e66c763ef6692b25a87698ed0ddb372d23a6aa5a9cb44f4713924d4ff",
+      "replay_sha256": "d2f1dd454e414758deedce61fe6a98e2e0b874475221019fdfbedf7eb4920bdd",
+      "match_id": "s5_seed2026112356_leg1",
+      "seed": 2026112356
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112357_leg0.jsonl",
+      "trace_sha256": "2bfebca904e774f8f403d86be35e67c862718daadf80c71a5aaf989991d66f3c",
+      "replay_sha256": "61b0c757c59d8bc99bc0d91a6bef006642816719c24b88f4e7ef9f1cdb5e5aa0",
+      "match_id": "s5_seed2026112357_leg0",
+      "seed": 2026112357
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112357_leg1.jsonl",
+      "trace_sha256": "e05c75b5572b36923d98ffc7f8400dd5fb8da9767b45ae8cef152881216bc6e9",
+      "replay_sha256": "07445bf299f5307aeadabe87ae45119d7102abfcd29183d378a00e0ff47c7273",
+      "match_id": "s5_seed2026112357_leg1",
+      "seed": 2026112357
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112358_leg0.jsonl",
+      "trace_sha256": "9b9b9c64723dc624adbaa21843c50940caa323e8fe95b8c5ba5415ddce4c095f",
+      "replay_sha256": "8718959ab7deebb7191793d683423fe4248ed7feac518a53f167d30198575c9e",
+      "match_id": "s5_seed2026112358_leg0",
+      "seed": 2026112358
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112358_leg1.jsonl",
+      "trace_sha256": "695d19c52ef5f2177f813529d5f4c4454c9edb45ba2956c45d2f9197926c159e",
+      "replay_sha256": "f547c0824bf8fb34317c9fbd05c114eca8c6526ef337f6f0dc13e55345215d51",
+      "match_id": "s5_seed2026112358_leg1",
+      "seed": 2026112358
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112359_leg0.jsonl",
+      "trace_sha256": "50bfa4aa59ad2d2eee49ad94448bc0acfc3d89b8555b02f9d13e6d480169a357",
+      "replay_sha256": "f494303352517c1af83aa2b36e7b6557cd497050f53374d9bd64cef72312b2f8",
+      "match_id": "s5_seed2026112359_leg0",
+      "seed": 2026112359
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112359_leg1.jsonl",
+      "trace_sha256": "048478c4f54848998a8bc4c4594ba569e05ce3a85ab0eac8093f3fe10633ce20",
+      "replay_sha256": "062c357c5124aaa2ba82dcca62c8029faca79679a5d82881e2adc2dd296d9056",
+      "match_id": "s5_seed2026112359_leg1",
+      "seed": 2026112359
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112360_leg0.jsonl",
+      "trace_sha256": "a9f53b6a5e8b8b42902ce3a7ffe50e5705c704d94ab4a26c52c6bb4f9154a3c9",
+      "replay_sha256": "afc3cdfda82eaf439f9b3881577741a1a579b038033c09c01e016c87206bf068",
+      "match_id": "s5_seed2026112360_leg0",
+      "seed": 2026112360
+    },
+    {
+      "trace": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_074240_ee3588ee\\traces\\s5_seed2026112360_leg1.jsonl",
+      "trace_sha256": "d014672dc67c1da4a8fa6e7a74778d48867f75112c349b7df08e8f0aec7ac7dd",
+      "replay_sha256": "45faf4a1954d7a3ecdb551d30454cb8d53f777cd0cf38e70f103c16db80d2431",
+      "match_id": "s5_seed2026112360_leg1",
+      "seed": 2026112360
+    }
+  ],
+  "terminal_outcomes": {
+    "Easy": {
+      "-1": 32,
+      "1": 32
+    },
+    "Normal": {
+      "-1": 46,
+      "1": 18
+    },
+    "Hard": {
+      "-1": 45,
+      "1": 19
+    }
+  },
+  "observed_choices": 7256,
+  "epochs": [
+    {
+      "actor": -0.022556625674233624,
+      "anchor": 0.8343797441114459,
+      "approx_kl": 0.017237021245180808
+    },
+    {
+      "actor": -0.025694768316226833,
+      "anchor": 0.8163980303103464,
+      "approx_kl": 0.021150665627302306
+    }
+  ],
+  "baseline_validation": {
+    "loss": 1.0009460522391327,
+    "top1": 0.6477320016645859,
+    "top3": 0.89284228048273,
+    "samples": 4806
+  },
+  "candidate_validation": {
+    "loss": 0.9948766189369618,
+    "top1": 0.6473158551810237,
+    "top3": 0.8945068664169787,
+    "samples": 4806
+  },
+  "behavior_max_logp_error": 7.411637376053548e-06,
+  "seed": 20261123,
+  "clip": 0.15,
+  "anchor_weight": 0.25,
+  "non_greedy_choices": 1240,
+  "advantage_estimator": "cross_fitted_gae",
+  "critic_mse": 0.5522296833397768,
+  "gae_lambda": 0.95,
+  "behavior_temperature": 0.35,
+  "behavior_uniform_exploration": 0.02,
+  "source_fingerprint": "4625c621cbb6cec4fc7163985a0dd35af07476e43a4e59d4edad38b5cd8147fd",
+  "opponent_source_hashes": {
+    "Assets/Scripts/Core/EasyBot.cs": "3A694A194AA8538B27B121ED1F39F5F697EC8C1E629B9D010E29A2D65173D572",
+    "Assets/Scripts/Bots/NormalBot.cs": "4D5C3468FAAF0CE5603505261987AB0E3034A43CFACF285CC066236F3037BA01",
+    "Assets/Scripts/Bots/HardBot.cs": "760E1C1BEB4F104576512B89AE647557D1C730643F9047DCB1A7ABCFAC424FA1",
+    "Assets/Scripts/Bots/HardTacticalPolicy.cs": "3E4C986895202399F2C6240BCD8F6B6145778EF343C7414E848FE0A6832C898D",
+    "Assets/Scripts/Bots/HardStrategicEvaluation.cs": "4B313132FB0D5115CADA3DC789A533493F0238766C0F3CC34DF5EE2DBBC5736D"
+  }
+}

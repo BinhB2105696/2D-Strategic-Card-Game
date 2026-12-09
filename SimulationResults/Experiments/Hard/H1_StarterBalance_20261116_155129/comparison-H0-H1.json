@@ -1,0 +1,694 @@
+{
+  "H0": {
+    "wins": 99,
+    "games": 120,
+    "byBatch": {
+      "1": {
+        "attempts": 40,
+        "finished": 40,
+        "hardWins": 33,
+        "easyWins": 7,
+        "draws": 0,
+        "truncated": 0,
+        "errors": 0,
+        "hardWinRateAllAttempts": 0.825,
+        "matchSeconds": 207.2204905
+      },
+      "2": {
+        "attempts": 40,
+        "finished": 40,
+        "hardWins": 32,
+        "easyWins": 8,
+        "draws": 0,
+        "truncated": 0,
+        "errors": 0,
+        "hardWinRateAllAttempts": 0.8,
+        "matchSeconds": 200.2361394
+      },
+      "3": {
+        "attempts": 40,
+        "finished": 40,
+        "hardWins": 34,
+        "easyWins": 6,
+        "draws": 0,
+        "truncated": 0,
+        "errors": 0,
+        "hardWinRateAllAttempts": 0.85,
+        "matchSeconds": 202.6819738
+      }
+    }
+  },
+  "H1": {
+    "wins": 89,
+    "games": 120,
+    "byBatch": {
+      "1": {
+        "attempts": 40,
+        "finished": 40,
+        "hardWins": 30,
+        "easyWins": 10,
+        "draws": 0,
+        "truncated": 0,
+        "errors": 0,
+        "hardWinRateAllAttempts": 0.75,
+        "matchSeconds": 231.7848866
+      },
+      "2": {
+        "attempts": 40,
+        "finished": 40,
+        "hardWins": 28,
+        "easyWins": 12,
+        "draws": 0,
+        "truncated": 0,
+        "errors": 0,
+        "hardWinRateAllAttempts": 0.7,
+        "matchSeconds": 206.8007887
+      },
+      "3": {
+        "attempts": 40,
+        "finished": 40,
+        "hardWins": 31,
+        "easyWins": 9,
+        "draws": 0,
+        "truncated": 0,
+        "errors": 0,
+        "hardWinRateAllAttempts": 0.775,
+        "matchSeconds": 221.5872009
+      }
+    }
+  },
+  "initialStatesMatched": 120,
+  "initialStateAudit": "initial-state-audit.json",
+  "rawStateHashesComparableAcrossAssemblies": false,
+  "outcomeChanges": {
+    "bothWin": 87,
+    "H0Win_H1Loss": 12,
+    "neitherWin": 19,
+    "H0Loss_H1Win": 2
+  },
+  "changedMatches": [
+    {
+      "seed": 420002,
+      "leg": 0,
+      "outcome": "H0Win_H1Loss",
+      "H0Turns": 19,
+      "H1Turns": 24,
+      "H0FinalLP": [
+        3000,
+        0
+      ],
+      "H1FinalLP": [
+        0,
+        4500
+      ]
+    },
+    {
+      "seed": 420007,
+      "leg": 1,
+      "outcome": "H0Win_H1Loss",
+      "H0Turns": 12,
+      "H1Turns": 17,
+      "H0FinalLP": [
+        0,
+        4000
+      ],
+      "H1FinalLP": [
+        5000,
+        0
+      ]
+    },
+    {
+      "seed": 420008,
+      "leg": 0,
+      "outcome": "H0Win_H1Loss",
+      "H0Turns": 13,
+      "H1Turns": 28,
+      "H0FinalLP": [
+        6000,
+        0
+      ],
+      "H1FinalLP": [
+        0,
+        2500
+      ]
+    },
+    {
+      "seed": 420021,
+      "leg": 1,
+      "outcome": "H0Win_H1Loss",
+      "H0Turns": 20,
+      "H1Turns": 21,
+      "H0FinalLP": [
+        0,
+        1500
+      ],
+      "H1FinalLP": [
+        3000,
+        0
+      ]
+    },
+    {
+      "seed": 420030,
+      "leg": 0,
+      "outcome": "H0Win_H1Loss",
+      "H0Turns": 24,
+      "H1Turns": 17,
+      "H0FinalLP": [
+        1000,
+        0
+      ],
+      "H1FinalLP": [
+        0,
+        5000
+      ]
+    },
+    {
+      "seed": 420032,
+      "leg": 1,
+      "outcome": "H0Win_H1Loss",
+      "H0Turns": 20,
+      "H1Turns": 35,
+      "H0FinalLP": [
+        0,
+        4500
+      ],
+      "H1FinalLP": [
+        2000,
+        0
+      ]
+    },
+    {
+      "seed": 420038,
+      "leg": 1,
+      "outcome": "H0Win_H1Loss",
+      "H0Turns": 26,
+      "H1Turns": 11,
+      "H0FinalLP": [
+        0,
+        2000
+      ],
+      "H1FinalLP": [
+        5500,
+        0
+      ]
+    },
+    {
+      "seed": 420042,
+      "leg": 0,
+      "outcome": "H0Win_H1Loss",
+      "H0Turns": 25,
+      "H1Turns": 14,
+      "H0FinalLP": [
+        3000,
+        0
+      ],
+      "H1FinalLP": [
+        0,
+        5500
+      ]
+    },
+    {
+      "seed": 420045,
+      "leg": 1,
+      "outcome": "H0Loss_H1Win",
+      "H0Turns": 18,
+      "H1Turns": 11,
+      "H0FinalLP": [
+        5000,
+        0
+      ],
+      "H1FinalLP": [
+        0,
+        5500
+      ]
+    },
+    {
+      "seed": 420047,
+      "leg": 1,
+      "outcome": "H0Win_H1Loss",
+      "H0Turns": 12,
+      "H1Turns": 15,
+      "H0FinalLP": [
+        0,
+        4000
+      ],
+      "H1FinalLP": [
+        4000,
+        0
+      ]
+    },
+    {
+      "seed": 420048,
+      "leg": 1,
+      "outcome": "H0Win_H1Loss",
+      "H0Turns": 15,
+      "H1Turns": 20,
+      "H0FinalLP": [
+        0,
+        5500
+      ],
+      "H1FinalLP": [
+        4500,
+        0
+      ]
+    },
+    {
+      "seed": 420050,
+      "leg": 1,
+      "outcome": "H0Loss_H1Win",
+      "H0Turns": 45,
+      "H1Turns": 16,
+      "H0FinalLP": [
+        4500,
+        0
+      ],
+      "H1FinalLP": [
+        0,
+        4000
+      ]
+    },
+    {
+      "seed": 420057,
+      "leg": 0,
+      "outcome": "H0Win_H1Loss",
+      "H0Turns": 16,
+      "H1Turns": 11,
+      "H0FinalLP": [
+        3000,
+        0
+      ],
+      "H1FinalLP": [
+        0,
+        6000
+      ]
+    },
+    {
+      "seed": 420059,
+      "leg": 1,
+      "outcome": "H0Win_H1Loss",
+      "H0Turns": 20,
+      "H1Turns": 13,
+      "H0FinalLP": [
+        0,
+        2750
+      ],
+      "H1FinalLP": [
+        5500,
+        0
+      ]
+    }
+  ],
+  "firstActionDifferencesInRegressions": [
+    {
+      "seed": 420002,
+      "leg": 0,
+      "H0sequence": 29,
+      "H1sequence": 29,
+      "H0turn": 3,
+      "H1turn": 3,
+      "H0action": {
+        "amount": 0,
+        "player": 0,
+        "position": "None",
+        "source": 0,
+        "targets": [],
+        "tributes": [],
+        "type": "AdvancePhase",
+        "zone": -1
+      },
+      "H1action": {
+        "amount": 1,
+        "player": 0,
+        "position": "None",
+        "source": 12,
+        "targets": [],
+        "tributes": [],
+        "type": "AllocateEnergy",
+        "zone": -1
+      }
+    },
+    {
+      "seed": 420007,
+      "leg": 1,
+      "H0sequence": 14,
+      "H1sequence": 14,
+      "H0turn": 2,
+      "H1turn": 2,
+      "H0action": {
+        "amount": 0,
+        "player": 1,
+        "position": "None",
+        "source": 54,
+        "targets": [
+          40
+        ],
+        "tributes": [],
+        "type": "ActivateCard",
+        "zone": 1
+      },
+      "H1action": {
+        "amount": 0,
+        "player": 1,
+        "position": "Defense",
+        "source": 33,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 1
+      }
+    },
+    {
+      "seed": 420008,
+      "leg": 0,
+      "H0sequence": 5,
+      "H1sequence": 5,
+      "H0turn": 1,
+      "H1turn": 1,
+      "H0action": {
+        "amount": 0,
+        "player": 0,
+        "position": "Defense",
+        "source": 8,
+        "targets": [],
+        "tributes": [
+          12
+        ],
+        "type": "SummonMonster",
+        "zone": 1
+      },
+      "H1action": {
+        "amount": 0,
+        "player": 0,
+        "position": "None",
+        "source": 24,
+        "targets": [
+          17
+        ],
+        "tributes": [],
+        "type": "ActivateCard",
+        "zone": 1
+      }
+    },
+    {
+      "seed": 420021,
+      "leg": 1,
+      "H0sequence": 15,
+      "H1sequence": 15,
+      "H0turn": 2,
+      "H1turn": 2,
+      "H0action": {
+        "amount": 0,
+        "player": 1,
+        "position": "None",
+        "source": 60,
+        "targets": [],
+        "tributes": [],
+        "type": "SetTrap",
+        "zone": 1
+      },
+      "H1action": {
+        "amount": 0,
+        "player": 1,
+        "position": "Attack",
+        "source": 34,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 1
+      }
+    },
+    {
+      "seed": 420030,
+      "leg": 0,
+      "H0sequence": 19,
+      "H1sequence": 19,
+      "H0turn": 2,
+      "H1turn": 2,
+      "H0action": {
+        "amount": 1,
+        "player": 0,
+        "position": "None",
+        "source": 4,
+        "targets": [],
+        "tributes": [],
+        "type": "AllocateEnergy",
+        "zone": -1
+      },
+      "H1action": {
+        "amount": 0,
+        "player": 0,
+        "position": "Attack",
+        "source": 2,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 0
+      }
+    },
+    {
+      "seed": 420032,
+      "leg": 1,
+      "H0sequence": 19,
+      "H1sequence": 19,
+      "H0turn": 2,
+      "H1turn": 2,
+      "H0action": {
+        "amount": 0,
+        "player": 1,
+        "position": "Defense",
+        "source": 39,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 0
+      },
+      "H1action": {
+        "amount": 0,
+        "player": 1,
+        "position": "Attack",
+        "source": 39,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 0
+      }
+    },
+    {
+      "seed": 420038,
+      "leg": 1,
+      "H0sequence": 14,
+      "H1sequence": 14,
+      "H0turn": 2,
+      "H1turn": 2,
+      "H0action": {
+        "amount": 0,
+        "player": 1,
+        "position": "Attack",
+        "source": 32,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 1
+      },
+      "H1action": {
+        "amount": 0,
+        "player": 1,
+        "position": "Defense",
+        "source": 32,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 1
+      }
+    },
+    {
+      "seed": 420042,
+      "leg": 0,
+      "H0sequence": 27,
+      "H1sequence": 27,
+      "H0turn": 3,
+      "H1turn": 3,
+      "H0action": {
+        "amount": 0,
+        "player": 0,
+        "position": "None",
+        "source": 22,
+        "targets": [],
+        "tributes": [],
+        "type": "ActivateCard",
+        "zone": 0
+      },
+      "H1action": {
+        "amount": 0,
+        "player": 0,
+        "position": "None",
+        "source": 0,
+        "targets": [],
+        "tributes": [],
+        "type": "AdvancePhase",
+        "zone": -1
+      }
+    },
+    {
+      "seed": 420047,
+      "leg": 1,
+      "H0sequence": 16,
+      "H1sequence": 16,
+      "H0turn": 2,
+      "H1turn": 2,
+      "H0action": {
+        "amount": 0,
+        "player": 1,
+        "position": "Defense",
+        "source": 34,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 1
+      },
+      "H1action": {
+        "amount": 0,
+        "player": 1,
+        "position": "Attack",
+        "source": 34,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 1
+      }
+    },
+    {
+      "seed": 420048,
+      "leg": 1,
+      "H0sequence": 4,
+      "H1sequence": 4,
+      "H0turn": 1,
+      "H1turn": 1,
+      "H0action": {
+        "amount": 0,
+        "player": 1,
+        "position": "Defense",
+        "source": 44,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 1
+      },
+      "H1action": {
+        "amount": 0,
+        "player": 1,
+        "position": "Defense",
+        "source": 35,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 1
+      }
+    },
+    {
+      "seed": 420057,
+      "leg": 0,
+      "H0sequence": 15,
+      "H1sequence": 15,
+      "H0turn": 2,
+      "H1turn": 2,
+      "H0action": {
+        "amount": 0,
+        "player": 0,
+        "position": "Attack",
+        "source": 9,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 1
+      },
+      "H1action": {
+        "amount": 0,
+        "player": 0,
+        "position": "Defense",
+        "source": 15,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 1
+      }
+    },
+    {
+      "seed": 420059,
+      "leg": 1,
+      "H0sequence": 15,
+      "H1sequence": 15,
+      "H0turn": 2,
+      "H1turn": 2,
+      "H0action": {
+        "amount": 0,
+        "player": 1,
+        "position": "Attack",
+        "source": 32,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 1
+      },
+      "H1action": {
+        "amount": 0,
+        "player": 1,
+        "position": "Defense",
+        "source": 32,
+        "targets": [],
+        "tributes": [],
+        "type": "SummonMonster",
+        "zone": 1
+      }
+    }
+  ],
+  "H1postures": {
+    "summonedDefense": 518,
+    "turn1Summons": 182,
+    "turn1AttackSummons": 0,
+    "insufficientEnergySummons": 115,
+    "insufficientEnergyAttackSummons": 0,
+    "changedToAttack": 211,
+    "summonedAttack": 380,
+    "changedToDefense": 67
+  },
+  "H1summonRanks": {
+    "Basic": 613,
+    "Advanced": 187,
+    "Supreme": 98
+  },
+  "behaviorFlags": {
+    "allocation_above_attack_requirement": {
+      "H0": 111,
+      "H1": 0
+    },
+    "leave_main_empty_with_legal_summon": {
+      "H0": 1,
+      "H1": 0
+    },
+    "allocate_then_tribute_without_attack": {
+      "H0": 8,
+      "H1": 0
+    },
+    "temporary_atk_buff_then_tribute_without_attack": {
+      "H0": 1,
+      "H1": 1
+    },
+    "end_battle_with_legal_attack": {
+      "H0": 13,
+      "H1": 15
+    }
+  },
+  "meanMatchTurns": {
+    "H0": 13.041666666666666,
+    "H1": 13.458333333333334
+  },
+  "H1Timing": {
+    "decisions": 6283,
+    "mean": 76.05874333916918,
+    "median": 79.6194,
+    "p95": 189.9579,
+    "max": 410.6561
+  },
+  "caution": "Same development seeds, no held-out inference. Behavior flags are review candidates, not automatic proof a move was wrong."
+}

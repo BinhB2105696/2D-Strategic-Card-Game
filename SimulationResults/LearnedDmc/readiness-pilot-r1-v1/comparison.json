@@ -1,0 +1,170 @@
+{
+  "eval_seed": 2026125301,
+  "eval_seeds": 8,
+  "readiness_vs_outcomes": {
+    "Easy": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "outcomes_only_wins": 4,
+      "dmc_wins": 1,
+      "paired_seed_block_95": [
+        -0.375,
+        -0.0625
+      ]
+    },
+    "Normal": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "outcomes_only_wins": 1,
+      "dmc_wins": 0,
+      "paired_seed_block_95": [
+        -0.1875,
+        0.0
+      ]
+    },
+    "Hard": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "outcomes_only_wins": 1,
+      "dmc_wins": 0,
+      "paired_seed_block_95": [
+        -0.1875,
+        0.0
+      ]
+    }
+  },
+  "outcomes_vs_r1": {
+    "Easy": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "r1_wins": 4,
+      "dmc_wins": 4,
+      "paired_seed_block_95": [
+        -0.1875,
+        0.1875
+      ]
+    },
+    "Normal": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "r1_wins": 2,
+      "dmc_wins": 1,
+      "paired_seed_block_95": [
+        -0.1875,
+        0.0
+      ]
+    },
+    "Hard": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "r1_wins": 0,
+      "dmc_wins": 1,
+      "paired_seed_block_95": [
+        0.0,
+        0.1875
+      ]
+    }
+  },
+  "readiness_vs_r1": {
+    "Easy": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "r1_wins": 4,
+      "dmc_wins": 1,
+      "paired_seed_block_95": [
+        -0.375,
+        -0.0625
+      ]
+    },
+    "Normal": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "r1_wins": 2,
+      "dmc_wins": 0,
+      "paired_seed_block_95": [
+        -0.3125,
+        0.0
+      ]
+    },
+    "Hard": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "r1_wins": 0,
+      "dmc_wins": 0,
+      "paired_seed_block_95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "outcomes_vs_reward_v1": {
+    "Easy": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 11,
+      "dmc_wins": 4,
+      "paired_seed_block_95": [
+        -0.6875,
+        -0.1875
+      ]
+    },
+    "Normal": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 5,
+      "dmc_wins": 1,
+      "paired_seed_block_95": [
+        -0.4375,
+        -0.0625
+      ]
+    },
+    "Hard": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 5,
+      "dmc_wins": 1,
+      "paired_seed_block_95": [
+        -0.4375,
+        -0.0625
+      ]
+    }
+  },
+  "readiness_vs_reward_v1": {
+    "Easy": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 11,
+      "dmc_wins": 1,
+      "paired_seed_block_95": [
+        -0.875,
+        -0.375
+      ]
+    },
+    "Normal": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 5,
+      "dmc_wins": 0,
+      "paired_seed_block_95": [
+        -0.4375,
+        -0.125
+      ]
+    },
+    "Hard": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 5,
+      "dmc_wins": 0,
+      "paired_seed_block_95": [
+        -0.4375,
+        -0.125
+      ]
+    }
+  },
+  "runs": {
+    "eval-reward-v1": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\readiness-pilot-r1-v1\\eval-reward-v1\\raw\\attempt-01",
+    "eval-r1": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\readiness-pilot-r1-v1\\eval-r1\\raw\\attempt-01",
+    "eval-outcomes": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\readiness-pilot-r1-v1\\eval-outcomes\\raw\\attempt-01",
+    "eval-readiness": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\readiness-pilot-r1-v1\\eval-readiness\\raw\\attempt-01"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "label": "H2",
+  "projectRoot": "D:\\Unity\\Projects\\2D-Strategic-Card-Game",
+  "runRoot": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H2_StarterBalance_20261116_181012",
+  "runtimeExe": "_runner/H2Runtime.exe",
+  "runnerExe": "_runner/HardBatch.exe",
+  "monoExe": "D:/Unity/Editors/2022.3.62f3/Editor/Data/MonoBleedingEdge/bin/mono.exe",
+  "monoPath": "D:/Unity/Editors/2022.3.62f3/Editor/Data/Managed/UnityEngine",
+  "plannedBatches": 3,
+  "matchesPerBatch": 40,
+  "hashes": {
+    "_runner/H2Runtime.exe": "80d1418c9cd6c7ec274ebd7e3a199a14b1ec61a62743495d74d84bc1485d264e",
+    "_runner/HardBatch.exe": "5b1600ec64c5ca163bc481425b2f92b76e59b308064c1c892a789e052948c6e4",
+    "manifest.json": "a65ae0f10f43e1f7e89fb9f36866ac1613e762523bd17cc3707db72c24e6c4ff",
+    "expected-profile.json": "4cab7048075a3a9be5e6064bf7b49700a8ebc18ce1956a196a19936937396735",
+    "public-catalog.json": "ba3168333cc152dbb180c80dc5e1fc0f341391397d8f15938fb341a089431205"
+  },
+  "longBatchesExecutedByAssistant": 0,
+  "diagnosticMeaning": {
+    "maxTreeDepth": "maximum interactive tree depth reached in one decision",
+    "rolloutActions": "aggregate interactive rollout actions across every search iteration in that decision; not a single rollout depth"
+  },
+  "invocation": "Tools/Simulation/Run-HardBatch.ps1"
+}

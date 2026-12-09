@@ -1,0 +1,33 @@
+{
+    "schemaVersion":  1,
+    "projectRoot":  "D:\\Unity\\Projects\\2D-Strategic-Card-Game",
+    "collectPairedRolloutScores":  false,
+    "firstSeed":  2026112261,
+    "seedCount":  12,
+    "warmupMatches":  0,
+    "maxTurns":  200,
+    "maxActions":  10000,
+    "maxMatchSeconds":  240,
+    "decisionWarningMs":  1000,
+    "detailedMatches":  48,
+    "matchups":  [
+                     {
+                         "player0Bot":  "Learned",
+                         "player1Bot":  "Normal",
+                         "deck0":  0,
+                         "deck1":  0,
+                         "swapBots":  true
+                     },
+                     {
+                         "player0Bot":  "Learned",
+                         "player1Bot":  "Normal",
+                         "deck0":  1,
+                         "deck1":  1,
+                         "swapBots":  true
+                     }
+                 ],
+    "learnedPolicyPath":  "SimulationResults/TrainingRuns/rules-v6-imitation_20261119_083127/learned-policy-v1/learned-policy-v1.bin",
+    "compareLearnedRollouts":  true,
+    "compareRolloutHorizons":  true,
+    "focusTerminalRollouts":  true
+}

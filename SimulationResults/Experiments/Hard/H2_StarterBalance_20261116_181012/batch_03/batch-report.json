@@ -1,0 +1,14 @@
+{
+    "label":  "H2",
+    "completed":  40,
+    "planned":  40,
+    "finished":  40,
+    "hardWins":  34,
+    "easyWins":  6,
+    "draws":  0,
+    "truncated":  0,
+    "errors":  0,
+    "hardWinRateAllAttempts":  0.85,
+    "replayVerified":  false,
+    "trainingEligible":  false
+}

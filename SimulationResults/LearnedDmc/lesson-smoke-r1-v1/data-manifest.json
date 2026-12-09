@@ -1,0 +1,35 @@
+{
+  "round": 1,
+  "parent": null,
+  "batches": {
+    "collect-easy": {
+      "matches": 8,
+      "raw_directory": "SimulationResults/LearnedDmc/lesson-smoke-r1-v1/collect-easy/raw/attempt-02"
+    },
+    "collect-hard": {
+      "matches": 8,
+      "raw_directory": "SimulationResults/LearnedDmc/lesson-smoke-r1-v1/collect-hard/raw/attempt-01"
+    },
+    "collect-normal": {
+      "matches": 8,
+      "raw_directory": "SimulationResults/LearnedDmc/lesson-smoke-r1-v1/collect-normal/raw/attempt-02"
+    },
+    "eval-dmc": {
+      "matches": 6,
+      "raw_directory": "SimulationResults/LearnedDmc/lesson-smoke-r1-v1/eval-dmc/raw/attempt-01"
+    }
+  },
+  "compact_buffers": [
+    "collect-easy/choices.npz",
+    "collect-hard/choices.npz",
+    "collect-normal/choices.npz"
+  ],
+  "checkpoints_and_reports": [
+    "verification.json",
+    "verified-lessons.npz",
+    "candidate/training.json",
+    "candidate/export.json",
+    "candidate/best.pt",
+    "candidate/learned-policy-v1.bin"
+  ]
+}

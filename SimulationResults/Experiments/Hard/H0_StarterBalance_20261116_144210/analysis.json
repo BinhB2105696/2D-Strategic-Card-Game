@@ -1,0 +1,156 @@
+{
+  "attempts": 120,
+  "finished": 120,
+  "hardWins": 99,
+  "easyWins": 21,
+  "draws": 0,
+  "truncated": 0,
+  "errors": 0,
+  "hardWinRateAllAttempts": 0.825,
+  "matchSeconds": 610.1386037,
+  "label": "H0",
+  "deck": "Starter Balance v4",
+  "algorithmProfile": {
+    "algorithm": "ismcts-prototype-v6",
+    "baselineImprovementMargin": 0.005,
+    "hiddenPrior": "uniform-public-catalog-with-copy-limits",
+    "iterations": 96,
+    "ownDeckPrior": "initial-deck-minus-observed-owned-cards",
+    "pairedRootSampling": true,
+    "policySeed": 76164401,
+    "responseRoots": "Normal fallback",
+    "rolloutSteps": 64,
+    "rootHeuristicCandidates": 12,
+    "treeDepth": 6,
+    "turnHorizon": 2
+  },
+  "byBatch": {
+    "1": {
+      "attempts": 40,
+      "finished": 40,
+      "hardWins": 33,
+      "easyWins": 7,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "hardWinRateAllAttempts": 0.825,
+      "matchSeconds": 207.2204905
+    },
+    "2": {
+      "attempts": 40,
+      "finished": 40,
+      "hardWins": 32,
+      "easyWins": 8,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "hardWinRateAllAttempts": 0.8,
+      "matchSeconds": 200.2361394
+    },
+    "3": {
+      "attempts": 40,
+      "finished": 40,
+      "hardWins": 34,
+      "easyWins": 6,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "hardWinRateAllAttempts": 0.85,
+      "matchSeconds": 202.6819738
+    }
+  },
+  "byHardSeat": {
+    "0": {
+      "attempts": 60,
+      "finished": 60,
+      "hardWins": 47,
+      "easyWins": 13,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "hardWinRateAllAttempts": 0.7833333333333333,
+      "matchSeconds": 310.7477016
+    },
+    "1": {
+      "attempts": 60,
+      "finished": 60,
+      "hardWins": 52,
+      "easyWins": 8,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "hardWinRateAllAttempts": 0.8666666666666667,
+      "matchSeconds": 299.3909021
+    }
+  },
+  "byHardStarts": {
+    "0": {
+      "attempts": 60,
+      "finished": 60,
+      "hardWins": 50,
+      "easyWins": 10,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "hardWinRateAllAttempts": 0.8333333333333334,
+      "matchSeconds": 298.1650212
+    },
+    "1": {
+      "attempts": 60,
+      "finished": 60,
+      "hardWins": 49,
+      "easyWins": 11,
+      "draws": 0,
+      "truncated": 0,
+      "errors": 0,
+      "hardWinRateAllAttempts": 0.8166666666666667,
+      "matchSeconds": 311.9735825
+    }
+  },
+  "hardTimingMs": {
+    "decisions": 6581,
+    "mean": 64.46647310439143,
+    "median": 67.8413,
+    "p95": 155.7764,
+    "max": 409.4799
+  },
+  "easyTimingMs": {
+    "decisions": 6413,
+    "mean": 0.00201066583502261,
+    "p95": 0.0038,
+    "max": 0.5825
+  },
+  "hardSearchedDecisions": 4858,
+  "hardSingleLegalDecisions": 1316,
+  "hardChangedBaselineDecisions": 1378,
+  "hardFallbackReasons": {
+    "response-or-trigger-root": 407
+  },
+  "hardActionTypeCounts": {
+    "ActivateCard": 974,
+    "SummonMonster": 904,
+    "SetTrap": 256,
+    "EnterEndPhase": 703,
+    "EndTurn": 703,
+    "AllocateEnergy": 665,
+    "ChangeBattlePosition": 259,
+    "AdvancePhase": 704,
+    "Attack": 1185,
+    "ResolveTriggeredEffect": 226,
+    "DeclineTriggeredEffect": 2
+  },
+  "structuralSelectedActionChecks": 12994,
+  "sourceFilesUnchanged": true,
+  "changedSourcePaths": [],
+  "frozenBinaryUnchanged": true,
+  "replayVerified": false,
+  "trainingEligible": false,
+  "wallSeconds": 610.7924195,
+  "seedPairs": 60,
+  "dataKind": "fixed H0 development baseline; not held-out evaluation or trained model",
+  "diskMiBBeforeAnalysis": 242.61716556549072,
+  "pairOutcomes": {
+    "hardWinsBoth": 39,
+    "hardWinsOne": 21
+  }
+}

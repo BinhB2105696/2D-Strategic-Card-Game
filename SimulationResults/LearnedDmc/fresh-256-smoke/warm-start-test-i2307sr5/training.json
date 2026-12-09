@@ -1,0 +1,25 @@
+{
+  "hidden_sizes": [
+    256,
+    128
+  ],
+  "tau": 0.25,
+  "train_seeds": [
+    1009100002,
+    1009900002
+  ],
+  "validation_seeds": [
+    1009100001,
+    1009900001
+  ],
+  "train_decisions": 525,
+  "validation_decisions": 622,
+  "epochs": [
+    {
+      "epoch": 1,
+      "mse": 0.7255334374988961,
+      "constant_mse": 0.9811375782896224
+    }
+  ],
+  "initial_checkpoint_sha256": "a6961c31c3cd154566a772107ddeb37f4fd76c987d58593d42079bdf415d46f4"
+}

@@ -1,0 +1,154 @@
+{
+  "collection": "SimulationResults\\LearnedReward\\v3\\verified-collection.json",
+  "policy_sha256": "c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30",
+  "train_seeds": [
+    2026112346,
+    2026112347,
+    2026112348,
+    2026112350,
+    2026112351,
+    2026112352,
+    2026112354,
+    2026112355,
+    2026112356,
+    2026112358,
+    2026112359,
+    2026112360
+  ],
+  "validation_seeds": [
+    2026112345,
+    2026112349,
+    2026112353,
+    2026112357
+  ],
+  "lesson_count": {
+    "lethal": 109,
+    "summon": 152,
+    "energy": 183,
+    "attack": 113,
+    "defense": 7
+  },
+  "metrics": {
+    "reward_v1": {
+      "lessons": {
+        "lethal": {
+          "choices": 22,
+          "hits": 17,
+          "accuracy": 0.7727272727272727,
+          "loss": 0.6251719167286699
+        },
+        "all": {
+          "choices": 109,
+          "hits": 64,
+          "accuracy": 0.5871559633027523,
+          "loss": 1.1094330307267128
+        },
+        "summon": {
+          "choices": 30,
+          "hits": 16,
+          "accuracy": 0.5333333333333333,
+          "loss": 1.341965463757515
+        },
+        "energy": {
+          "choices": 43,
+          "hits": 25,
+          "accuracy": 0.5813953488372093,
+          "loss": 1.1492243561633797
+        },
+        "attack": {
+          "choices": 14,
+          "hits": 6,
+          "accuracy": 0.42857142857142855,
+          "loss": 1.2499147823878698
+        }
+      },
+      "anchor": {
+        "loss": 1.0108658745884895,
+        "top1": 0.6220703125,
+        "top3": 0.8994140625,
+        "samples": 1024
+      }
+    },
+    "lessons": {
+      "lessons": {
+        "lethal": {
+          "choices": 22,
+          "hits": 17,
+          "accuracy": 0.7727272727272727,
+          "loss": 0.41776637597517535
+        },
+        "all": {
+          "choices": 109,
+          "hits": 66,
+          "accuracy": 0.6055045871559633,
+          "loss": 0.9322903560935905
+        },
+        "summon": {
+          "choices": 30,
+          "hits": 17,
+          "accuracy": 0.5666666666666667,
+          "loss": 1.1661792079607645
+        },
+        "energy": {
+          "choices": 43,
+          "hits": 25,
+          "accuracy": 0.5813953488372093,
+          "loss": 0.9498951601427655
+        },
+        "attack": {
+          "choices": 14,
+          "hits": 7,
+          "accuracy": 0.5,
+          "loss": 1.185565744127546
+        }
+      },
+      "anchor": {
+        "loss": 1.0423545613884926,
+        "top1": 0.607421875,
+        "top3": 0.8857421875,
+        "samples": 1024
+      }
+    },
+    "lessons_and_board": {
+      "lessons": {
+        "lethal": {
+          "choices": 22,
+          "hits": 17,
+          "accuracy": 0.7727272727272727,
+          "loss": 0.4063059985637665
+        },
+        "all": {
+          "choices": 109,
+          "hits": 66,
+          "accuracy": 0.6055045871559633,
+          "loss": 0.8995379652452031
+        },
+        "summon": {
+          "choices": 30,
+          "hits": 16,
+          "accuracy": 0.5333333333333333,
+          "loss": 1.161524732907613
+        },
+        "energy": {
+          "choices": 43,
+          "hits": 26,
+          "accuracy": 0.6046511627906976,
+          "loss": 0.8772855026777401
+        },
+        "attack": {
+          "choices": 14,
+          "hits": 7,
+          "accuracy": 0.5,
+          "loss": 1.1815634029252189
+        }
+      },
+      "anchor": {
+        "loss": 1.041807159781456,
+        "top1": 0.6123046875,
+        "top3": 0.888671875,
+        "samples": 1024
+      }
+    }
+  },
+  "selected": "lessons_and_board"
+}

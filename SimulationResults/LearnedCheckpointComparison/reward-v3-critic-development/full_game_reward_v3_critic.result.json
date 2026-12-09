@@ -1,0 +1,7 @@
+﻿{
+    "candidate":  "full_game_reward_v3_critic",
+    "policySha256":  "de8775ebf219e59901371a889e724c6e25689838d4c2e027c87a6a1788cdd253",
+    "configSha256":  "1286FF971E724B19BAE0DA9BD687EC82CF081FED149B3FDD4E5AE3ABCD0B9B01",
+    "matches":  144,
+    "runDirectory":  "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_100215_2856f8e5"
+}

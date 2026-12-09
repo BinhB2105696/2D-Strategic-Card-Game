@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "completed",
+  "method": "supervised behavior cloning",
+  "model": "shared-candidate MLP action scorer",
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "seed": 20261120,
+  "config": {
+    "schema": 1,
+    "status": "rules-v4 baseline/pretraining only",
+    "objective": "behavior cloning of Hard-only, Normal-only and mixed teachers",
+    "encoder_version": 1,
+    "seed": 20261120,
+    "device": "cpu",
+    "hidden_sizes": [
+      128,
+      64
+    ],
+    "batch_size": 128,
+    "epochs": 30,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "cpu_threads": 4,
+    "data_loader_workers": 0,
+    "deterministic": true,
+    "max_seconds": 1800,
+    "max_samples": null,
+    "early_stopping_patience": 4,
+    "early_stopping_min_delta": 0.0001,
+    "evaluate_test": false,
+    "model_input": "encoded public policy only; metadata/group seeds are excluded",
+    "evaluation": "validation imitation accuracy/loss for selection; independent test remains untouched"
+  },
+  "dataset_manifest_sha256": "1b41ae50680251b54f53be6ea884b4d5b936374d68a483b2c51b2fcb9af8cf1e",
+  "dataset_counts": {
+    "teacher_decisions": 20805,
+    "excluded_teacher": 21493,
+    "forced_excluded": 4287,
+    "train": 11633,
+    "validation": 2360,
+    "test": 2525
+  },
+  "train_samples_used": 11633,
+  "validation_samples": 2360,
+  "has_independent_test": true,
+  "elapsed_seconds": 340.90599999999904,
+  "final_metrics": {
+    "best_validation_loss": 0.7641987507626161,
+    "completed_epoch": 21,
+    "stopped_early": true
+  },
+  "cautions": [
+    "Validation imitation accuracy is not game win rate.",
+    "The independent test split was intentionally not evaluated."
+  ]
+}

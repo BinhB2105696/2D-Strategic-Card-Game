@@ -1,0 +1,202 @@
+[
+  {
+    "matchId": "s420024_leg1",
+    "turn": 7,
+    "sequence": 96,
+    "buff": "fire_dragon",
+    "target": "fire_dragon",
+    "targetPosition": "Attack",
+    "energy": 4,
+    "laterActions": [
+      [
+        "SummonMonster",
+        40,
+        "Attack"
+      ],
+      [
+        "AllocateEnergy",
+        40,
+        "None"
+      ],
+      [
+        "AdvancePhase",
+        0,
+        "None"
+      ],
+      [
+        "Attack",
+        37,
+        "None"
+      ],
+      [
+        "Attack",
+        40,
+        "None"
+      ],
+      [
+        "EnterEndPhase",
+        0,
+        "None"
+      ],
+      [
+        "EndTurn",
+        0,
+        "None"
+      ]
+    ]
+  },
+  {
+    "matchId": "s420025_leg1",
+    "turn": 6,
+    "sequence": 62,
+    "buff": "sample_quick_strike",
+    "target": "sample_stone_guardian",
+    "targetPosition": "Attack",
+    "energy": 3,
+    "laterActions": [
+      [
+        "ActivateCard",
+        59,
+        "None"
+      ],
+      [
+        "SummonMonster",
+        42,
+        "Attack"
+      ],
+      [
+        "AllocateEnergy",
+        42,
+        "None"
+      ],
+      [
+        "AdvancePhase",
+        0,
+        "None"
+      ],
+      [
+        "Attack",
+        40,
+        "None"
+      ],
+      [
+        "EnterEndPhase",
+        0,
+        "None"
+      ],
+      [
+        "EndTurn",
+        0,
+        "None"
+      ]
+    ]
+  },
+  {
+    "matchId": "s420032_leg1",
+    "turn": 10,
+    "sequence": 114,
+    "buff": "sample_quick_strike",
+    "target": "bloodfang_raider",
+    "targetPosition": "Attack",
+    "energy": 3,
+    "laterActions": [
+      [
+        "ActivateCard",
+        48,
+        "None"
+      ],
+      [
+        "AdvancePhase",
+        0,
+        "None"
+      ],
+      [
+        "Attack",
+        35,
+        "None"
+      ],
+      [
+        "Attack",
+        40,
+        "None"
+      ]
+    ]
+  },
+  {
+    "matchId": "s420046_leg1",
+    "turn": 9,
+    "sequence": 93,
+    "buff": "sample_quick_strike",
+    "target": "siegebreaker",
+    "targetPosition": "Attack",
+    "energy": 3,
+    "laterActions": [
+      [
+        "SetTrap",
+        57,
+        "None"
+      ],
+      [
+        "SetTrap",
+        60,
+        "None"
+      ],
+      [
+        "ActivateCard",
+        52,
+        "None"
+      ],
+      [
+        "AdvancePhase",
+        0,
+        "None"
+      ],
+      [
+        "Attack",
+        46,
+        "None"
+      ],
+      [
+        "Attack",
+        40,
+        "None"
+      ]
+    ]
+  },
+  {
+    "matchId": "s420051_leg0",
+    "turn": 10,
+    "sequence": 98,
+    "buff": "fire_dragon",
+    "target": "fire_dragon",
+    "targetPosition": "Attack",
+    "energy": 5,
+    "laterActions": [
+      [
+        "ActivateCard",
+        22,
+        "None"
+      ],
+      [
+        "ChangeBattlePosition",
+        8,
+        "Defense"
+      ],
+      [
+        "AdvancePhase",
+        0,
+        "None"
+      ],
+      [
+        "EnterEndPhase",
+        0,
+        "None"
+      ],
+      [
+        "EndTurn",
+        0,
+        "None"
+      ]
+    ]
+  }
+]

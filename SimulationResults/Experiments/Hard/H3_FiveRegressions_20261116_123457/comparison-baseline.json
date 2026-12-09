@@ -1,0 +1,90 @@
+{
+  "purpose": "targeted regression repair, not aggregate strength measurement",
+  "cases": [
+    {
+      "matchId": "s420033_leg1",
+      "seed": 420033,
+      "leg": 1,
+      "hardSeat": 1,
+      "H0": {
+        "winner": 1,
+        "turns": 11,
+        "source": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H0_StarterBalance_20261116_144210\\batch_02\\matches.jsonl"
+      },
+      "H2": {
+        "winner": 0,
+        "turns": 18,
+        "source": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H2_StarterBalance_20261116_181012\\batch_02\\results\\s420033_leg1.json",
+        "sha256": "ed3497ef0b839ce1ae7cbb85237865af34ab2e57882d44b5ee0a7b698f2b21d6"
+      }
+    },
+    {
+      "matchId": "s420038_leg1",
+      "seed": 420038,
+      "leg": 1,
+      "hardSeat": 1,
+      "H0": {
+        "winner": 1,
+        "turns": 26,
+        "source": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H0_StarterBalance_20261116_144210\\batch_02\\matches.jsonl"
+      },
+      "H2": {
+        "winner": 0,
+        "turns": 17,
+        "source": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H2_StarterBalance_20261116_181012\\batch_02\\results\\s420038_leg1.json",
+        "sha256": "9864cbd7a8eaa7efeca61a1351806c18dfb323af67d12eea3666af4725ba01da"
+      }
+    },
+    {
+      "matchId": "s420048_leg1",
+      "seed": 420048,
+      "leg": 1,
+      "hardSeat": 1,
+      "H0": {
+        "winner": 1,
+        "turns": 15,
+        "source": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H0_StarterBalance_20261116_144210\\batch_03\\matches.jsonl"
+      },
+      "H2": {
+        "winner": 0,
+        "turns": 14,
+        "source": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H2_StarterBalance_20261116_181012\\batch_03\\results\\s420048_leg1.json",
+        "sha256": "c4a67c272f08aa3e0fcc123d16f2ecfa934b86a6d116d66b10f0ffd74e31a948"
+      }
+    },
+    {
+      "matchId": "s420057_leg0",
+      "seed": 420057,
+      "leg": 0,
+      "hardSeat": 0,
+      "H0": {
+        "winner": 0,
+        "turns": 16,
+        "source": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H0_StarterBalance_20261116_144210\\batch_03\\matches.jsonl"
+      },
+      "H2": {
+        "winner": 1,
+        "turns": 13,
+        "source": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H2_StarterBalance_20261116_181012\\batch_03\\results\\s420057_leg0.json",
+        "sha256": "c0f614cd063c36bf410d9cfbf93dcb99ceb1e47dcf8900725bc31f355f0b0cd9"
+      }
+    },
+    {
+      "matchId": "s420059_leg1",
+      "seed": 420059,
+      "leg": 1,
+      "hardSeat": 1,
+      "H0": {
+        "winner": 1,
+        "turns": 20,
+        "source": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H0_StarterBalance_20261116_144210\\batch_03\\matches.jsonl"
+      },
+      "H2": {
+        "winner": 0,
+        "turns": 11,
+        "source": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H2_StarterBalance_20261116_181012\\batch_03\\results\\s420059_leg1.json",
+        "sha256": "178e5aac90f7e5be70d4c5d7d413499d2d79d556d0999127b6b5c18ebec33e7d"
+      }
+    }
+  ]
+}

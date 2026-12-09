@@ -1,0 +1,14 @@
+{
+    "label":  "Easy-Normal-HardH5.2 round robin",
+    "completed":  40,
+    "planned":  40,
+    "finished":  40,
+    "easyWins":  0,
+    "normalWins":  19,
+    "hardWins":  21,
+    "draws":  0,
+    "truncated":  0,
+    "errors":  0,
+    "replayVerified":  false,
+    "trainingEligible":  false
+}

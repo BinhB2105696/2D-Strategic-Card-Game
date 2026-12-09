@@ -1,0 +1,60 @@
+{
+    "totals":  {
+                   "label":  "H2",
+                   "completed":  120,
+                   "planned":  120,
+                   "finished":  120,
+                   "hardWins":  101,
+                   "easyWins":  19,
+                   "draws":  0,
+                   "truncated":  0,
+                   "errors":  0,
+                   "hardWinRateAllAttempts":  0.84166666666666667,
+                   "replayVerified":  false,
+                   "trainingEligible":  false
+               },
+    "batches":  [
+                    {
+                        "label":  "H2",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "hardWins":  35,
+                        "easyWins":  5,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "hardWinRateAllAttempts":  0.875,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    },
+                    {
+                        "label":  "H2",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "hardWins":  32,
+                        "easyWins":  8,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "hardWinRateAllAttempts":  0.8,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    },
+                    {
+                        "label":  "H2",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "hardWins":  34,
+                        "easyWins":  6,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "hardWinRateAllAttempts":  0.85,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    }
+                ]
+}

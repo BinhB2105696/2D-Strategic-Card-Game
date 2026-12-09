@@ -1,0 +1,70 @@
+{
+  "round": 1,
+  "parent": "SimulationResults/LearnedDmc/fresh-256-r001",
+  "batches": {
+    "collect-easy-01": {
+      "matches": 16,
+      "raw_directory": "SimulationResults/LearnedDmc/readiness-pilot-r1-v1/collect-easy-01/raw/attempt-01"
+    },
+    "collect-easy-02": {
+      "matches": 16,
+      "raw_directory": "SimulationResults/LearnedDmc/readiness-pilot-r1-v1/collect-easy-02/raw/attempt-01"
+    },
+    "collect-hard-01": {
+      "matches": 16,
+      "raw_directory": "SimulationResults/LearnedDmc/readiness-pilot-r1-v1/collect-hard-01/raw/attempt-01"
+    },
+    "collect-hard-02": {
+      "matches": 16,
+      "raw_directory": "SimulationResults/LearnedDmc/readiness-pilot-r1-v1/collect-hard-02/raw/attempt-01"
+    },
+    "collect-normal-01": {
+      "matches": 16,
+      "raw_directory": "SimulationResults/LearnedDmc/readiness-pilot-r1-v1/collect-normal-01/raw/attempt-01"
+    },
+    "collect-normal-02": {
+      "matches": 16,
+      "raw_directory": "SimulationResults/LearnedDmc/readiness-pilot-r1-v1/collect-normal-02/raw/attempt-01"
+    },
+    "eval-outcomes": {
+      "matches": 48,
+      "raw_directory": "SimulationResults/LearnedDmc/readiness-pilot-r1-v1/eval-outcomes/raw/attempt-01"
+    },
+    "eval-r1": {
+      "matches": 48,
+      "raw_directory": "SimulationResults/LearnedDmc/readiness-pilot-r1-v1/eval-r1/raw/attempt-01"
+    },
+    "eval-readiness": {
+      "matches": 48,
+      "raw_directory": "SimulationResults/LearnedDmc/readiness-pilot-r1-v1/eval-readiness/raw/attempt-01"
+    },
+    "eval-reward-v1": {
+      "matches": 48,
+      "raw_directory": "SimulationResults/LearnedDmc/readiness-pilot-r1-v1/eval-reward-v1/raw/attempt-01"
+    }
+  },
+  "compact_buffers": [
+    "collect-easy-01/choices.npz",
+    "collect-easy-02/choices.npz",
+    "collect-hard-01/choices.npz",
+    "collect-hard-02/choices.npz",
+    "collect-normal-01/choices.npz",
+    "collect-normal-02/choices.npz"
+  ],
+  "checkpoints_and_reports": [
+    "comparison.json",
+    "verified-lessons.npz",
+    "candidate-outcomes/training.json",
+    "candidate-outcomes/export.json",
+    "candidate-outcomes/best.pt",
+    "candidate-outcomes/learned-policy-v1.bin",
+    "candidate-readiness/training.json",
+    "candidate-readiness/export.json",
+    "candidate-readiness/best.pt",
+    "candidate-readiness/learned-policy-v1.bin",
+    "eval-outcomes/pairs.json",
+    "eval-r1/pairs.json",
+    "eval-readiness/pairs.json",
+    "eval-reward-v1/pairs.json"
+  ]
+}

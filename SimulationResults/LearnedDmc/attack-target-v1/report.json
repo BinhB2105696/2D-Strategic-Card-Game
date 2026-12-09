@@ -1,0 +1,58 @@
+{
+  "resolved_strike_check": {
+    "resolved": 56,
+    "matching": 56
+  },
+  "train": {
+    "pairs": 12,
+    "matches": 11,
+    "seeds": 6,
+    "decks": [
+      0,
+      1
+    ],
+    "prefers_ko": 12,
+    "selected_target_pairs": 11,
+    "selected_ko": 11,
+    "teacher_samples": 12,
+    "teacher_ko": 12,
+    "teacher_matches": 12
+  },
+  "held_out_seeds": [
+    2026112345,
+    2026112349,
+    2026112353,
+    2026112357
+  ],
+  "baseline": {
+    "pairs": 8,
+    "matches": 5,
+    "seeds": 3,
+    "decks": [
+      0,
+      1
+    ],
+    "prefers_ko": 8,
+    "selected_target_pairs": 6,
+    "selected_ko": 6,
+    "teacher_samples": 2,
+    "teacher_ko": 2,
+    "teacher_matches": 2
+  },
+  "learned_bonus": 1.2,
+  "candidate": {
+    "pairs": 8,
+    "matches": 5,
+    "seeds": 3,
+    "decks": [
+      0,
+      1
+    ],
+    "prefers_ko": 8,
+    "selected_target_pairs": 6,
+    "selected_ko": 6,
+    "teacher_samples": 2,
+    "teacher_ko": 2,
+    "teacher_matches": 2
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "baseline_sha256": "c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30",
+  "coverage": {
+    "train": {
+      "funded_offense": {
+        "pairs": 58,
+        "seeds": 19,
+        "decks": [
+          0,
+          1
+        ]
+      },
+      "unfunded_defense": {
+        "pairs": 11,
+        "seeds": 9,
+        "decks": [
+          0,
+          1
+        ]
+      }
+    },
+    "held_out": {
+      "funded_offense": {
+        "pairs": 5,
+        "seeds": 3,
+        "decks": [
+          1
+        ]
+      },
+      "unfunded_defense": {
+        "pairs": 2,
+        "seeds": 2,
+        "decks": [
+          1
+        ]
+      }
+    }
+  },
+  "held_out_seeds": [
+    2026126101,
+    2026126108,
+    2026126113,
+    2026126118,
+    2026126126
+  ],
+  "trained": true,
+  "passed": false,
+  "held_out": {
+    "unfunded_defense": {
+      "All": {
+        "cases": 2,
+        "before": 1,
+        "after": 1,
+        "preferred_in_full_list_before": 1,
+        "preferred_in_full_list_after": 1,
+        "newly_selects_this_pair": 0
+      },
+      "Hard": {
+        "cases": 1,
+        "before": 0,
+        "after": 0,
+        "preferred_in_full_list_before": 0,
+        "preferred_in_full_list_after": 0,
+        "newly_selects_this_pair": 0
+      },
+      "Easy": {
+        "cases": 1,
+        "before": 1,
+        "after": 1,
+        "preferred_in_full_list_before": 1,
+        "preferred_in_full_list_after": 1,
+        "newly_selects_this_pair": 0
+      }
+    },
+    "funded_offense": {
+      "All": {
+        "cases": 5,
+        "before": 5,
+        "after": 5,
+        "preferred_in_full_list_before": 5,
+        "preferred_in_full_list_after": 5,
+        "newly_selects_this_pair": 0
+      },
+      "Easy": {
+        "cases": 1,
+        "before": 1,
+        "after": 1,
+        "preferred_in_full_list_before": 1,
+        "preferred_in_full_list_after": 1,
+        "newly_selects_this_pair": 0
+      },
+      "Normal": {
+        "cases": 1,
+        "before": 1,
+        "after": 1,
+        "preferred_in_full_list_before": 1,
+        "preferred_in_full_list_after": 1,
+        "newly_selects_this_pair": 0
+      },
+      "Hard": {
+        "cases": 3,
+        "before": 3,
+        "after": 3,
+        "preferred_in_full_list_before": 3,
+        "preferred_in_full_list_after": 3,
+        "newly_selects_this_pair": 0
+      }
+    }
+  },
+  "anchor": {
+    "cases": 1024,
+    "baseline_correct": 685,
+    "candidate_correct": 687,
+    "unchanged": 1002
+  }
+}

@@ -1,0 +1,7 @@
+﻿{
+    "candidate":  "learner_rollout_v1",
+    "policySha256":  "aa0a185dee7d3d0519dd8aaab96f8e609ef91464b95f1a6f687066254c320105",
+    "configSha256":  "731D7D1EE9DCD43327006F0D0181888BD3AFC00B928535ABCE785ABA0CAB68F3",
+    "matches":  192,
+    "runDirectory":  "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_023036_c44c3086"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "label": "H4-vs-Normal",
+  "projectRoot": "D:\\Unity\\Projects\\2D-Strategic-Card-Game",
+  "runRoot": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H4_vs_Normal_StarterBalance_20261117_exposure_v1",
+  "runtimeExe": "_runner/H4Runtime.exe",
+  "runnerExe": "_runner/HardBatch.exe",
+  "monoExe": "D:/Unity/Editors/2022.3.62f3/Editor/Data/MonoBleedingEdge/bin/mono.exe",
+  "monoPath": "D:/Unity/Editors/2022.3.62f3/Editor/Data/Managed/UnityEngine",
+  "plannedBatches": 3,
+  "plannedMatches": 120,
+  "expectedBatches": [
+    {
+      "number": 1,
+      "plannedMatches": 40
+    },
+    {
+      "number": 2,
+      "plannedMatches": 40
+    },
+    {
+      "number": 3,
+      "plannedMatches": 40
+    }
+  ],
+  "hashes": {
+    "_runner/H4Runtime.exe": "5b83d91a7ccea9ac01e6f7e49279b1304cf0dade687581d4bff0f1ff82d55371",
+    "_runner/HardBatch.exe": "64e7f70c5b49d7011ac52d4f4afb213cf54c29d545ffecb3a47feee5dc001450",
+    "_runner/HardBatch.cs": "5a6da2a0d3fb8a82b6bf129a40180f007d7a79e05a474e6887f089eec5f577b8",
+    "_runner/protected-sources.json": "02a9bef0cd23e5f3554d1355f1f9a4a50e961649333152c712ad81be60dc62c4",
+    "manifest.json": "d593ca547f8c67f90c260cee0a33d6ec62bfdaa24789262c59dc0dcb3f1e803c",
+    "expected-profile.json": "154003ebabf2975d662564e9465f870c0246b65ba18582d5010484cb578c7705",
+    "public-catalog.json": "ba3168333cc152dbb180c80dc5e1fc0f341391397d8f15938fb341a089431205",
+    "comparison-protocol.json": "e13f8e41f78b0452dde8bff6b0eaf73959c9ab1d13a0288684ff330854d43d21",
+    "batch_01/protocol.json": "340a29de7fdc4803f37a4864536eab9d4f1d142e5fdad38528335bf4cbdb7021",
+    "batch_02/protocol.json": "64f4c69366de8b2c870775df0ecf0ba67c8d2c7a5e42191aa1f228bfb931082f",
+    "batch_03/protocol.json": "13a62fcfce0b4c3954b028183b9b38cae107fe09d0c68df626c87c70777f7358",
+    "_runner/sources/HardBot.cs": "b97dff06ea6c94323a369560bb17585ae8d9284fe9bb5408f05f5aba6b7a4e4f",
+    "_runner/sources/HardStrategicEvaluation.cs": "4b313132fb0d5115cada3dc789a533493f0238766c0f3cc34df5ee2dbbc5736d",
+    "_runner/sources/HardTacticalPolicy.cs": "3ca976afe8d7a7b1a9a1805026d222b15d2fe36d16af453cca68c5cd1bc901b6"
+  },
+  "longBatchesExecutedByAssistant": 0,
+  "opponent": "Normal",
+  "replayVerified": false,
+  "trainingEligible": false,
+  "invocation": "Tools/Simulation/Run-HardBatch.ps1"
+}

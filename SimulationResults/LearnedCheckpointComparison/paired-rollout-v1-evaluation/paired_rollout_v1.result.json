@@ -1,0 +1,7 @@
+﻿{
+    "candidate":  "paired_rollout_v1",
+    "policySha256":  "307a0dd5e42767f99098238bf3071a4f93fb3654acd8f5289bc0c1d449929cdb",
+    "configSha256":  "2074DCB946C0815B8070B373E6A113226CAEB5AEA1FB1BCD37624B15414C2271",
+    "matches":  128,
+    "runDirectory":  "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_011932_a0860d22"
+}

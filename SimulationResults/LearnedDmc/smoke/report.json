@@ -1,0 +1,117 @@
+{
+  "status": "completed",
+  "smoke": true,
+  "baseline_sha256": "c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30",
+  "collection": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\v3\\verified-collection.json",
+  "tau": 0.25,
+  "split": {
+    "train": {
+      "seeds": [
+        2026112346
+      ],
+      "opponents": {
+        "Easy": {
+          "games": 4,
+          "decisions": 117,
+          "wins_draws_losses": [
+            2,
+            0,
+            2
+          ]
+        },
+        "Normal": {
+          "games": 4,
+          "decisions": 111,
+          "wins_draws_losses": [
+            2,
+            0,
+            2
+          ]
+        },
+        "Hard": {
+          "games": 4,
+          "decisions": 146,
+          "wins_draws_losses": [
+            1,
+            0,
+            3
+          ]
+        }
+      }
+    },
+    "validation": {
+      "seeds": [
+        2026112345
+      ],
+      "opponents": {
+        "Easy": {
+          "games": 4,
+          "decisions": 174,
+          "wins_draws_losses": [
+            1,
+            0,
+            3
+          ]
+        },
+        "Normal": {
+          "games": 4,
+          "decisions": 137,
+          "wins_draws_losses": [
+            1,
+            0,
+            3
+          ]
+        },
+        "Hard": {
+          "games": 4,
+          "decisions": 105,
+          "wins_draws_losses": [
+            1,
+            0,
+            3
+          ]
+        }
+      }
+    }
+  },
+  "baseline": {
+    "Easy": {
+      "mse": 3.7203283309936523,
+      "constant_mse": 1.0
+    },
+    "Normal": {
+      "mse": 2.716390609741211,
+      "constant_mse": 1.0
+    },
+    "Hard": {
+      "mse": 2.685978651046753,
+      "constant_mse": 0.75
+    },
+    "mean_mse": 3.0408991972605386
+  },
+  "baseline_anchor_top1": 0.6591796875,
+  "epochs": [
+    {
+      "epoch": 1,
+      "scores": {
+        "Easy": {
+          "mse": 3.080759048461914,
+          "constant_mse": 1.0
+        },
+        "Normal": {
+          "mse": 2.225971221923828,
+          "constant_mse": 1.0
+        },
+        "Hard": {
+          "mse": 2.179666519165039,
+          "constant_mse": 0.75
+        },
+        "mean_mse": 2.4954655965169272
+      },
+      "anchor_top1": 0.65234375,
+      "seconds": 1.34
+    }
+  ],
+  "passed": false,
+  "candidate_epoch": null
+}

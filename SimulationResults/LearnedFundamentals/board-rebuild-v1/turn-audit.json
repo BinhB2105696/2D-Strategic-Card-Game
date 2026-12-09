@@ -1,0 +1,438 @@
+{
+  "coverage": {
+    "Reward v1 sample": {
+      "complete_main_to_end": 382,
+      "outnumbered_main": 190,
+      "outnumbered_with_known_outcome": 190,
+      "rebuilt_and_kept_monster": 71
+    },
+    "Hard": {
+      "complete_main_to_end": 369,
+      "outnumbered_main": 135,
+      "outnumbered_with_known_outcome": 135,
+      "rebuilt_and_kept_monster": 63
+    }
+  },
+  "patterns": [
+    {
+      "bot": "Hard",
+      "deck": "both",
+      "tactic": "allocation_after_first_summon",
+      "turns": 51,
+      "rebuilt": 40
+    },
+    {
+      "bot": "Hard",
+      "deck": "both",
+      "tactic": "effect_before_first_summon",
+      "turns": 19,
+      "rebuilt": 18
+    },
+    {
+      "bot": "Hard",
+      "deck": "both",
+      "tactic": "first_summon_attack",
+      "turns": 35,
+      "rebuilt": 29
+    },
+    {
+      "bot": "Hard",
+      "deck": "both",
+      "tactic": "first_summon_defense",
+      "turns": 58,
+      "rebuilt": 34
+    },
+    {
+      "bot": "Hard",
+      "deck": "both",
+      "tactic": "no_summon_at_start",
+      "turns": 47,
+      "rebuilt": 8
+    },
+    {
+      "bot": "Hard",
+      "deck": "both",
+      "tactic": "summon_legal_at_start",
+      "turns": 88,
+      "rebuilt": 55
+    },
+    {
+      "bot": "Hard",
+      "deck": "both",
+      "tactic": "summons_0",
+      "turns": 42,
+      "rebuilt": 0
+    },
+    {
+      "bot": "Hard",
+      "deck": "both",
+      "tactic": "summons_1",
+      "turns": 30,
+      "rebuilt": 11
+    },
+    {
+      "bot": "Hard",
+      "deck": "both",
+      "tactic": "summons_2",
+      "turns": 38,
+      "rebuilt": 28
+    },
+    {
+      "bot": "Hard",
+      "deck": "both",
+      "tactic": "summons_3_or_more",
+      "turns": 25,
+      "rebuilt": 24
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_0",
+      "tactic": "allocation_after_first_summon",
+      "turns": 24,
+      "rebuilt": 20
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_0",
+      "tactic": "effect_before_first_summon",
+      "turns": 8,
+      "rebuilt": 7
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_0",
+      "tactic": "first_summon_attack",
+      "turns": 16,
+      "rebuilt": 15
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_0",
+      "tactic": "first_summon_defense",
+      "turns": 33,
+      "rebuilt": 20
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_0",
+      "tactic": "no_summon_at_start",
+      "turns": 14,
+      "rebuilt": 2
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_0",
+      "tactic": "summon_legal_at_start",
+      "turns": 49,
+      "rebuilt": 33
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_0",
+      "tactic": "summons_0",
+      "turns": 14,
+      "rebuilt": 0
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_0",
+      "tactic": "summons_1",
+      "turns": 17,
+      "rebuilt": 7
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_0",
+      "tactic": "summons_2",
+      "turns": 19,
+      "rebuilt": 15
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_0",
+      "tactic": "summons_3_or_more",
+      "turns": 13,
+      "rebuilt": 13
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_1",
+      "tactic": "allocation_after_first_summon",
+      "turns": 27,
+      "rebuilt": 20
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_1",
+      "tactic": "effect_before_first_summon",
+      "turns": 11,
+      "rebuilt": 11
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_1",
+      "tactic": "first_summon_attack",
+      "turns": 19,
+      "rebuilt": 14
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_1",
+      "tactic": "first_summon_defense",
+      "turns": 25,
+      "rebuilt": 14
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_1",
+      "tactic": "no_summon_at_start",
+      "turns": 33,
+      "rebuilt": 6
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_1",
+      "tactic": "summon_legal_at_start",
+      "turns": 39,
+      "rebuilt": 22
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_1",
+      "tactic": "summons_0",
+      "turns": 28,
+      "rebuilt": 0
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_1",
+      "tactic": "summons_1",
+      "turns": 13,
+      "rebuilt": 4
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_1",
+      "tactic": "summons_2",
+      "turns": 19,
+      "rebuilt": 13
+    },
+    {
+      "bot": "Hard",
+      "deck": "deck_1",
+      "tactic": "summons_3_or_more",
+      "turns": 12,
+      "rebuilt": 11
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "both",
+      "tactic": "allocation_after_first_summon",
+      "turns": 90,
+      "rebuilt": 49
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "both",
+      "tactic": "effect_before_first_summon",
+      "turns": 12,
+      "rebuilt": 8
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "both",
+      "tactic": "first_summon_attack",
+      "turns": 97,
+      "rebuilt": 52
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "both",
+      "tactic": "first_summon_defense",
+      "turns": 31,
+      "rebuilt": 19
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "both",
+      "tactic": "no_summon_at_start",
+      "turns": 67,
+      "rebuilt": 7
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "both",
+      "tactic": "summon_legal_at_start",
+      "turns": 123,
+      "rebuilt": 64
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "both",
+      "tactic": "summons_0",
+      "turns": 62,
+      "rebuilt": 0
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "both",
+      "tactic": "summons_1",
+      "turns": 45,
+      "rebuilt": 15
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "both",
+      "tactic": "summons_2",
+      "turns": 49,
+      "rebuilt": 30
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "both",
+      "tactic": "summons_3_or_more",
+      "turns": 34,
+      "rebuilt": 26
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_0",
+      "tactic": "allocation_after_first_summon",
+      "turns": 50,
+      "rebuilt": 28
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_0",
+      "tactic": "effect_before_first_summon",
+      "turns": 9,
+      "rebuilt": 6
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_0",
+      "tactic": "first_summon_attack",
+      "turns": 52,
+      "rebuilt": 28
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_0",
+      "tactic": "first_summon_defense",
+      "turns": 27,
+      "rebuilt": 17
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_0",
+      "tactic": "no_summon_at_start",
+      "turns": 31,
+      "rebuilt": 5
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_0",
+      "tactic": "summon_legal_at_start",
+      "turns": 74,
+      "rebuilt": 40
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_0",
+      "tactic": "summons_0",
+      "turns": 26,
+      "rebuilt": 0
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_0",
+      "tactic": "summons_1",
+      "turns": 31,
+      "rebuilt": 12
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_0",
+      "tactic": "summons_2",
+      "turns": 26,
+      "rebuilt": 15
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_0",
+      "tactic": "summons_3_or_more",
+      "turns": 22,
+      "rebuilt": 18
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_1",
+      "tactic": "allocation_after_first_summon",
+      "turns": 40,
+      "rebuilt": 21
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_1",
+      "tactic": "effect_before_first_summon",
+      "turns": 3,
+      "rebuilt": 2
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_1",
+      "tactic": "first_summon_attack",
+      "turns": 45,
+      "rebuilt": 24
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_1",
+      "tactic": "first_summon_defense",
+      "turns": 4,
+      "rebuilt": 2
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_1",
+      "tactic": "no_summon_at_start",
+      "turns": 36,
+      "rebuilt": 2
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_1",
+      "tactic": "summon_legal_at_start",
+      "turns": 49,
+      "rebuilt": 24
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_1",
+      "tactic": "summons_0",
+      "turns": 36,
+      "rebuilt": 0
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_1",
+      "tactic": "summons_1",
+      "turns": 14,
+      "rebuilt": 3
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_1",
+      "tactic": "summons_2",
+      "turns": 23,
+      "rebuilt": 15
+    },
+    {
+      "bot": "Reward v1 sample",
+      "deck": "deck_1",
+      "tactic": "summons_3_or_more",
+      "turns": 12,
+      "rebuilt": 8
+    }
+  ]
+}

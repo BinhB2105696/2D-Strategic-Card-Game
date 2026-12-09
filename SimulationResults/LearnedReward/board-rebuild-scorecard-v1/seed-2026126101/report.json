@@ -1,0 +1,62 @@
+{
+  "first_seed": 2026126101,
+  "seed_count": 32,
+  "scheduled_games": 384,
+  "reward_v1_sha256": "c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30",
+  "catalog_fingerprint": "c0267e994f56220bd5a320da48c3b1afd4ae20804f4c82ac1a116185cb25c7b4",
+  "runner_fingerprint": "9d702c51648308b3e0fa4ebdbd8f988809a7690f73985029d87c966c96c0067b",
+  "runs": {
+    "collect-01": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\board-rebuild-scorecard-v1\\seed-2026126101\\collect-01\\raw\\attempt-01",
+    "collect-02": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\board-rebuild-scorecard-v1\\seed-2026126101\\collect-02\\raw\\attempt-01",
+    "collect-03": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\board-rebuild-scorecard-v1\\seed-2026126101\\collect-03\\raw\\attempt-01",
+    "collect-04": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\board-rebuild-scorecard-v1\\seed-2026126101\\collect-04\\raw\\attempt-01",
+    "collect-05": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\board-rebuild-scorecard-v1\\seed-2026126101\\collect-05\\raw\\attempt-01",
+    "collect-06": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\board-rebuild-scorecard-v1\\seed-2026126101\\collect-06\\raw\\attempt-01",
+    "collect-07": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\board-rebuild-scorecard-v1\\seed-2026126101\\collect-07\\raw\\attempt-01",
+    "collect-08": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\board-rebuild-scorecard-v1\\seed-2026126101\\collect-08\\raw\\attempt-01"
+  },
+  "paired_margin": 0.02,
+  "scored_turn_limit": 8,
+  "scorecard_rows": 255,
+  "both_horizon_pairs": 27,
+  "both_horizon_seeds": 14,
+  "both_horizon_preferred_kinds": {
+    "summon": 17,
+    "effect": 10
+  },
+  "counts": {
+    "fresh_reward_v1/Easy": {
+      "scheduled_games": 128,
+      "finished_games": 128,
+      "games_with_eligible_states": 56,
+      "eligible_states": 74,
+      "states_with_paired_evidence": 34,
+      "unscored": 40,
+      "uncertain": 21,
+      "equal_in_samples": 3,
+      "both_horizons": 10
+    },
+    "fresh_reward_v1/Hard": {
+      "scheduled_games": 128,
+      "finished_games": 128,
+      "eligible_states": 89,
+      "states_with_paired_evidence": 38,
+      "unscored": 51,
+      "games_with_eligible_states": 63,
+      "uncertain": 26,
+      "both_horizons": 10,
+      "equal_in_samples": 3
+    },
+    "fresh_reward_v1/Normal": {
+      "scheduled_games": 128,
+      "finished_games": 128,
+      "games_with_eligible_states": 63,
+      "eligible_states": 91,
+      "states_with_paired_evidence": 36,
+      "unscored": 55,
+      "uncertain": 26,
+      "both_horizons": 7,
+      "equal_in_samples": 3
+    }
+  }
+}

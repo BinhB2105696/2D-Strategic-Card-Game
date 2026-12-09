@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "label": "H5.3-targeted-vs-Normal",
+  "projectRoot": "D:\\Unity\\Projects\\2D-Strategic-Card-Game",
+  "runRoot": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H5_3_vs_Normal_StarterBalance_20261117_discordant16_v1",
+  "runtimeExe": "_runner/H53Runtime.exe",
+  "runnerExe": "_runner/HardBatch.exe",
+  "monoExe": "D:/Unity/Editors/2022.3.62f3/Editor/Data/MonoBleedingEdge/bin/mono.exe",
+  "monoPath": "D:/Unity/Editors/2022.3.62f3/Editor/Data/Managed/UnityEngine",
+  "plannedBatches": 1,
+  "plannedMatches": 16,
+  "expectedBatches": [
+    {
+      "number": 1,
+      "plannedMatches": 16
+    }
+  ],
+  "hashes": {
+    "_runner/H53Runtime.exe": "99ebb034f52f85d088ab3995a199c1f263b244b20ef8ea1fea493f0a0e63f4d0",
+    "_runner/HardBatch.exe": "2bf52abeaa955cf31084133027d1476d4f98b4369b05db605304c2c92e59d9d3",
+    "_runner/HardBatch.cs": "e68cc25152c2fd61effe2b75cb3b238eeaa0e7ec4b77bd10933e016646809b73",
+    "_runner/protected-sources.json": "02a9bef0cd23e5f3554d1355f1f9a4a50e961649333152c712ad81be60dc62c4",
+    "_runner/runtime-compile.rsp": "f32cae00ec63f3f298171ff8d58736d50a2689f825251a04be18b637acd28254",
+    "_runner/batch-compile.rsp": "df0c353fa886b0b65fe7d2530a4b5d6428602734b1c943c772a6339709cd8ca0",
+    "_runner/sources/HardBot.cs": "cda1bfa83fa0620da2ba57baec5b852d46ff7f06568bba88aa88178f09de9042",
+    "_runner/sources/HardStrategicEvaluation.cs": "4b313132fb0d5115cada3dc789a533493f0238766c0f3cc34df5ee2dbbc5736d",
+    "_runner/sources/HardTacticalPolicy.cs": "35f1331f3ba42159a64f27310f2ebda48b5817b61dae3742a208867b5538eae4",
+    "manifest.json": "6a48ecf14294dfd3f3b0e56fabd17b139e15f5dffd165128ecccf210f74072e7",
+    "expected-profile.json": "caeb2d555b5ffda8ec90c4a140dc3bc4a86efed9c4a1a7e7a44eb4b664e594a4",
+    "public-catalog.json": "ba3168333cc152dbb180c80dc5e1fc0f341391397d8f15938fb341a089431205",
+    "batch_01/protocol.json": "acf57706fe68aa9d354c2cc6be7888b52f9a87bfad868855247960377dbebe75"
+  },
+  "longBatchesExecutedByAssistant": 0,
+  "opponent": "Normal",
+  "replayVerified": false,
+  "trainingEligible": false,
+  "invocation": "Tools/Simulation/Run-HardBatch.ps1"
+}

@@ -1,0 +1,173 @@
+{
+    "totals":  {
+                   "label":  "Easy-Normal-HardH5.2 round robin",
+                   "completed":  360,
+                   "planned":  360,
+                   "finished":  360,
+                   "easyWins":  48,
+                   "normalWins":  139,
+                   "hardWins":  173,
+                   "draws":  0,
+                   "truncated":  0,
+                   "errors":  0,
+                   "replayVerified":  false,
+                   "trainingEligible":  false
+               },
+    "matchups":  [
+                     {
+                         "matchup":  "Easy-Normal",
+                         "completed":  120,
+                         "botA":  "Easy",
+                         "botAWins":  28,
+                         "botB":  "Normal",
+                         "botBWins":  92,
+                         "draws":  0
+                     },
+                     {
+                         "matchup":  "Easy-Hard",
+                         "completed":  120,
+                         "botA":  "Easy",
+                         "botAWins":  20,
+                         "botB":  "Hard",
+                         "botBWins":  100,
+                         "draws":  0
+                     },
+                     {
+                         "matchup":  "Hard-Normal",
+                         "completed":  120,
+                         "botA":  "Hard",
+                         "botAWins":  73,
+                         "botB":  "Normal",
+                         "botBWins":  47,
+                         "draws":  0
+                     }
+                 ],
+    "batches":  [
+                    {
+                        "label":  "Easy-Normal-HardH5.2 round robin",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "easyWins":  13,
+                        "normalWins":  27,
+                        "hardWins":  0,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    },
+                    {
+                        "label":  "Easy-Normal-HardH5.2 round robin",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "easyWins":  10,
+                        "normalWins":  30,
+                        "hardWins":  0,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    },
+                    {
+                        "label":  "Easy-Normal-HardH5.2 round robin",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "easyWins":  5,
+                        "normalWins":  35,
+                        "hardWins":  0,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    },
+                    {
+                        "label":  "Easy-Normal-HardH5.2 round robin",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "easyWins":  6,
+                        "normalWins":  0,
+                        "hardWins":  34,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    },
+                    {
+                        "label":  "Easy-Normal-HardH5.2 round robin",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "easyWins":  10,
+                        "normalWins":  0,
+                        "hardWins":  30,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    },
+                    {
+                        "label":  "Easy-Normal-HardH5.2 round robin",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "easyWins":  4,
+                        "normalWins":  0,
+                        "hardWins":  36,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    },
+                    {
+                        "label":  "Easy-Normal-HardH5.2 round robin",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "easyWins":  0,
+                        "normalWins":  13,
+                        "hardWins":  27,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    },
+                    {
+                        "label":  "Easy-Normal-HardH5.2 round robin",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "easyWins":  0,
+                        "normalWins":  15,
+                        "hardWins":  25,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    },
+                    {
+                        "label":  "Easy-Normal-HardH5.2 round robin",
+                        "completed":  40,
+                        "planned":  40,
+                        "finished":  40,
+                        "easyWins":  0,
+                        "normalWins":  19,
+                        "hardWins":  21,
+                        "draws":  0,
+                        "truncated":  0,
+                        "errors":  0,
+                        "replayVerified":  false,
+                        "trainingEligible":  false
+                    }
+                ]
+}

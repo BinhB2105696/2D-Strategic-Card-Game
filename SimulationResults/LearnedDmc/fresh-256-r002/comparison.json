@@ -1,0 +1,77 @@
+{
+  "opponents": {
+    "Easy": {
+      "completed_pairs": 60,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 30,
+      "dmc_wins": 14,
+      "paired_seed_block_95": [
+        -0.38333333333333336,
+        -0.15
+      ]
+    },
+    "Normal": {
+      "completed_pairs": 60,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 23,
+      "dmc_wins": 8,
+      "paired_seed_block_95": [
+        -0.35,
+        -0.15
+      ]
+    },
+    "Hard": {
+      "completed_pairs": 60,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 17,
+      "dmc_wins": 5,
+      "paired_seed_block_95": [
+        -0.3333333333333333,
+        -0.1
+      ]
+    }
+  },
+  "eval_seed": 2026121001,
+  "eval_seeds": 10,
+  "smoke": false,
+  "hidden_sizes": [
+    256,
+    128
+  ],
+  "runs": {
+    "eval-reward-v1": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261121_070848_6e3a1350",
+    "eval-dmc": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\fresh-256-r002\\eval-dmc\\raw\\attempt-01"
+  },
+  "versus_previous": {
+    "Easy": {
+      "completed_pairs": 60,
+      "truncated_pairs": 0,
+      "previous_round_wins": 14,
+      "dmc_wins": 14,
+      "paired_seed_block_95": [
+        -0.1,
+        0.1
+      ]
+    },
+    "Normal": {
+      "completed_pairs": 60,
+      "truncated_pairs": 0,
+      "previous_round_wins": 9,
+      "dmc_wins": 8,
+      "paired_seed_block_95": [
+        -0.06666666666666667,
+        0.03333333333333333
+      ]
+    },
+    "Hard": {
+      "completed_pairs": 60,
+      "truncated_pairs": 0,
+      "previous_round_wins": 8,
+      "dmc_wins": 5,
+      "paired_seed_block_95": [
+        -0.13333333333333333,
+        0.01708333333332727
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "policySha256": "c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30",
+  "bonus": 2.3,
+  "firstSeed": 2026124001,
+  "seedCount": 128,
+  "opponents": {
+    "Easy": {
+      "completed_pairs": 512,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 286,
+      "paired_seed_block_95": [
+        -0.005859375,
+        0.005859375
+      ],
+      "ranked_wins": 286,
+      "changed_decisions": 130,
+      "games_with_changes": 96,
+      "wins_gained": 1,
+      "wins_lost": 1
+    },
+    "Normal": {
+      "completed_pairs": 512,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 187,
+      "paired_seed_block_95": [
+        0.0,
+        0.005859375
+      ],
+      "ranked_wins": 188,
+      "changed_decisions": 89,
+      "games_with_changes": 71,
+      "wins_gained": 1,
+      "wins_lost": 0
+    },
+    "Hard": {
+      "completed_pairs": 512,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 138,
+      "paired_seed_block_95": [
+        -0.005859375,
+        0.005859375
+      ],
+      "ranked_wins": 138,
+      "changed_decisions": 48,
+      "games_with_changes": 47,
+      "wins_gained": 1,
+      "wins_lost": 1
+    }
+  },
+  "runs": {
+    "control-01": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\control-01\\raw\\attempt-01",
+    "ranked-01": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\ranked-01\\raw\\attempt-01",
+    "control-02": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\control-02\\raw\\attempt-01",
+    "ranked-02": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\ranked-02\\raw\\attempt-01",
+    "control-03": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\control-03\\raw\\attempt-01",
+    "ranked-03": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\ranked-03\\raw\\attempt-01",
+    "control-04": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\control-04\\raw\\attempt-01",
+    "ranked-04": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\ranked-04\\raw\\attempt-01",
+    "control-05": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\control-05\\raw\\attempt-01",
+    "ranked-05": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\ranked-05\\raw\\attempt-01",
+    "control-06": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\control-06\\raw\\attempt-01",
+    "ranked-06": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\ranked-06\\raw\\attempt-01",
+    "control-07": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\control-07\\raw\\attempt-01",
+    "ranked-07": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\ranked-07\\raw\\attempt-01",
+    "control-08": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\control-08\\raw\\attempt-01",
+    "ranked-08": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\cross-attacker-confirm-v1\\ranked-08\\raw\\attempt-01"
+  }
+}

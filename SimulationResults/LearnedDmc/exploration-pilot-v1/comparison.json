@@ -1,0 +1,155 @@
+{
+  "policySha256": "1ed391ce7d4f3b6296e01e1c720a891c4b401ac26edaadb85f7ca076381219d3",
+  "epsilon": 0.08,
+  "firstSeed": 2026122001,
+  "seedCount": 8,
+  "runs": {
+    "greedy": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\exploration-pilot-v1\\greedy\\raw\\attempt-01",
+    "standard": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\exploration-pilot-v1\\standard\\raw\\attempt-01",
+    "epsilon": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\exploration-pilot-v1\\epsilon\\raw\\attempt-01"
+  },
+  "modes": {
+    "greedy": {
+      "Easy": {
+        "scheduled": 32,
+        "finished": 32,
+        "wins": 9,
+        "draws": 0,
+        "sampled_actions": 0,
+        "deviations": 0
+      },
+      "Normal": {
+        "scheduled": 32,
+        "finished": 32,
+        "wins": 2,
+        "draws": 0,
+        "sampled_actions": 0,
+        "deviations": 0
+      },
+      "Hard": {
+        "scheduled": 32,
+        "finished": 32,
+        "wins": 3,
+        "draws": 0,
+        "sampled_actions": 0,
+        "deviations": 0
+      }
+    },
+    "standard": {
+      "Easy": {
+        "scheduled": 32,
+        "finished": 32,
+        "wins": 0,
+        "draws": 0,
+        "sampled_actions": 686,
+        "deviations": 521
+      },
+      "Normal": {
+        "scheduled": 32,
+        "finished": 32,
+        "wins": 0,
+        "draws": 0,
+        "sampled_actions": 866,
+        "deviations": 618
+      },
+      "Hard": {
+        "scheduled": 32,
+        "finished": 32,
+        "wins": 0,
+        "draws": 0,
+        "sampled_actions": 494,
+        "deviations": 405
+      }
+    },
+    "epsilon": {
+      "Easy": {
+        "scheduled": 32,
+        "finished": 32,
+        "wins": 8,
+        "draws": 0,
+        "sampled_actions": 1367,
+        "deviations": 98
+      },
+      "Normal": {
+        "scheduled": 32,
+        "finished": 32,
+        "wins": 1,
+        "draws": 0,
+        "sampled_actions": 1158,
+        "deviations": 53
+      },
+      "Hard": {
+        "scheduled": 32,
+        "finished": 32,
+        "wins": 4,
+        "draws": 0,
+        "sampled_actions": 1079,
+        "deviations": 124
+      }
+    }
+  },
+  "epsilon_vs_standard": {
+    "Easy": {
+      "completed_pairs": 32,
+      "truncated_pairs": 0,
+      "standard_wins": 0,
+      "dmc_wins": 8,
+      "paired_seed_block_95": [
+        0.125,
+        0.375
+      ]
+    },
+    "Normal": {
+      "completed_pairs": 32,
+      "truncated_pairs": 0,
+      "standard_wins": 0,
+      "dmc_wins": 1,
+      "paired_seed_block_95": [
+        0.0,
+        0.09375
+      ]
+    },
+    "Hard": {
+      "completed_pairs": 32,
+      "truncated_pairs": 0,
+      "standard_wins": 0,
+      "dmc_wins": 4,
+      "paired_seed_block_95": [
+        0.03125,
+        0.21875
+      ]
+    }
+  },
+  "epsilon_vs_greedy": {
+    "Easy": {
+      "completed_pairs": 32,
+      "truncated_pairs": 0,
+      "greedy_wins": 9,
+      "dmc_wins": 8,
+      "paired_seed_block_95": [
+        -0.1875,
+        0.125
+      ]
+    },
+    "Normal": {
+      "completed_pairs": 32,
+      "truncated_pairs": 0,
+      "greedy_wins": 2,
+      "dmc_wins": 1,
+      "paired_seed_block_95": [
+        -0.09375,
+        0.0
+      ]
+    },
+    "Hard": {
+      "completed_pairs": 32,
+      "truncated_pairs": 0,
+      "greedy_wins": 3,
+      "dmc_wins": 4,
+      "paired_seed_block_95": [
+        0.0,
+        0.09375
+      ]
+    }
+  }
+}

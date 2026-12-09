@@ -1,0 +1,30 @@
+{
+  "stage": "Development",
+  "matches": 96,
+  "runDirectory": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Runs\\rules-v6\\catalog-v4\\ai-v3\\20261120_111650_4c5ecb9e",
+  "summary": {
+    "wins": 50,
+    "losses": 46,
+    "draws": 0,
+    "winRate": 0.5208333333333334,
+    "winsByDeck": [
+      23,
+      27
+    ],
+    "gamesPerDeck": 48,
+    "seedBlock95": [
+      0.4583333333333333,
+      0.5729166666666666
+    ],
+    "passesGate": false,
+    "teacherSearches": 3284,
+    "hardSearches": 3310,
+    "teacherIterationsPerSearch": 191.09165651644335,
+    "hardIterationsPerSearch": 94.79697885196374,
+    "meanMatchSeconds": 46.495665831250015,
+    "p95MatchSeconds": 106.9959959
+  },
+  "configSha256": "D236E7F5B0348309A70AD194A22815B490CA19BF67D6510FA84F0357825DBEF5",
+  "sourceFingerprint": "8296e69c64a901e3ee71624cc052599584a9057cd17f19cdf02214d10908efca",
+  "catalogFingerprint": "c0267e994f56220bd5a320da48c3b1afd4ae20804f4c82ac1a116185cb25c7b4"
+}

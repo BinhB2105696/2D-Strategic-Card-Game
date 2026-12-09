@@ -1,0 +1,70 @@
+{
+  "policySha256": "c10959beecbac7f0658ff7c2f7f39fa613ec12b7fc7eb622063cc6ccc0d23f30",
+  "matched_games": 48,
+  "first_seed": 2026126101,
+  "reference_run": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\board-rebuild-scorecard-v1\\seed-2026126101\\collect-01\\raw\\attempt-01",
+  "new_run": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedReward\\summon-posture-rule-v1\\with-rule\\raw\\attempt-01",
+  "reference_build": "9d702c51648308b3e0fa4ebdbd8f988809a7690f73985029d87c966c96c0067b",
+  "new_build": "e9ffcf94825649a157c53a298a243a79318a25b4d0dce4e9da46192a92ed8092",
+  "opponents": {
+    "Easy": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 10,
+      "dmc_wins": 9,
+      "paired_seed_block_95": [
+        -0.1875,
+        0.0
+      ]
+    },
+    "Normal": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 4,
+      "dmc_wins": 4,
+      "paired_seed_block_95": [
+        -0.1875,
+        0.1875
+      ]
+    },
+    "Hard": {
+      "completed_pairs": 16,
+      "truncated_pairs": 0,
+      "reward_v1_wins": 4,
+      "dmc_wins": 4,
+      "paired_seed_block_95": [
+        -0.1875,
+        0.1875
+      ]
+    }
+  },
+  "posture_checks": {
+    "Easy": {
+      "games_with_confirmed_first_swap": 7,
+      "reference_attack_summons": 12,
+      "new_attack_summons": 0,
+      "reference_eligible_summons": 35,
+      "new_eligible_summons": 35,
+      "wins_gained": 0,
+      "wins_lost": 1
+    },
+    "Normal": {
+      "games_with_confirmed_first_swap": 6,
+      "reference_attack_summons": 9,
+      "new_attack_summons": 0,
+      "reference_eligible_summons": 30,
+      "new_eligible_summons": 34,
+      "wins_gained": 1,
+      "wins_lost": 1
+    },
+    "Hard": {
+      "games_with_confirmed_first_swap": 7,
+      "reference_attack_summons": 9,
+      "new_attack_summons": 0,
+      "reference_eligible_summons": 34,
+      "new_eligible_summons": 37,
+      "wins_gained": 1,
+      "wins_lost": 1
+    }
+  }
+}

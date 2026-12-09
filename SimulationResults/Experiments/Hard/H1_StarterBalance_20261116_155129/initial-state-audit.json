@@ -1,0 +1,489 @@
+{
+  "status": "PASS",
+  "seedStates": 60,
+  "traceHeadersVerified": 240,
+  "method": "Reconstruct exact original states with each frozen runtime. Normalize ONLY assembly-name components in generic type FullName tokens, recalculate token lengths, compare entire private graphs byte-for-byte. Original game hashes and traces remain unchanged.",
+  "cause": "System.Type.FullName embeds assembly names for closed generic types; diagnostic state hash schema1 depends on executable assembly name.",
+  "checks": [
+    {
+      "seed": 420001,
+      "H0rawHash": "c10ac04b9a24aa20622bd1337e8f694fa94fbce23f3bdfdb6cb42b5f46c3766a",
+      "H1rawHash": "9dd33d3b2e3c58e1348218c95cee8eb8766747cfc18e545e11827c0d469f7c4c",
+      "canonicalGraphSha256": "6abd8c137a855376775b97b53298018e1e86bf8a56b581a0a014c68f097efc33",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420002,
+      "H0rawHash": "c7d72de85678256be00d861dc5205cdf4dafd7df3b241ad0ffe3747c0667f128",
+      "H1rawHash": "b598236fdb83da2d548fdabf19a8ff8bf4a3cff960ffbe32ce321c5831314f03",
+      "canonicalGraphSha256": "57a7b45208bc0ad152ac8c7de54019ceb3606859d5b863f4af1c16d3d89383ce",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420003,
+      "H0rawHash": "12362329133cdf2b4c0cd94f23b5b8e1464f28cfd0a152188f573528884711a3",
+      "H1rawHash": "ab39a6b078630777490effdf82f5af52dc6b6b0326146f3d8fb9b7ae8c54fb99",
+      "canonicalGraphSha256": "417f83211d35bdff124d3dcebb214aa0b85770254c0fdcb4f8ef02c5e322e236",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420004,
+      "H0rawHash": "756ac5364c90a9feb547e845cbc23804f94433361506f2a7e7fbaf1d2983b9b5",
+      "H1rawHash": "d28be93203f7834c768e90e83433805417bc3b0e10f5076b49fda870c5eb44df",
+      "canonicalGraphSha256": "86e27da47295577ef26e1e462d0a41a93216733c7fb95ccd1f576c82cd8ac6d4",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420005,
+      "H0rawHash": "5674d40f1f09af9e0d002c1e959355a2e9617733bd5f0fe95fabfc2b0cb4e702",
+      "H1rawHash": "de1422554fc9c6c493de5dd012d62dba680921efddf5277f553202d6e76a4907",
+      "canonicalGraphSha256": "b800f8f2284e91aefa51d5b53bfff925cbde6c3b22a3caa274211b1e434f6585",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420006,
+      "H0rawHash": "f3333cea8bb7fc622c4d66315e14b3d911120bb95de2da72cebe48e0698d8c70",
+      "H1rawHash": "3b2c2f409fc2b8b3fd2386e62401c3971a842b4029133092e3f9a7daff9efa07",
+      "canonicalGraphSha256": "504ae427352b444a288e57773606efeef48fa87c188fa4e14fa5b494b977a838",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420007,
+      "H0rawHash": "404945172a068814736fe02cdf7ebb0173846e546fb931475ff5a2f26dceb164",
+      "H1rawHash": "03813ec7491858df1ef93134e03510ee54b4cb0f8afaf3229066f0533888c78c",
+      "canonicalGraphSha256": "e88f373401b3710cfa2a89e47e1727e7e5c4b122a7ba7b3f7b4981de12deb98c",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420008,
+      "H0rawHash": "bb4c343d59dd17e4e65fdfbb9aa8c2fcfb8a606b46c73502fea5a653d1cdb30b",
+      "H1rawHash": "9151d9637dce43f4aad7454b0ac9505bba20d5c485fa90095b089b31e98e483f",
+      "canonicalGraphSha256": "8b2158b246b2d42d5cb75185c1fb75dd6cfb4e850fe61f2798769aa82985efc2",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420009,
+      "H0rawHash": "6337171a135e0d107d640606322a7c17bb55962e6b6ccfe7165bef4afcb75eed",
+      "H1rawHash": "c84ddd70ab3e085b5ec68e75986ba33773f3c314c70fc7d84b6d4e379438254f",
+      "canonicalGraphSha256": "aaba2132d0c366bf69a1adb75b7afa4c9279d2f5648efaa8def984fbbc57d78e",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420010,
+      "H0rawHash": "da97db89f514300cf06699a48c8b6b3956dd190ece7a356eb31f1c4ea147ba77",
+      "H1rawHash": "bcbd37543f8ba25f7709ccac119613b4dff23d48f3b7482602a64d00d2ea8ae8",
+      "canonicalGraphSha256": "bd5ce02d05777111599f0eb330e98d0acb6f33a23e09704a50fc6f018ab3a963",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420011,
+      "H0rawHash": "d90cc5fef515c0252f4838ea54a026e0b457933ad9deda67a9794323680ddab0",
+      "H1rawHash": "a7278966249ddd01293c8a013f0237d705ebe84d1b5f4d5865ecc7649ee391c5",
+      "canonicalGraphSha256": "c4295d7a4235066bf36c77c60a114ca7836f46dc27b17a6872945b9a64efc26c",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420012,
+      "H0rawHash": "b4b828f4bba59ad4549ab8ac93b605c5ef2cf86a0417419cfbd0b6c1abd5df9f",
+      "H1rawHash": "c6d6cc24e39acdcc0f784e99fb2e52af1c787bd4fd2b22c49406a3be18506aeb",
+      "canonicalGraphSha256": "f39cb7608d8e3bfc06a422ce9460f55cb0847f1287783bce052b1c5bfa66d10f",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420013,
+      "H0rawHash": "5f0ed745120ce93de90b49c19be73a0f5e80879aa0480b810099c5f1912b8b20",
+      "H1rawHash": "14d6162286045d06610aaed44b99a6ef2516c3bb1f37843258e6f0e2204b5f03",
+      "canonicalGraphSha256": "8ae13b97c5851cb507eb3b32657e28f7cc667f5a21cac5aaa7bba977334edcfb",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420014,
+      "H0rawHash": "28840cf3dcfb1701df80e028cfcd1e21cb82c91533246c4be45ef7cc74fb3ebd",
+      "H1rawHash": "a0c263c8777073d7cc50e899eb048a9cfe3b7cbcbb8c8359bac4fecc0f1d2341",
+      "canonicalGraphSha256": "5e01b97d322a55e1465ad98341961ea649764535798c7d3f54d3385cfb787375",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420015,
+      "H0rawHash": "975b870f99c64873cd25aab6a11949935a4cac2851055af015498a728c8cf5bc",
+      "H1rawHash": "c721471b0c1eceb962ad3d7143e81748e2fa0aed8e529cfb0a9ff430401e304d",
+      "canonicalGraphSha256": "aae990e2dc751a78fd9f1326645cf74a69d1654bde8dc4adc53f1a2b083591d9",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420016,
+      "H0rawHash": "d79a539e5d7306b40766e976be9076e3ccfc5fe70231a9162b352e4da4bc5ce1",
+      "H1rawHash": "2b0a990c3d3c710200849b64b8adedfff232e8c6ae234c5c50a9db7d31c8b8b9",
+      "canonicalGraphSha256": "5ec28a4e73d5761c29ac333bb8883b2a648f6540e5d2d76d55c44acebed739aa",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420017,
+      "H0rawHash": "d15076f2e04df0dc1fb8c6af05743b876a446edee590d5425a484d125fc13a45",
+      "H1rawHash": "c576ddaac09771938b22e4ed3fbe577cbf51dea5d9078e0cf03e2d4b9485c0ee",
+      "canonicalGraphSha256": "5457d5effcc11693526d66e084bcbaac6b54d681f0e7a40a298381d53a1ecd8f",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420018,
+      "H0rawHash": "2750bdbdf66cad83bb97be3b7198c8d1875d21437687c70fc9b76c92e9b217e9",
+      "H1rawHash": "d2eb7398776b057ef35b74c34e0a0b8fdfa0c26f16c30faecae7854d5166de7d",
+      "canonicalGraphSha256": "863496568eb82fe8bf6053f1268486fc3a8f650e04f908b0fd63843fe31f3d87",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420019,
+      "H0rawHash": "e288af1982739dd9aa177d3ceb5dccee146de7cfae0538e56e39064260eba3c5",
+      "H1rawHash": "0f695ec1d9485575b544c6a09abd4fb1ee8a3992be846a865b3b714296536a3c",
+      "canonicalGraphSha256": "20bbf8671dd97ea6c5ce5d625cc58f840b38fb9f1ae1919fd64c543a3cc2b2ae",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420020,
+      "H0rawHash": "ac8e7ee3efa622d8199d5ebc15cfb3b038579c7dcb8e0e5245eff0b0f8e437a8",
+      "H1rawHash": "709abb1d570c903bfa29faadfa7177fb7aab0d4efac37b4b91be9057fb363dc2",
+      "canonicalGraphSha256": "775b38ea52825596749d04faf18ab6532f217ca6b11b41b6c06d6fdf075cb6b7",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420021,
+      "H0rawHash": "e7a974926bd75996745e7af6c0cb16e10fc0a5e47f8f373f73cbb16e20ac74e0",
+      "H1rawHash": "ce1307a787d84428f0c97b96d301c18125649829df67fc5954d00f15660c143f",
+      "canonicalGraphSha256": "5340c9c26b5ed819e609c07315ce1159a99bca36f8261ca28134b9dafcebc674",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420022,
+      "H0rawHash": "025e2a44b3faf52b1faca50fdcab7ce9a5e51b22bdcf57e824abceb8e25ec02a",
+      "H1rawHash": "ce085663d07e7de8c7682b7152931ec8ae5c9ef0646a9124079a86df35527b12",
+      "canonicalGraphSha256": "d7d908526e3fe4dacfb47e7115b70de97c2b7d6fc15c3b0bf98d918fe06d98f1",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420023,
+      "H0rawHash": "bb298f8f95bb7f231bbd7fa8e5816c0e95d6c802db9c4da41b1e60c2f1f156cc",
+      "H1rawHash": "972875097ce4df9c3bd447ce6cec95acfdb065b79dac4c33007087b2efd50bee",
+      "canonicalGraphSha256": "c0e1462f1788ff64be33dc806da143c26e2f28a0e39e44e1b09e35907a044045",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420024,
+      "H0rawHash": "d2c875ed44e1397e7ea1f5064ba9be8c3431fe035b5c52b1f4ded6b99f6da3f2",
+      "H1rawHash": "38b84ddbb21d4cfc2706d950eaf8cbbcc3ace21a2f75ea14fc753929b33c48cb",
+      "canonicalGraphSha256": "09f0e90cc56c670d398b7696190eb271afc621618f84f9e6b1e69533b1b029e0",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420025,
+      "H0rawHash": "aba59a0542c3de08f6e043881719f7c1450d769ae5a867027d20ba6f6c8e9018",
+      "H1rawHash": "6d4e93f874b95e97cb38c2dfc4372f44fe64beed0f2eb5890e2c6eaf3e444c46",
+      "canonicalGraphSha256": "aa4233f9da342fa0bcc3cd937122156489397e84db169941f52a27bb724ac231",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420026,
+      "H0rawHash": "5f8d25a32c35acac1bfd657494cda7cc8b4f8f4396abb732d870632e075f3f07",
+      "H1rawHash": "0c153115af3a06b5635b6438f3864772849b2c14da629d12d60a6b183908f091",
+      "canonicalGraphSha256": "99c160c0f4d029b1c60d29909106fdbd08c60862f3cd0e643a0f746c2443f076",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420027,
+      "H0rawHash": "672e7da5611401b89cb8679912cbdf50f73cb5d16664775f14cc6421e943e8c4",
+      "H1rawHash": "8322fc92ad0fe772aff3002b46fabc726fd2620c88daf592ed3d78fa581f0a2d",
+      "canonicalGraphSha256": "1dae79eb03ac04f93b4d99cb89057770f9bc220451004225e7f7aced8a49be43",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420028,
+      "H0rawHash": "a8b0c4cdac93d55e2a4d2d24c1d5235e4216caa07b68365656bb2bd0cdccb46e",
+      "H1rawHash": "70ddcae70f36c78dd679025b26db3b2d4ff6d82d7ab916e7a135c09d9ce47a1e",
+      "canonicalGraphSha256": "fe69efa4a6b9291aa20bda22caa30d67d65936fda083a554b9e048afa910eedd",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420029,
+      "H0rawHash": "73b2e5f4d9deb619dbf0a647615169c63ab5c17c57697f2c731e5e7c7410745f",
+      "H1rawHash": "497368ac9af7993489a3ea27c3661497ffbebc6fa6b3353f1cdb5965019fb69a",
+      "canonicalGraphSha256": "515b03358f8e945c00e568f8085b382a3374b8fa2b69d94483d476f783a9d3be",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420030,
+      "H0rawHash": "ac073708b6c5c1367e65d9992cc8c1a240048a782f81e12fad74a9474e0e5560",
+      "H1rawHash": "beab8554783c262d8e14fa86d364bd6c0de55c8c07df73555de67441727a6fb0",
+      "canonicalGraphSha256": "6fd5d7fa714a1f385e1e022d1aecc04c30813ca22f8a7fcb905fdeffc7133873",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420031,
+      "H0rawHash": "e4924704551a31e0d0e6560250bb30aa947a4a2a2c51e4e912d2f205e2a4396e",
+      "H1rawHash": "c4c619f8dc66a7d7163048d43eba273ae36dc7dd142505b09b8efb8c591b085e",
+      "canonicalGraphSha256": "10ffd8ca29458a65923fd02283d3c753e9777f50b53ac977b6b030bb9ec7ba00",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420032,
+      "H0rawHash": "c101721f95764bc3952aa070c5f3f0266b69c1a36e6ea92d177bb825e7804c4f",
+      "H1rawHash": "37e18de654960bcab28369430703b26bee16f104bef5903bb7f576ec65780849",
+      "canonicalGraphSha256": "91f4c401a9aed4478ee830907f5b4c9ce7f047edd52ca3a02b63004e8d33c812",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420033,
+      "H0rawHash": "90a4b501c380282f5f365d0f15e17f6b8d3754550636adaa79c1ab30347cbbe0",
+      "H1rawHash": "28d97bd02d89d197d6501215b1dd451e90ba9c593ac121c6ad169ede919fd34b",
+      "canonicalGraphSha256": "e64dcdec4e20179ba30e51bc1e919dcf99e0df915fa00a2cf71f93072e07f44a",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420034,
+      "H0rawHash": "182af1324e0191819de2637d14c893dcaedbd505a9c10e1f7c79aa310fa63255",
+      "H1rawHash": "44484d195fc748ab975ac3d470d62d549b9ba3fcec89746f308b2b22051910a1",
+      "canonicalGraphSha256": "519df9cb589b69c77018973a1b55029bc7b0297362c8b1fc3b1fd12e877beb75",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420035,
+      "H0rawHash": "d48e995e3316d2cc13cabba41dae03264694722e8a0aabded9df593e67a4c99d",
+      "H1rawHash": "c56b63df045cd09b34be3b1d1e85dc80f8bc599bed56eb8843b8acd7e3d2ddfe",
+      "canonicalGraphSha256": "f02c2914e7d2627b72d5006ccff9edb74dc4efeb3606f384483a8ac4e6881d88",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420036,
+      "H0rawHash": "e399edb8aa2ad6c10182989fb2a23c8e9188b2e91f622e84bc8ae64656429a52",
+      "H1rawHash": "8f70af3e6b094fc27ec58ada5da763629644b34a294decc2965f45d1e7296045",
+      "canonicalGraphSha256": "da09d553add6ff489464a53bc0f8be6322c893f3fb5cc825d980de11d42f7361",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420037,
+      "H0rawHash": "8445b9e21fd719061e949d7ccbd2647155661d69afa3501c73c168f0635f53fe",
+      "H1rawHash": "6d1714e4b980297362c72dfb204c6c5555a8e44ae7a4671b81e4c08fe7f6be12",
+      "canonicalGraphSha256": "2cd4d2c55cac943ed5efa81e52da2bee4588ff01017090c0d5ca887e78857059",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420038,
+      "H0rawHash": "b633c71380762cd626c80818296079d06f866564c353614ce7a1d4ec5e51de68",
+      "H1rawHash": "1df1f7463f08af3335be590caece486224975c7fc5d1ca70ac5f4c215d559f26",
+      "canonicalGraphSha256": "4ccb8551e11c58503db856d2b47c8c5820ddc354e58eaa1aa7e60d4c6c444b72",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420039,
+      "H0rawHash": "efc3f46f86142bb32f006f8435cb352c3145880ad9878e64a7f58e6ce76c7f79",
+      "H1rawHash": "cfd322d1f006e61e60c4fce7d8fe2a1fa9257991de5cf1611e9800436ece9a71",
+      "canonicalGraphSha256": "47026593e7b1a60275630dff77189715029ec915c91471f405743ef3de4f3adf",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420040,
+      "H0rawHash": "8035c3e49e1c767e965391184fa223a213471f4466fa46dc4c0124518abebe85",
+      "H1rawHash": "e7b534f9bf287c4d7f8dba8e25e178e1cdb0c37a2532db9a1444af7b0834ff21",
+      "canonicalGraphSha256": "359c789ff34e4a153d9de13fec1a8082d4c2fcb49ad5c99f3e7fa64eda55d70a",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420041,
+      "H0rawHash": "8e5b5d03fce647a402ea04f6379dff8ec03610c67072c8d7f4eb237b65a2e0dd",
+      "H1rawHash": "8a10d975c108c7aabf9222d69ec07eea664a62f09f6d6a7bc494c1c69ca97ff5",
+      "canonicalGraphSha256": "d3c66bfe4e9aa44995c0c7efd940471f9814044dce3011ac3f0d18e04f34d3be",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420042,
+      "H0rawHash": "e3968658b11629d8c58e9959aeff7d5aae6fed63b6a3009128d01d6e696ff002",
+      "H1rawHash": "dc7b4b86ab7fbffe7f8c00a7dbc51f9086583b1a92ee3a81fa2ce90f6621af38",
+      "canonicalGraphSha256": "47ab98e9a3b88e49bbf415be6d12c00f3ddcdd48b3c28977ef404d4ae1ff16bb",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420043,
+      "H0rawHash": "8b0d73b24448cc4975b8b8d9c775bd78bdb106c25a5602296f850424c9d8cbda",
+      "H1rawHash": "52ca698f17c7ae96fe6214f2fa0cbd58e4d8de1f8e0136367caf2bc31ad604cb",
+      "canonicalGraphSha256": "fc48b6949323332d31765f8fd21c5a61b9236d3e43240641322d6af7a3c1eebf",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420044,
+      "H0rawHash": "c99db27d491ab90c252cf42f715c6bcffe3a9a852fed2a2b31e437ec5466d6ca",
+      "H1rawHash": "bde058a601adf763d86de714c80b89c1d471a595cae48f38c35501928a0a76af",
+      "canonicalGraphSha256": "bffc88c8e4d9a20b5b600d66cbae22d8d317fe9837bcdf6502d88cf55a80c6fb",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420045,
+      "H0rawHash": "be574a0eb158690dd8c817bda48acad95de710caaec02d9eb4c765a86b523689",
+      "H1rawHash": "272e147473b06ebbe06ca6005ba3289ae1b86a720b8a973612b14c2aa29b44f7",
+      "canonicalGraphSha256": "26151f2f488c627ba6894f4be44abc9d5dd2f41e92863e441e7a41cfa594404f",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420046,
+      "H0rawHash": "931d87d0e96e5d28f5a570bbead1ad5c9458093836c504c8a9ed9748f5e2aabe",
+      "H1rawHash": "cd8a769f146fb263b7cfccc4efae6ade967ecd949277728246b0b4606c36aff7",
+      "canonicalGraphSha256": "2c64173d9a62ea075b2a93414217263177c2da80c91ada4b16e99c472a801efd",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420047,
+      "H0rawHash": "931460eef0ae21988bc314397836cabaa622b9f8ecba65f5a307c255638e9866",
+      "H1rawHash": "4d11f85aca841afd504405362fadcbaedb8b8b84716643c172a4bf26cdc0f9ff",
+      "canonicalGraphSha256": "3e60e17e95b15897d2b897ed118df44adf0072adaf6cc2a0810da319a92845dc",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420048,
+      "H0rawHash": "1eca324a47e04d25f6e321d56c8cfacfffcd6cf335714f6bdf723e605702ba93",
+      "H1rawHash": "48e2e1a5618618e135c2be521262e84cc7e7e78f365d711cf40c195a49729082",
+      "canonicalGraphSha256": "d80b86ae97f2442d76dfd08f96b257cd24c902b23e1cbbaa98be17efa77ef1c4",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420049,
+      "H0rawHash": "f4cf5e2361473788b2c9ec4de62557125c12d1752266f1b617e31b8d8794176a",
+      "H1rawHash": "7b59f4a59e0e8061450aad9b9b56801a6bfa9be2ae06b82414cbac33361e87ba",
+      "canonicalGraphSha256": "e35729c5afa4983a9f57b4cf2534fd49eb0b9d6a768c2fbbd72bdcf7c9b3ba87",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420050,
+      "H0rawHash": "730785d23db5ff91f09375f27b37ddf7bb1a726a80a05f60f50414f314af0923",
+      "H1rawHash": "3d54147fda9e22e792656c131a3f6bfa87949705f077789e4031118b680393e9",
+      "canonicalGraphSha256": "0911e44bc56f6435501204a0d41545bc53ad0fdfc36eae0637fa6219274cf3ef",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420051,
+      "H0rawHash": "6a3228fb913961e5425939b03ab8bfb490561cf8079afe0650052b722e07a6e2",
+      "H1rawHash": "b01bff23b0f0f27b72e0a088656759917958b86b7c1f57562f6774cfd32d760e",
+      "canonicalGraphSha256": "ed252ce998cde33b31928bed7d71d0a58306a1c418c882002aa4a7cb480dc379",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420052,
+      "H0rawHash": "7bf214d2c60ed1c20a8373b4e12b0505bc8b7666a942fc1448aea774ec479013",
+      "H1rawHash": "8270d27b4c12f7d26aae35d990d55e0c1f4179af2f8eedf70d5b7d00a5b9bc0f",
+      "canonicalGraphSha256": "0abbe4faf9d3a44967b3c333827badd72beb280364a4c2980b3c874db6c29ecc",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420053,
+      "H0rawHash": "b28e8947ee63de0e2baf964feb37fe39ae9288a2b0cfeda12e83584dd26b5aeb",
+      "H1rawHash": "abf8fe47d97a6eeaf0c417219c3299b6946cdf66a3d2aafe2aeee5fd3492a6d6",
+      "canonicalGraphSha256": "e37456b6027e2dee604adabc3e2e8ba4a3549c924aea2e1f726f463150c38837",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420054,
+      "H0rawHash": "7b33d49887bf3cabf0d538bb78892c1c953f9bde07a04220b861fc52706b6ff5",
+      "H1rawHash": "8f8fda2caa24ce585908e9a0e52212fbf9af914fa8255910ffb41e6362ac3340",
+      "canonicalGraphSha256": "0cadb7918bbe114a0ab02aa41cb6d9ef38d6fe3c0e3ebb19528185e8759c4602",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420055,
+      "H0rawHash": "b94a2742dba831172ee4d83d333450f836a60e4dab5f59296956e9ee4f65c6bc",
+      "H1rawHash": "8790a453f209c68b680b6a2e37c18c4a213ed7c7f87eed44b893a5daab3413d1",
+      "canonicalGraphSha256": "b8bf5d37cd194fec9d4ef2342ac15a5533187a190bc1e44dba023abe95a50ca8",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420056,
+      "H0rawHash": "f1d8840b9fe115ac93e1fc64c8c0ef0221208712da040858511b2a1a7c310557",
+      "H1rawHash": "180c3ca89db701b11fc1950ca798cb4b0125d9447d0eb859c03d10312390bc50",
+      "canonicalGraphSha256": "f8191fcab2898399118185b5cae6f1e577d44d1592d3e84a8df17aa1e3027c78",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420057,
+      "H0rawHash": "825d50530fd9909f0db396a4c37fcbb7a0b9179f37ef868d0d6d355a2f03d64e",
+      "H1rawHash": "15ab6b30ade52d281f1ec1331822e096edec22b2170c435a421ead2f048434c9",
+      "canonicalGraphSha256": "678fe6e7e5ed51dabf56059cdecd42dc5afc2c70ffc96ba9471838ea19991df9",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420058,
+      "H0rawHash": "c05d36aa3ace6232e59e4abc9bfb660b5be47ce7a94d79fcfb357f0be97dc626",
+      "H1rawHash": "0bddaa70bb7532474336bedab0ba18131088ce58f79a515325ea5ddee4dead9c",
+      "canonicalGraphSha256": "a7c95cc678e0519753127029ec224e1bc32b4c1e5f07dc08e2d1c4c830288a9a",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420059,
+      "H0rawHash": "30898a99c94cd7e053b1404c80fc2ba456f16d75e7dadd370242030a1e5f9794",
+      "H1rawHash": "d4d294ed5540feaf76acc25331438b75cabf9ae3558f8e483dd948b85d6ee21e",
+      "canonicalGraphSha256": "b7b4e7b59b4583afdfc34ed865f80f9b89bd0dc6af9dd7c2c71626d66a9b72a4",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    },
+    {
+      "seed": 420060,
+      "H0rawHash": "1cd8b3d8fc08ecdec0a26cd61eb953dd97fdc978a767da426850453ad6cc99de",
+      "H1rawHash": "9e8e6a9d6b541e32cd8dda07b130edaa43648914f4969beb0e04eec8e81db9a5",
+      "canonicalGraphSha256": "a08fa3589c3ae733ca886c3b88a62fb1cb613b190733844b08128895e51323f5",
+      "normalizedTypeTokens": 9,
+      "fullGraphEquivalent": true
+    }
+  ]
+}

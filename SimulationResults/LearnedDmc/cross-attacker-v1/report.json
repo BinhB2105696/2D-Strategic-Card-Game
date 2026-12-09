@@ -1,0 +1,122 @@
+{
+  "cross_attackers": true,
+  "resolved_strike_check": {
+    "resolved": 129,
+    "matching": 129
+  },
+  "train": {
+    "pairs": 22,
+    "matches": 16,
+    "seeds": 9,
+    "decks": [
+      0,
+      1
+    ],
+    "prefers_ko": 4,
+    "selected_target_pairs": 21,
+    "selected_ko": 4,
+    "outside_pair": {
+      "another_attack": 1
+    },
+    "teacher_samples": 22,
+    "teacher_ko": 18,
+    "teacher_matches": 8
+  },
+  "held_out_seeds": [
+    2026112345,
+    2026112349,
+    2026112353,
+    2026112357
+  ],
+  "all_replay_states": {
+    "pairs": 130,
+    "matches": 87,
+    "seeds": 16,
+    "decks": [
+      0,
+      1
+    ],
+    "prefers_ko": 28,
+    "selected_target_pairs": 125,
+    "selected_ko": 28,
+    "outside_pair": {
+      "another_attack": 5
+    },
+    "teacher_samples": 25,
+    "teacher_ko": 21,
+    "teacher_matches": 8
+  },
+  "baseline": {
+    "pairs": 27,
+    "matches": 18,
+    "seeds": 4,
+    "decks": [
+      0,
+      1
+    ],
+    "prefers_ko": 12,
+    "selected_target_pairs": 27,
+    "selected_ko": 12,
+    "outside_pair": {},
+    "teacher_samples": 3,
+    "teacher_ko": 3,
+    "teacher_matches": 0
+  },
+  "learned_bonus": 2.3,
+  "candidate": {
+    "pairs": 27,
+    "matches": 18,
+    "seeds": 4,
+    "decks": [
+      0,
+      1
+    ],
+    "prefers_ko": 26,
+    "selected_target_pairs": 27,
+    "selected_ko": 26,
+    "outside_pair": {},
+    "teacher_samples": 3,
+    "teacher_ko": 3,
+    "teacher_matches": 3
+  },
+  "independent_strike_check": {
+    "resolved": 118,
+    "matching": 118
+  },
+  "independent_baseline": {
+    "pairs": 116,
+    "matches": 71,
+    "seeds": 33,
+    "decks": [
+      0,
+      1
+    ],
+    "prefers_ko": 35,
+    "selected_target_pairs": 110,
+    "selected_ko": 34,
+    "outside_pair": {
+      "another_attack": 6
+    },
+    "teacher_samples": 0,
+    "teacher_ko": 0,
+    "teacher_matches": 0
+  },
+  "independent_candidate": {
+    "pairs": 116,
+    "matches": 71,
+    "seeds": 33,
+    "decks": [
+      0,
+      1
+    ],
+    "prefers_ko": 96,
+    "selected_target_pairs": 110,
+    "selected_ko": 90,
+    "outside_pair": {
+      "another_attack": 6
+    },
+    "teacher_samples": 0,
+    "teacher_ko": 0,
+    "teacher_matches": 0
+  }
+}

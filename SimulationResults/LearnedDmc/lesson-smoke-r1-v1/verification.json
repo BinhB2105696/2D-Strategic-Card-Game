@@ -1,0 +1,8 @@
+{
+  "collected_matches": 24,
+  "reload_matches": 6,
+  "lesson_epsilon": 0.08,
+  "policy_sha256": "6e73e8d6e8bae243bab45ed10f424911b4ca5b1ba0c23d413c0f6f0e80c562bd",
+  "source_fingerprint": "9d702c51648308b3e0fa4ebdbd8f988809a7690f73985029d87c966c96c0067b",
+  "reload_run": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\LearnedDmc\\lesson-smoke-r1-v1\\eval-dmc\\raw\\attempt-01"
+}

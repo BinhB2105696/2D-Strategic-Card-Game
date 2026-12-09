@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "purpose": "Hard bot development experiments; not replay-verified training data",
+  "catalogSource": "SimulationResults/Runs/rules-v4/catalog-v4/ai-v2/20261116_043203_8736d4bc/run.json",
+  "catalogCards": 41,
+  "unityVersion": "2022.3.62f3",
+  "replayVerified": false,
+  "trainingEligible": false,
+  "reservedFinalTestSeeds": "410101 onward unused",
+  "runs": [
+    {
+      "algorithm": "ismcts-prototype-v3",
+      "purpose": "tuning",
+      "analysis": "Tools/Simulation/Control/HardChecks/20261116_133647/comparison-v3/analysis.json",
+      "matches": "Tools/Simulation/Control/HardChecks/20261116_133647/comparison-v3/matches.jsonl",
+      "executable": "Tools/Simulation/Control/HardChecks/20261116_133647/HardComparison.exe"
+    },
+    {
+      "algorithm": "ismcts-prototype-v4",
+      "purpose": "tuning",
+      "analysis": "Tools/Simulation/Control/HardChecks/20261116_133647/comparison-v4/analysis.json",
+      "matches": "Tools/Simulation/Control/HardChecks/20261116_133647/comparison-v4/matches.jsonl",
+      "executable": "Tools/Simulation/Control/HardChecks/20261116_133647/HardPaired.exe"
+    },
+    {
+      "algorithm": "ismcts-prototype-v5",
+      "purpose": "tuning",
+      "analysis": "Tools/Simulation/Control/HardChecks/20261116_133647/comparison-v5/analysis.json",
+      "matches": "Tools/Simulation/Control/HardChecks/20261116_133647/comparison-v5/matches.jsonl",
+      "executable": "Tools/Simulation/Control/HardChecks/20261116_133647/HardGuided.exe"
+    },
+    {
+      "algorithm": "ismcts-prototype-v6",
+      "purpose": "tuning",
+      "analysis": "Tools/Simulation/Control/HardChecks/20261116_133647/comparison-v6/analysis.json",
+      "matches": "Tools/Simulation/Control/HardChecks/20261116_133647/comparison-v6/matches.jsonl",
+      "executable": "Tools/Simulation/Control/HardChecks/20261116_133647/HardTurn.exe"
+    },
+    {
+      "algorithm": "ismcts-prototype-v5",
+      "purpose": "fresh development check",
+      "analysis": "SimulationResults/Experiments/Hard/20261116_v5_levels_seed410004/analysis.json",
+      "matches": "SimulationResults/Experiments/Hard/20261116_v5_levels_seed410004/matches.jsonl",
+      "executable": "Tools/Simulation/Control/HardChecks/20261116_133647/HardLevels.exe"
+    },
+    {
+      "label": "H0",
+      "algorithm": "ismcts-prototype-v6",
+      "purpose": "user-approved 120-match fixed-deck development baseline",
+      "directory": "SimulationResults/Experiments/Hard/H0_StarterBalance_20261116_144210",
+      "manifest": "SimulationResults/Experiments/Hard/H0_StarterBalance_20261116_144210/manifest.json",
+      "status": "SimulationResults/Experiments/Hard/H0_StarterBalance_20261116_144210/status.json",
+      "summary": "SimulationResults/Experiments/Hard/H0_StarterBalance_20261116_144210/summary.json",
+      "analysis": "SimulationResults/Experiments/Hard/H0_StarterBalance_20261116_144210/analysis.json"
+    },
+    {
+      "label": "H1",
+      "algorithm": "ismcts-H1-tactical-v1",
+      "purpose": "user-approved tactical comparison on the exact H0 seed/seat schedule",
+      "directory": "SimulationResults/Experiments/Hard/H1_StarterBalance_20261116_155129",
+      "manifest": "SimulationResults/Experiments/Hard/H1_StarterBalance_20261116_155129/manifest.json",
+      "status": "SimulationResults/Experiments/Hard/H1_StarterBalance_20261116_155129/status.json",
+      "analysis": "SimulationResults/Experiments/Hard/H1_StarterBalance_20261116_155129/analysis.json",
+      "comparison": "SimulationResults/Experiments/Hard/H1_StarterBalance_20261116_155129/comparison-H0-H1.json"
+    },
+    {
+      "label": "H2",
+      "algorithm": "ismcts-H2-turn-plan-v1",
+      "purpose": "prepared user-triggered comparison, not executed",
+      "directory": "SimulationResults/Experiments/Hard/H2_StarterBalance_20261116_181012",
+      "manifest": "SimulationResults/Experiments/Hard/H2_StarterBalance_20261116_181012/manifest.json",
+      "status": "SimulationResults/Experiments/Hard/H2_StarterBalance_20261116_181012/status.json",
+      "package": "SimulationResults/Experiments/Hard/H2_StarterBalance_20261116_181012/package.json"
+    }
+  ],
+  "currentCandidate": {
+    "label": "H2",
+    "algorithm": "ismcts-H2-turn-plan-v1",
+    "directory": "SimulationResults/Experiments/Hard/H2_StarterBalance_20261116_181012",
+    "productionReady": false,
+    "targetMet": false,
+    "resultsAvailable": true,
+    "sourceSha256": {
+      "Assets\\Scripts\\Bots\\HardBot.cs": "1d875965f2ee056b1d7fd673ace4532a6bb3da814602c2692f8442dc04570faf",
+      "Assets\\Scripts\\Bots\\HardTacticalPolicy.cs": "4fc56de1fa6d9cc1d7532e7b0e10a34cbb9e3965aad618af2853561e11cd71de"
+    },
+    "hardEasyWins": 101,
+    "matches": 120,
+    "hardEasyWinRate": 0.8416666666666667,
+    "analysis": "D:\\Unity\\Projects\\2D-Strategic-Card-Game\\SimulationResults\\Experiments\\Hard\\H2_StarterBalance_20261116_181012\\analysis.json"
+  },
+  "currentBaseline": {
+    "label": "H0",
+    "directory": "SimulationResults/Experiments/Hard/H0_StarterBalance_20261116_144210",
+    "status": "completed",
+    "matches": 120,
+    "seedPairs": 60,
+    "hardWins": 99,
+    "easyWins": 21,
+    "hardWinRate": 0.825,
+    "protectedSourceHashesUnchanged": true,
+    "analysis": "SimulationResults/Experiments/Hard/H0_StarterBalance_20261116_144210/analysis.json",
+    "traceManifest": "SimulationResults/Experiments/Hard/H0_StarterBalance_20261116_144210/data-manifest.json",
+    "replayVerified": false,
+    "trainingEligible": false
+  },
+  "preparedUserRun": {
+    "label": "H2",
+    "directory": "SimulationResults/Experiments/Hard/H2_StarterBalance_20261116_181012",
+    "completed": 120,
+    "planned": 120,
+    "command": ".\\Tools\\Simulation\\Run-HardBatch.ps1",
+    "assistantMayLaunchLongBatches": false,
+    "status": "completed",
+    "analysis": "SimulationResults\\Experiments\\Hard\\H2_StarterBalance_20261116_181012\\analysis.json"
+  }
+}
